@@ -1,200 +1,718 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<!--
+  Концепция: «Лукбук на Свердлова» — сайт как глянцевый журнал о магазине: фото владельца сняты на студийном сером фоне,
+  и страница сделана в том же сером, поэтому модели «стоят» прямо на сайте, без рамок.
+  Палитра: студийный серый #E3E2DE, эспрессо #1D1814, коньяк #8A5A3A, латунь #C49A6C (на тёмном), слоновая кость #F7F5F1.
+  Шрифты: Cormorant Garamond (заголовки, журнальная антиква) + Manrope (текст, интерфейс).
+  Фишка: «Примерочная» — подбор по длине, цвету и деталям, который сразу показывает подходящие модели из лукбука
+  и отправляет готовую заявку консультанту в WhatsApp.
+-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Шубы шик — Магазин, Екатеринбург</title>
-<meta name="description" content="Шубы шик: Магазин. улица Свердлова, 58, Екатеринбург. Демо-концепт сайта.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Tenor+Sans:wght@400;600;700&family=Jost:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans:wght@400;600;700&family=Jost:wght@400;500;600&display=swap"></noscript>
+<title>Шубы шик — меховой магазин на Свердлова, 58, Екатеринбург</title>
+<meta name="description" content="Меховой магазин «Шубы шик» в Екатеринбурге: большой выбор норковых шуб, модели на любой размер, подбор с консультантом. ул. Свердлова, 58, ежедневно 10:00–19:00. 5,0 в 2ГИС.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D1814'/%3E%3Cpath d='M20 18h24M32 18v-4M32 18 14 46h36L32 18' fill='none' stroke='%23C49A6C' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preconnect" href="https://i5.photo.2gis.com">
 <style>
-:root{--bg:#f8f7f4;--ink:#141414;--soft:#efede8;--ac:#8a6d3b;--ac2:#4b5563;--line:#dedad2;--on:#fff;
---fh:'Tenor Sans',Georgia,serif;--fb:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;--r:0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(16px,1.05vw,18px)/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}a{color:inherit}
-.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
-.demo{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:8px 16px}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.logo{font:700 clamp(18px,2vw,22px)/1.1 var(--fh);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top-phone{font-weight:600;text-decoration:none;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:var(--r);border:2px solid var(--ac);background:var(--ac);color:var(--on);font:600 16px/1.2 var(--fb);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px var(--ac)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--ac)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--ac2);outline-offset:3px}
-.hero{position:relative;padding:clamp(28px,4.5vw,64px) 0 clamp(40px,6vw,80px)}
-.hero-grid{display:grid;gap:clamp(24px,4vw,56px);align-items:center;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.hero-grid.split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.hero-grid.split.rev .hero-media{order:-1}}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);font-weight:600}
-.kicker::before{content:"";width:28px;height:2px;background:var(--ac)}
-h1{font:700 clamp(38px,6.4vw,84px)/1.02 var(--fh);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 18px;letter-spacing:.02em;overflow-wrap:anywhere}
-.lead{font-size:clamp(17px,1.4vw,20px);max-width:36ch;opacity:.86;margin:0 0 22px}
-.meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 26px;font-size:15px}
-.meta span{white-space:nowrap}
-.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.status i{width:9px;height:9px;border-radius:50%;background:#9aa0a6}.status.open i{background:#22c55e;box-shadow:0 0 0 4px #22c55e33}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.hero-media{position:relative}
-.hero-img{width:100%;height:auto;max-height:min(68vh,560px);aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);box-shadow:0 30px 60px -30px #0008}
-.hero-media .frame{position:absolute;inset:auto -14px -14px auto;width:60%;height:60%;border:2px solid var(--ac);border-radius:var(--r);z-index:-1}
-.motif{opacity:.9}.motif svg{width:100%;height:auto}
-.hero.full .hero-grid{grid-template-columns:minmax(0,1fr)}
-.hero.full .hero-img{aspect-ratio:21/9;max-height:520px}
-.strip{border-block:1px solid var(--line);background:var(--soft)}
-.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0}
-.strip div{padding:22px 18px;border-left:1px solid var(--line)}.strip div:first-child{border-left:0}
-.strip b{display:block;font:700 clamp(22px,2.2vw,30px)/1.15 var(--fh);overflow-wrap:anywhere;hyphens:auto}
-.strip small{opacity:.75;font-size:14px}
-section.block{padding:clamp(56px,8vw,112px) 0}
-.h2{font:700 clamp(30px,4.2vw,54px)/1.08 var(--fh);text-transform:uppercase;letter-spacing:.04em;margin:0 0 12px;max-width:20ch}
-.sub{opacity:.78;max-width:56ch;margin:0 0 36px}
-.services{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
-.card{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 24px;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:var(--ac)}
-.card .no{font:600 13px/1 var(--fb);color:var(--ac);letter-spacing:.1em}
-.card h3{font:600 clamp(19px,1.6vw,22px)/1.25 var(--fh);margin:12px 0 8px}
-.card p{margin:0;opacity:.75;font-size:15px}
-.praise{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-@media(min-width:900px){.praise{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
-.score{background:var(--ac);color:var(--on);border-radius:var(--r);padding:32px;align-self:start}
-.score b{font:700 clamp(56px,7vw,96px)/1 var(--fh)}
-.score p{margin:8px 0 0}
-.plist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.plist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px 22px;border:1px solid var(--line);border-radius:var(--r);background:var(--soft)}
-.plist .n{font:700 22px/1 var(--fh);color:var(--ac);min-width:2ch}
-.plist small{display:block;opacity:.7;margin-top:4px}
-.quiz{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,4vw,44px)}
-@media(min-width:900px){.quiz{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
-.qstep{display:none}.qstep.on{display:block;animation:fade .35s ease}
-.qstep h3{font:600 clamp(20px,2vw,26px)/1.2 var(--fh);margin:0 0 16px}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
-.opt{min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);font:500 16px/1.3 var(--fb);text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
-.opt:hover{border-color:var(--ac);transform:translateY(-2px)}
-.prog{height:4px;background:var(--line);border-radius:2px;margin:0 0 22px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
-.qdone p{margin:0 0 16px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:800px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}.gallery img:first-child{grid-column:span 2;grid-row:span 2}}
-.gallery img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r)}
-.contacts{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-@media(min-width:900px){.contacts{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
-.ctable{width:100%;border-collapse:collapse;font-size:15px}.ctable td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}.ctable td:first-child{opacity:.7;padding-right:16px;white-space:nowrap}
-.map{width:100%;min-height:380px;border:0;border-radius:var(--r);background:var(--soft)}
-.final{background:var(--ink);color:var(--bg);text-align:left}
-.final .h2{max-width:22ch}.final .btn.ghost{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
-footer{padding:28px 0 96px;font-size:13px;opacity:.7}
-.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none;width:60px;height:60px;border-radius:50%;background:var(--ac);color:var(--on);align-items:center;justify-content:center;box-shadow:0 12px 30px -10px #000a;text-decoration:none}
-.fab svg{width:26px;height:26px}
-@media(max-width:899px){.fab{display:inline-flex}.top-phone{display:none}}
-.nowrap{white-space:nowrap}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+:root{
+  --studio:#E3E2DE; --studio-d:#D5D4D0; --studio-l:#ECEBE7;
+  --ivory:#F7F5F1; --ink:#1D1814; --ink-2:#4A423B; --ink-3:#6B6158;
+  --cognac:#8A5A3A; --brass:#C49A6C; --on-dark:#F3EFE9; --on-dark-2:#BDB2A6;
+  --line:rgba(29,24,20,.14); --line-d:rgba(243,239,233,.16);
+  --serif:"Cormorant Garamond", "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --pad:clamp(16px, 4vw, 48px); --sec:clamp(72px, 9vw, 128px);
+  --r:6px; --pill:999px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:500;letter-spacing:-.01em;overflow-wrap:break-word}
+p{margin:0}
+.nw{white-space:nowrap}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.kick{display:inline-flex;align-items:center;gap:12px;font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cognac)}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+.dark .kick{color:var(--brass)}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--cognac);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--brass)}
+
+/* плашка демо */
+.demo{background:var(--ink);color:var(--on-dark-2);font:500 12px/1.4 var(--sans);text-align:center;padding:7px var(--pad);letter-spacing:.02em}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--pill);font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease);white-space:nowrap;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn--ink{background:var(--ink);color:var(--ivory)}
+.btn--ink:hover{background:var(--cognac)}
+.btn--line{border-color:rgba(29,24,20,.35);color:var(--ink);background:transparent}
+.btn--line:hover{border-color:var(--ink);background:rgba(255,255,255,.45)}
+.btn--brass{background:var(--brass);color:var(--ink)}
+.btn--brass:hover{background:var(--on-dark)}
+.btn--ghost{border-color:var(--line-d);color:var(--on-dark)}
+.btn--ghost:hover{border-color:var(--brass);color:var(--brass)}
+
+/* шапка */
+.hdr{position:relative;z-index:5}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font:600 26px/1 var(--serif);letter-spacing:.14em;text-transform:uppercase}
+.logo small{font:600 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);margin-top:7px}
+.nav{display:flex;gap:32px}
+.nav a{font:500 14px/1 var(--sans);text-decoration:none;color:var(--ink-2);padding:12px 0;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:var(--cognac);transition:right .3s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{right:0}
+.hdr-tel{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);text-decoration:none;min-height:44px;padding:0 4px}
+.hdr-tel:hover{color:var(--cognac)}
+.hdr-tel span{white-space:nowrap}
+
+/* первый экран */
+.hero{position:relative;background:linear-gradient(180deg,#D3D3CF 0%,#D7D6D2 45%,#E6E5E1 100%);overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,3vw,48px);align-items:center;min-height:min(calc(100vh - 116px),760px);padding-bottom:clamp(32px,4vw,56px)}
+.hero__text{position:relative;z-index:3;padding:clamp(16px,3vw,40px) 0}
+.hero h1{font-size:clamp(42px,4.7vw,74px);line-height:.98;margin:22px 0 24px;max-width:10.5em}
+.hero h1 em{font-style:italic;color:var(--cognac)}
+.lead{font-size:clamp(16px,1.25vw,18px);color:var(--ink-2);max-width:33em}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;font:500 14px/1.4 var(--sans);color:var(--ink-2)}
+.facts a{text-decoration:none;border-bottom:1px solid var(--line);display:inline-flex;align-items:center;gap:8px;min-height:32px}
+.facts a:hover{color:var(--cognac);border-color:var(--cognac)}
+.status{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600;color:var(--ink)}
+.status i{width:8px;height:8px;border-radius:50%;background:#2E7D4F;box-shadow:0 0 0 4px rgba(46,125,79,.15)}
+.status.is-closed i{background:#A3473A;box-shadow:0 0 0 4px rgba(163,71,58,.14)}
+.stars{display:inline-flex;gap:2px;color:var(--cognac)}
+.stars svg{width:14px;height:14px;fill:currentColor}
+
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,31fr) minmax(0,38fr) minmax(0,31fr);align-items:end;padding-top:40px}
+.stage figure{position:relative;margin:0 -3%;display:flex;flex-direction:column;align-items:center}
+.stage .ph{width:100%;aspect-ratio:2/5}
+.stage img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 19%,#000 90%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 19%,#000 90%,transparent 100%);mask-composite:intersect}
+.stage .s2{z-index:2}
+.stage figcaption{margin-top:6px;display:flex;gap:8px;align-items:baseline;font:600 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.stage figcaption b{font:500 20px/1 var(--serif);letter-spacing:0;color:var(--ink);text-transform:none}
+.seal{position:absolute;z-index:4;left:0;top:0;width:132px;height:132px;color:var(--ink)}
+.seal svg{width:100%;height:100%}
+.seal .ring{transform-origin:66px 66px;animation:spin 28s linear infinite}
+.seal text{font:600 10.5px var(--sans);letter-spacing:.24em;fill:var(--ink-2)}
+.seal .big{font:500 40px var(--serif);letter-spacing:0;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* бегущая строка */
+.ribbon{background:var(--ink);color:var(--on-dark);overflow:hidden;border-bottom:1px solid var(--line-d)}
+.ribbon__in{display:flex;gap:48px;width:max-content;padding:18px 0;animation:run 40s linear infinite;font:500 clamp(18px,1.6vw,22px)/1 var(--serif);letter-spacing:.02em}
+.ribbon__in span{display:inline-flex;align-items:center;gap:48px;white-space:nowrap}
+.ribbon__in span::after{content:"";width:6px;height:6px;border:1px solid var(--brass);transform:rotate(45deg)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* секции */
+.sec{padding:var(--sec) 0}
+.dark{background:var(--ink);color:var(--on-dark)}
+.grey{background:var(--studio)}
+.h2{font-size:clamp(36px,4.3vw,64px);line-height:1;margin-top:18px}
+.h2 em{font-style:italic;color:var(--cognac)}
+.dark .h2 em{color:var(--brass)}
+.muted{color:var(--ink-2)}
+.dark .muted{color:var(--on-dark-2)}
+
+/* ассортимент */
+.assort{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.assort__head p{margin-top:24px;max-width:28em}
+.alist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d);counter-reset:a}
+.alist li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 24px;padding:26px 0;border-bottom:1px solid var(--line-d);counter-increment:a;transition:padding .3s var(--ease)}
+.alist li::before{content:"0" counter(a);font:500 15px/1.9 var(--serif);color:var(--brass);letter-spacing:.06em}
+.alist h3{font-size:clamp(24px,2.2vw,32px);line-height:1.1}
+.alist p{grid-column:2;color:var(--on-dark-2);max-width:36em}
+.alist li:hover{padding-left:8px}
+
+.lb{margin-top:clamp(64px,8vw,104px)}
+.lb__bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px;margin-bottom:28px}
+.lb__bar h3{font-size:clamp(30px,3vw,44px);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 18px;border-radius:var(--pill);border:1px solid var(--line);background:transparent;cursor:pointer;font:500 14px/1 var(--sans);display:inline-flex;align-items:center;gap:10px;transition:background .2s,border-color .2s,color .2s}
+.dark .opt{border-color:var(--line-d);color:var(--on-dark)}
+.dark .sw{box-shadow:0 0 0 1px rgba(243,239,233,.45)}
+.opt:hover{border-color:var(--cognac)}
+.dark .opt:hover{border-color:var(--brass)}
+.opt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.dark .opt[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.sw{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,22vw,290px);gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px;scrollbar-width:thin;scrollbar-color:var(--brass) transparent;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{height:4px}
+.rail::-webkit-scrollbar-thumb{background:var(--brass);border-radius:4px}
+.look{margin:0;scroll-snap-align:start;display:flex;flex-direction:column}
+.look[hidden]{display:none}
+.look__img{position:relative;aspect-ratio:2/3;overflow:hidden;background:var(--studio);border-radius:var(--r)}
+.look__img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.08);transition:transform .8s var(--ease)}
+.look:hover .look__img img{transform:scale(1.13)}
+.look__n{position:absolute;left:14px;top:12px;font:500 20px/1 var(--serif);color:var(--ink)}
+.look figcaption{padding:14px 2px 0;display:flex;flex-direction:column;gap:6px;flex:1}
+.look__d{font-size:14px;line-height:1.45;color:var(--on-dark-2)}
+.look__ask{margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 14px/1 var(--sans);color:var(--brass);text-decoration:none}
+.look__ask:hover{color:var(--on-dark)}
+.look__ask .ico{width:16px;height:16px;transition:transform .25s var(--ease)}
+.look__ask:hover .ico{transform:translateX(4px)}
+.lb__note{margin-top:12px;font-size:13px;color:var(--on-dark-2)}
+.lb__nav{display:flex;gap:8px}
+.arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-d);background:transparent;color:var(--on-dark);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,color .2s}
+.arrow:hover{border-color:var(--brass);color:var(--brass)}
+.arrow.prev .ico{transform:rotate(180deg)}
+
+/* за что хвалят */
+.praise{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px);align-items:start}
+.score{position:sticky;top:32px}
+.score__num{font:500 clamp(120px,15vw,210px)/.8 var(--serif);letter-spacing:-.04em;margin:28px 0 40px;color:var(--ink)}
+.score__num span{color:var(--cognac)}
+.score .stars svg{width:20px;height:20px}
+.score p{margin-top:12px;color:var(--ink-2)}
+.score a{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink);min-height:36px}
+.score a:hover{color:var(--cognac);border-color:var(--cognac)}
+.pts{display:grid;gap:0}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px 40px;padding:36px 0;border-top:1px solid var(--line)}
+.pt:last-child{border-bottom:1px solid var(--line)}
+.pt h3{font-size:clamp(28px,2.7vw,40px);line-height:1.04}
+.pt h3 small{display:block;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cognac);margin-bottom:14px}
+.pt p{color:var(--ink-2);padding-top:6px}
+.said{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.said span{background:var(--ivory);border-radius:var(--pill);padding:10px 18px;font-size:14px;color:var(--ink-2)}
+.said span::before{content:"— ";color:var(--cognac)}
+
+/* примерочная */
+.fit__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.fit{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:start}
+.q{border:0;margin:0;padding:0 0 26px;border-bottom:1px solid var(--line-d);margin-bottom:26px}
+.q legend{display:flex;gap:14px;align-items:baseline;padding:0;margin-bottom:16px;font:500 24px/1.1 var(--serif)}
+.q legend span{font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--brass)}
+.q input[type=text]{width:100%;min-height:52px;border-radius:var(--pill);border:1px solid var(--line-d);background:transparent;color:var(--on-dark);padding:0 22px;font:500 15px var(--sans)}
+.q input[type=text]::placeholder{color:#968B80}
+.q input[type=text]:focus{outline:none;border-color:var(--brass)}
+.chk{display:flex;align-items:center;gap:14px;min-height:44px;cursor:pointer;font-weight:500}
+.chk input{appearance:none;width:24px;height:24px;border-radius:6px;border:1px solid var(--on-dark-2);display:grid;place-items:center;margin:0;cursor:pointer;flex:none}
+.chk input:checked{background:var(--brass);border-color:var(--brass)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.res{position:sticky;top:24px;background:var(--studio);color:var(--ink);border-radius:var(--r);padding:clamp(20px,2.4vw,32px)}
+.res__top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+.res__top h3{font-size:clamp(26px,2.4vw,34px);line-height:1.05}
+.res__cnt{font:600 13px/1.3 var(--sans);color:var(--ink-2);text-align:right}
+.res__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.res__grid figure{margin:0;position:relative;aspect-ratio:2/3;border-radius:4px;overflow:hidden;background:var(--studio-d);animation:pop .45s var(--ease) both}
+.res__grid img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);object-position:50% 40%}
+.res__grid figcaption{position:absolute;left:8px;top:6px;font:500 16px/1 var(--serif)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.res__sum{margin:20px 0;padding:16px 18px;background:var(--ivory);border-radius:4px;font-size:14px;line-height:1.55;color:var(--ink-2);white-space:pre-line}
+.res__cta{display:flex;flex-wrap:wrap;gap:10px}
+.res__cta .btn{flex:1 1 200px}
+.res__hint{margin-top:14px;font-size:13px;color:var(--ink-3)}
+
+/* этапы */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(40px,5vw,64px);counter-reset:s}
+.step{padding:28px 28px 8px 0;border-top:1px solid var(--ink);position:relative}
+.step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;background:var(--ivory);border:1px solid var(--ink);transform:rotate(45deg)}
+.step .ico{width:32px;height:32px;color:var(--cognac);stroke-width:1.3;margin-bottom:22px}
+.step h3{font-size:clamp(24px,2vw,28px);line-height:1.1;margin-bottom:10px}
+.step p{color:var(--ink-2);font-size:15px}
+.steps__note{margin-top:32px;font-size:14px;color:var(--ink-3)}
+
+/* контакты */
+.cnt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.addr{font:500 clamp(38px,4.4vw,62px)/1 var(--serif);margin:18px 0 10px}
+.rows{margin:32px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.row dt{font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.row dd{margin:0;font-weight:500}
+.row dd a{text-decoration:none;border-bottom:1px solid var(--line)}
+.row dd a:hover{color:var(--cognac);border-color:var(--cognac)}
+.cnt__cta{display:flex;flex-wrap:wrap;gap:12px}
+.map{border-radius:var(--r);overflow:hidden;min-height:440px;background:var(--studio-d);position:relative}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.02)}
+
+/* финал */
+.fin{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center}
+.fin .h2{font-size:clamp(42px,5.4vw,84px)}
+.fin p{margin:24px 0 36px;max-width:30em}
+.fin__cta{display:flex;flex-wrap:wrap;gap:12px}
+.fin__ph{position:relative;max-width:420px;justify-self:end;width:100%}
+.fin__ph::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--brass);border-radius:var(--r)}
+.fin__ph div{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);background:var(--studio)}
+.fin__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.foot{background:var(--ink);color:var(--on-dark-2);font-size:13px;border-top:1px solid var(--line-d)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:28px;padding-bottom:28px}
+
+.fab{display:none}
+
+/* появления */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .seal .ring,.ribbon__in{animation:none}
+  .btn:hover{transform:none}
+  .look__img img,.res__grid figure{transition:none;animation:none}
+}
+
+/* планшет */
+@media (max-width:1080px){
+  .nav{display:none}
+  .hero__grid{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:8px}
+  .stage{max-width:640px;margin:0 auto}
+  .assort,.praise,.fit,.cnt,.fin,.fit__head{grid-template-columns:minmax(0,1fr)}
+  .score{position:static}
+  .res{position:static}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+  .fin__ph{justify-self:start}
+}
+/* телефон */
+@media (max-width:640px){
+  .hdr .wrap{min-height:68px}
+  .logo b{font-size:22px}
+  .hdr-tel span{display:none}
+  .hdr-tel{width:44px;height:44px;justify-content:center;border:1px solid rgba(29,24,20,.3);border-radius:50%}
+  .hero h1{margin:16px 0 18px}
+  .hero__cta{margin:26px 0 22px}
+  .hero__cta .btn{flex:1 1 100%}
+  .stage{margin:0 calc(-1 * var(--pad));padding-top:8px;grid-template-columns:minmax(0,30fr) minmax(0,40fr) minmax(0,30fr)}
+  .stage figcaption{font-size:9.5px;letter-spacing:.04em}
+  .stage figcaption b{font-size:16px}
+  .seal{display:none}
+  .alist li{grid-template-columns:40px minmax(0,1fr);gap:6px 12px;padding:22px 0}
+  .lb__nav{display:none}
+  .rail{grid-auto-columns:68%;margin-right:calc(-1 * var(--pad));padding-right:var(--pad)}
+  .pt{grid-template-columns:minmax(0,1fr);padding:28px 0;gap:10px}
+  .said span{font-size:13px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step{padding:22px 0 4px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start}
+  .step .ico{grid-row:span 2;margin:2px 0 0;width:28px;height:28px}
+  .step h3{margin-bottom:6px}
+  .row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .map{min-height:340px}
+  .cnt__cta .btn,.fin__cta .btn{flex:1 1 100%}
+  .fin__ph{max-width:300px;margin:14px 14px 0 14px;width:auto}
+  .res__cta .btn{flex:1 1 100%}
+  .foot{padding-bottom:84px}
+  .fab{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:50;align-items:center;gap:10px;min-height:56px;padding:0 24px;border-radius:var(--pill);background:var(--ink);color:var(--ivory);font:600 15px/1 var(--sans);text-decoration:none;box-shadow:0 10px 30px rgba(29,24,20,.35)}
+  .fab:hover{background:var(--cognac)}
+}
 </style>
 </head>
 <body>
-<div class="demo">Демо-концепт. Пример по&nbsp;данным 2ГИС, не&nbsp;официальный сайт</div>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#top">Шубы шик</a>
-  <a class="top-phone" href="tel:+79505580875">+7 950 558-08-75</a>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3.5h3l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 6.4 6.4l1.5-2.3 4.6 1.8v3a2 2 0 0 1-2.1 2A17 17 0 0 1 3.5 5.6a2 2 0 0 1 2-2.1z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.2a8.5 8.5 0 1 1 15.4-4.7z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4.5 10.5V20h15v-9.5M3 10.5 5 4h14l2 6.5H3zM10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M10 6.5a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9V11l8.3 5.3c.8.5.4 1.7-.5 1.7H4.2c-.9 0-1.3-1.2-.5-1.7L12 11"/></symbol>
+  <symbol id="i-mirror" viewBox="0 0 24 24"><ellipse cx="12" cy="9.5" rx="5" ry="6.5"/><path d="M12 16v4.5M8.5 20.5h7M10 6.5c-.8.8-1.2 1.8-1.2 3"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5H6.2L5 8zM9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+</svg>
 
-<main id="top">
-<section class="hero ">
-  <div class="wrap hero-grid split ">
-    <div class="hero-text">
-      <span class="kicker">Екатеринбург · Железнодорожный район</span>
-      <h1>Шубы шик</h1>
-      <p class="lead">Магазин</p>
-      <div class="meta">
-        <span class="status" id="status"><i></i><span>Пн–Вс 10:00–19:00</span></span>
-        <span>★ 5 · 96 оценок в&nbsp;2ГИС</span>
+<div class="demo">Демо-концепт. Пример по&nbsp;данным 2ГИС, не&nbsp;официальный сайт</div>
+
+<section class="hero" id="top">
+  <header class="hdr">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Шубы шик — наверх"><b>Шубы шик</b><small>меховой магазин</small></a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#assort">Ассортимент</a><a href="#fit">Подбор шубы</a><a href="#praise">Отзывы</a><a href="#contacts">Контакты</a>
+      </nav>
+      <a class="hdr-tel" href="tel:+79505580875" aria-label="Позвонить: +7 950 558-08-75"><svg class="ico"><use href="#i-phone"/></svg><span>+7&nbsp;950&nbsp;558‑08‑75</span></a>
+    </div>
+  </header>
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <span class="kick">Меховой магазин · Екатеринбург</span>
+      <h1>Шуба, ради которой не&nbsp;нужно обходить <em>весь&nbsp;город</em></h1>
+      <p class="lead">Большой выбор норки и&nbsp;шуб на&nbsp;любой размер на&nbsp;улице Свердлова. Консультант спросит про длину, фасон и&nbsp;бюджет&nbsp;— и&nbsp;покажет модели, которые подойдут именно&nbsp;вам.</p>
+      <div class="hero__cta">
+        <a class="btn btn--ink" href="tel:+79505580875"><svg class="ico"><use href="#i-phone"/></svg>Позвонить</a>
+        <a class="btn btn--line js-wa" href="#" data-text="Здравствуйте! Пишу с сайта. Хочу подобрать шубу, подскажите, пожалуйста."><svg class="ico"><use href="#i-chat"/></svg>Написать в&nbsp;WhatsApp</a>
       </div>
-      <div class="cta-row">
-        <a class="btn" href="tel:+79505580875">Позвонить <span class="nowrap">+7 950 558-08-75</span></a>
-        <a class="btn ghost" href="https://yandex.ru/maps/?rtext=~56.853782,60.6056&amp;rtt=auto" target="_blank" rel="noopener">Маршрут</a>
+      <div class="facts">
+        <span class="status" data-status><i></i><span>Ежедневно 10:00–19:00</span></span>
+        <span><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span> <b>5,0</b> · <span class="nw">96 оценок</span> в&nbsp;2ГИС</span>
+        <a href="https://yandex.ru/maps/?rtext=~56.853782,60.6056&amp;rtt=auto" target="_blank" rel="noopener"><svg class="ico" style="width:16px;height:16px"><use href="#i-pin"/></svg><span class="nw">Свердлова, 58</span> · маршрут</a>
       </div>
     </div>
-    <div class="hero-media"><img class="hero-img" src="https://i5.photo.2gis.com/photo-gallery/c7d6385f-2a8c-4810-a0d2-db08493f2398.jpg" width="2333" height="3500" alt="Шубы шик — фото компании" fetchpriority="high"><span class="frame" aria-hidden="true"></span></div>
+    <div class="stage" aria-label="Модели из лукбука магазина">
+      <figure class="s1"><div class="ph"><img src="https://i8.photo.2gis.com/photo-gallery/9aaa1829-afd4-4462-83b6-3f3b5fea560e_800x1200.jpg" srcset="https://i8.photo.2gis.com/photo-gallery/9aaa1829-afd4-4462-83b6-3f3b5fea560e_600x900.jpg 600w, https://i8.photo.2gis.com/photo-gallery/9aaa1829-afd4-4462-83b6-3f3b5fea560e_800x1200.jpg 800w" sizes="(max-width:640px) 60vw, 28vw" width="800" height="1200" loading="lazy" decoding="async" alt="Длинная молочная шуба с капюшоном и поясом"></div><figcaption><b>№ 19</b>молочная</figcaption></figure>
+      <figure class="s2"><div class="ph"><img src="https://i5.photo.2gis.com/photo-gallery/c7d6385f-2a8c-4810-a0d2-db08493f2398_800x1200.jpg" srcset="https://i5.photo.2gis.com/photo-gallery/c7d6385f-2a8c-4810-a0d2-db08493f2398_600x900.jpg 600w, https://i5.photo.2gis.com/photo-gallery/c7d6385f-2a8c-4810-a0d2-db08493f2398_800x1200.jpg 800w, https://i5.photo.2gis.com/photo-gallery/c7d6385f-2a8c-4810-a0d2-db08493f2398_1200x1800.jpg 1200w" sizes="(max-width:640px) 75vw, 34vw" width="800" height="1200" fetchpriority="high" decoding="async" alt="Чёрная укороченная шуба с белым меховым воротником и поясом"></div><figcaption><b>№ 01</b>чёрная</figcaption></figure>
+      <figure class="s3"><div class="ph"><img src="https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_800x1200.jpg" srcset="https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_600x900.jpg 600w, https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_800x1200.jpg 800w" sizes="(max-width:640px) 60vw, 28vw" width="800" height="1200" loading="lazy" decoding="async" alt="Пудрово-розовая шуба до колена с капюшоном"></div><figcaption><b>№ 13</b>пудровая</figcaption></figure>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 132 132">
+          <defs><path id="circ" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
+          <circle cx="66" cy="66" r="64" fill="#F7F5F1" fill-opacity=".72" stroke="rgba(29,24,20,.2)"/>
+          <g class="ring"><text><textPath href="#circ" textLength="318" lengthAdjust="spacing">ОЦЕНКА В 2ГИС · 96 ОЦЕНОК · 5 ИЗ 5 ·</textPath></text></g>
+          <text class="big" x="66" y="80" text-anchor="middle">5,0</text>
+        </svg>
+      </div>
+    </div>
   </div>
 </section>
 
-<div class="strip"><div class="wrap">
-  <div><b>5</b><small>рейтинг в&nbsp;2ГИС, 96 оценок</small></div>
-  <div><b class="nowrap">10:00–19:00</b><small>Пн–Вс</small></div>
-  <div><b>Железнодорожный район</b><small>улица Свердлова, 58</small></div>
+<div class="ribbon" aria-hidden="true"><div class="ribbon__in">
+  <span>Норковые шубы</span><span>Длинные и&nbsp;укороченные</span><span>С&nbsp;капюшоном и&nbsp;поясом</span><span>На&nbsp;любой размер</span><span>Свердлова,&nbsp;58</span><span>Ежедневно 10:00–19:00</span>
+  <span>Норковые шубы</span><span>Длинные и&nbsp;укороченные</span><span>С&nbsp;капюшоном и&nbsp;поясом</span><span>На&nbsp;любой размер</span><span>Свердлова,&nbsp;58</span><span>Ежедневно 10:00–19:00</span>
 </div></div>
 
-<section class="block reveal" id="services"><div class="wrap">
-  <h2 class="h2">Чем занимаемся</h2>
-  <p class="sub">Направления из&nbsp;карточки компании в&nbsp;2ГИС. Стоимость и&nbsp;сроки рассчитаем под ваш объект.</p>
-  <div class="services">
-    <article class="card"><span class="no">01</span><h3>Меха и&nbsp;кожа</h3><p>Расскажите о&nbsp;задаче — подскажем решение и&nbsp;сориентируем по&nbsp;стоимости.</p></article>
-    <article class="card"><span class="no">02</span><h3>Верхняя одежда</h3><p>Расскажите о&nbsp;задаче — подскажем решение и&nbsp;сориентируем по&nbsp;стоимости.</p></article>
-  </div>
-</div></section>
+<section class="sec dark" id="assort">
+  <div class="wrap">
+    <div class="assort">
+      <div class="assort__head rv">
+        <span class="kick">Ассортимент</span>
+        <h2 class="h2">Меха и&nbsp;верхняя одежда&nbsp;— <em>от&nbsp;укороченных до&nbsp;длинных</em></h2>
+        <p class="muted">Ниже&nbsp;— модели из&nbsp;фотосессии магазина. Что есть в&nbsp;наличии прямо сейчас, в&nbsp;каких размерах и&nbsp;по&nbsp;какой цене, подскажет консультант по&nbsp;телефону.</p>
+      </div>
+      <ol class="alist rv">
+        <li><h3>Норковые шубы</h3><p>О&nbsp;норке в&nbsp;отзывах пишут чаще всего: густой качественный мех, большой выбор, есть приталенные модели.</p></li>
+        <li><h3>На&nbsp;любой размер и&nbsp;бюджет</h3><p>Покупатели пишут, что нашли модель даже на&nbsp;размер XXL+, а&nbsp;выбор есть на&nbsp;разный бюджет.</p></li>
+        <li><h3>Разные фасоны</h3><p>Длинные, до&nbsp;колена и&nbsp;укороченные; с&nbsp;капюшоном, поясом, меховым воротником&nbsp;— всё это видно в&nbsp;лукбуке.</p></li>
+        <li><h3>Рассрочка</h3><p>В&nbsp;отзывах рассказывают, что оформили шубу в&nbsp;рассрочку. Условия уточняйте у&nbsp;консультанта.</p></li>
+      </ol>
+    </div>
 
-<section class="block reveal" id="reviews" style="background:var(--soft)"><div class="wrap praise">
-  <div class="score"><b>5</b><p>средняя оценка по&nbsp;96 отзывам в&nbsp;2ГИС</p></div>
-  <div>
-    <h2 class="h2">За&nbsp;что хвалят</h2>
-    <p class="sub">Пересказ отзывов клиентов в&nbsp;2ГИС.</p>
-    <ul class="plist"><li><span class="n">01</span><div>Клиенты рекомендуют и&nbsp;обращаются повторно<small>упоминают в&nbsp;15 отзывах</small></div></li><li><span class="n">02</span><div>Аккуратная и&nbsp;качественная работа<small>упоминают в&nbsp;12 отзывах</small></div></li><li><span class="n">03</span><div>Внимательно и&nbsp;вежливо общаются<small>упоминают в&nbsp;11 отзывах</small></div></li></ul>
-  </div>
-</div></section>
-
-<section class="block reveal" id="quiz"><div class="wrap">
-  <div class="quiz">
-    <div><h2 class="h2">Подобрать</h2><p class="sub">Ответьте на&nbsp;3 вопроса — заявка сразу уйдёт в&nbsp;WhatsApp.</p></div>
-    <div>
-      <div class="prog"><i id="qprog"></i></div>
-      <div class="qstep on" data-q="Что интересует?"><h3>Что интересует?</h3><div class="opts"><button class="opt" type="button">Подбор в&nbsp;салоне</button><button class="opt" type="button">Изготовление на&nbsp;заказ</button><button class="opt" type="button">Ремонт или&nbsp;реставрация</button><button class="opt" type="button">Консультация</button></div></div>
-      <div class="qstep" data-q="Бюджет"><h3>Бюджет</h3><div class="opts"><button class="opt" type="button">Обсудим</button><button class="opt" type="button">Средний</button><button class="opt" type="button">Премиум</button></div></div>
-      <div class="qstep" data-q="Когда удобно?"><h3>Когда удобно?</h3><div class="opts"><button class="opt" type="button">На&nbsp;этой неделе</button><button class="opt" type="button">В&nbsp;этом месяце</button><button class="opt" type="button">Позже</button></div></div>
-      <div class="qstep qdone"><h3>Готово</h3><p id="qsum"></p><a class="btn" id="qsend" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+    <div class="lb" id="lookbook">
+      <div class="lb__bar rv">
+        <h3>Лукбук магазина</h3>
+        <div class="chips" role="group" aria-label="Фильтр по цвету">
+          <button class="opt" type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button class="opt" type="button" data-filter="dark" aria-pressed="false"><i class="sw" style="background:#1d1d24"></i>Тёмные</button>
+          <button class="opt" type="button" data-filter="brown" aria-pressed="false"><i class="sw" style="background:#a47a52"></i>Карамель и&nbsp;шоколад</button>
+          <button class="opt" type="button" data-filter="light" aria-pressed="false"><i class="sw" style="background:#efe9df"></i>Молочные</button>
+          <button class="opt" type="button" data-filter="grey" aria-pressed="false"><i class="sw" style="background:#a5a9bd"></i>Серые</button>
+          <button class="opt" type="button" data-filter="bright" aria-pressed="false"><i class="sw" style="background:#6a2fd0"></i>Яркие</button>
+        </div>
+        <div class="lb__nav">
+          <button class="arrow prev" type="button" aria-label="Листать назад"><svg class="ico"><use href="#i-arrow"/></svg></button>
+          <button class="arrow next" type="button" aria-label="Листать вперёд"><svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="rail">
+        <figure class="look" data-c="dark" data-l="short" data-f="collar belt" data-n="01" data-d="Чёрная, укороченная, с белым меховым воротником и поясом">
+          <div class="look__img"><img src="https://i5.photo.2gis.com/photo-gallery/c7d6385f-2a8c-4810-a0d2-db08493f2398_600x900.jpg" srcset="https://i5.photo.2gis.com/photo-gallery/c7d6385f-2a8c-4810-a0d2-db08493f2398_400x600.jpg 400w, https://i5.photo.2gis.com/photo-gallery/c7d6385f-2a8c-4810-a0d2-db08493f2398_600x900.jpg 600w, https://i5.photo.2gis.com/photo-gallery/c7d6385f-2a8c-4810-a0d2-db08493f2398_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i5.photo.2gis.com/photo-gallery/c7d6385f-2a8c-4810-a0d2-db08493f2398_400x600.jpg" alt="Шуба: чёрная, укороченная, с белым меховым воротником и поясом"><span class="look__n">№&nbsp;01</span></div>
+          <figcaption><span class="look__d">Чёрная, укороченная, с&nbsp;белым меховым воротником и&nbsp;поясом</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="dark" data-l="long" data-f="belt" data-n="03" data-d="Графитовая, длинная, с поясом и отложным воротником">
+          <div class="look__img"><img src="https://i0.photo.2gis.com/photo-gallery/fe84b556-a0c0-4d17-91f1-cc444f8c70a4_600x900.jpg" srcset="https://i0.photo.2gis.com/photo-gallery/fe84b556-a0c0-4d17-91f1-cc444f8c70a4_400x600.jpg 400w, https://i0.photo.2gis.com/photo-gallery/fe84b556-a0c0-4d17-91f1-cc444f8c70a4_600x900.jpg 600w, https://i0.photo.2gis.com/photo-gallery/fe84b556-a0c0-4d17-91f1-cc444f8c70a4_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i0.photo.2gis.com/photo-gallery/fe84b556-a0c0-4d17-91f1-cc444f8c70a4_400x600.jpg" alt="Шуба: графитовая, длинная, с поясом и отложным воротником"><span class="look__n">№&nbsp;03</span></div>
+          <figcaption><span class="look__d">Графитовая, длинная, с&nbsp;поясом и&nbsp;отложным воротником</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="grey" data-l="midi" data-f="collar" data-n="04" data-d="Серо-голубая, до колена, с пышной меховой отделкой">
+          <div class="look__img"><img src="https://i7.photo.2gis.com/photo-gallery/698cc56e-d2e7-4158-9ac8-2d12d7f8997c_600x900.jpg" srcset="https://i7.photo.2gis.com/photo-gallery/698cc56e-d2e7-4158-9ac8-2d12d7f8997c_400x600.jpg 400w, https://i7.photo.2gis.com/photo-gallery/698cc56e-d2e7-4158-9ac8-2d12d7f8997c_600x900.jpg 600w, https://i7.photo.2gis.com/photo-gallery/698cc56e-d2e7-4158-9ac8-2d12d7f8997c_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i7.photo.2gis.com/photo-gallery/698cc56e-d2e7-4158-9ac8-2d12d7f8997c_400x600.jpg" alt="Шуба: серо-голубая, до колена, с пышной меховой отделкой"><span class="look__n">№&nbsp;04</span></div>
+          <figcaption><span class="look__d">Серо-голубая, до&nbsp;колена, с&nbsp;пышной меховой отделкой</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="grey" data-l="midi" data-f="hood" data-n="05" data-d="Серо-голубая, до колена, с капюшоном в меховой опушке">
+          <div class="look__img"><img src="https://i3.photo.2gis.com/photo-gallery/c36781ef-48ae-46ca-aa24-c5e2123fe21b_600x900.jpg" srcset="https://i3.photo.2gis.com/photo-gallery/c36781ef-48ae-46ca-aa24-c5e2123fe21b_400x600.jpg 400w, https://i3.photo.2gis.com/photo-gallery/c36781ef-48ae-46ca-aa24-c5e2123fe21b_600x900.jpg 600w, https://i3.photo.2gis.com/photo-gallery/c36781ef-48ae-46ca-aa24-c5e2123fe21b_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i3.photo.2gis.com/photo-gallery/c36781ef-48ae-46ca-aa24-c5e2123fe21b_400x600.jpg" alt="Шуба: серо-голубая, до колена, с капюшоном в меховой опушке"><span class="look__n">№&nbsp;05</span></div>
+          <figcaption><span class="look__d">Серо-голубая, до&nbsp;колена, с&nbsp;капюшоном в&nbsp;меховой опушке</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="light" data-l="long" data-f="belt collar" data-n="06" data-d="Молочная, длинная, с поясом и контрастным воротником">
+          <div class="look__img"><img src="https://i4.photo.2gis.com/photo-gallery/653e03e2-c9ba-4f28-bb60-c749287def82_600x900.jpg" srcset="https://i4.photo.2gis.com/photo-gallery/653e03e2-c9ba-4f28-bb60-c749287def82_400x600.jpg 400w, https://i4.photo.2gis.com/photo-gallery/653e03e2-c9ba-4f28-bb60-c749287def82_600x900.jpg 600w, https://i4.photo.2gis.com/photo-gallery/653e03e2-c9ba-4f28-bb60-c749287def82_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i4.photo.2gis.com/photo-gallery/653e03e2-c9ba-4f28-bb60-c749287def82_400x600.jpg" alt="Шуба: молочная, длинная, с поясом и контрастным воротником"><span class="look__n">№&nbsp;06</span></div>
+          <figcaption><span class="look__d">Молочная, длинная, с&nbsp;поясом и&nbsp;контрастным воротником</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="bright" data-l="short" data-f="collar" data-n="07" data-d="Фиолетовая, укороченная, объёмная">
+          <div class="look__img"><img src="https://i7.photo.2gis.com/photo-gallery/f2bf3e14-55ce-4d9d-ab5d-fd757f63fac4_600x900.jpg" srcset="https://i7.photo.2gis.com/photo-gallery/f2bf3e14-55ce-4d9d-ab5d-fd757f63fac4_400x600.jpg 400w, https://i7.photo.2gis.com/photo-gallery/f2bf3e14-55ce-4d9d-ab5d-fd757f63fac4_600x900.jpg 600w, https://i7.photo.2gis.com/photo-gallery/f2bf3e14-55ce-4d9d-ab5d-fd757f63fac4_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i7.photo.2gis.com/photo-gallery/f2bf3e14-55ce-4d9d-ab5d-fd757f63fac4_400x600.jpg" alt="Шуба: фиолетовая, укороченная, объёмная"><span class="look__n">№&nbsp;07</span></div>
+          <figcaption><span class="look__d">Фиолетовая, укороченная, объёмная</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="brown" data-l="midi" data-f="" data-n="08" data-d="Карамельная, ниже колена, с воротником-стойкой">
+          <div class="look__img"><img src="https://i3.photo.2gis.com/photo-gallery/c4d15d14-d16e-4026-8bbd-35b857aa0b24_600x900.jpg" srcset="https://i3.photo.2gis.com/photo-gallery/c4d15d14-d16e-4026-8bbd-35b857aa0b24_400x600.jpg 400w, https://i3.photo.2gis.com/photo-gallery/c4d15d14-d16e-4026-8bbd-35b857aa0b24_600x900.jpg 600w, https://i3.photo.2gis.com/photo-gallery/c4d15d14-d16e-4026-8bbd-35b857aa0b24_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i3.photo.2gis.com/photo-gallery/c4d15d14-d16e-4026-8bbd-35b857aa0b24_400x600.jpg" alt="Шуба: карамельная, ниже колена, с воротником-стойкой"><span class="look__n">№&nbsp;08</span></div>
+          <figcaption><span class="look__d">Карамельная, ниже колена, с&nbsp;воротником-стойкой</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="brown" data-l="short" data-f="hood belt" data-n="09" data-d="Шоколадная, укороченная, с капюшоном и поясом">
+          <div class="look__img"><img src="https://i8.photo.2gis.com/photo-gallery/cc7dbcd4-d4b6-4cd0-a1f3-8d36efa83753_600x900.jpg" srcset="https://i8.photo.2gis.com/photo-gallery/cc7dbcd4-d4b6-4cd0-a1f3-8d36efa83753_400x600.jpg 400w, https://i8.photo.2gis.com/photo-gallery/cc7dbcd4-d4b6-4cd0-a1f3-8d36efa83753_600x900.jpg 600w, https://i8.photo.2gis.com/photo-gallery/cc7dbcd4-d4b6-4cd0-a1f3-8d36efa83753_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i8.photo.2gis.com/photo-gallery/cc7dbcd4-d4b6-4cd0-a1f3-8d36efa83753_400x600.jpg" alt="Шуба: шоколадная, укороченная, с капюшоном и поясом"><span class="look__n">№&nbsp;09</span></div>
+          <figcaption><span class="look__d">Шоколадная, укороченная, с&nbsp;капюшоном и&nbsp;поясом</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="brown" data-l="long" data-f="hood" data-n="10" data-d="Шоколадная, длинная, с капюшоном">
+          <div class="look__img"><img src="https://i7.photo.2gis.com/photo-gallery/e7a1513a-b977-420b-99a8-4047b940792d_600x900.jpg" srcset="https://i7.photo.2gis.com/photo-gallery/e7a1513a-b977-420b-99a8-4047b940792d_400x600.jpg 400w, https://i7.photo.2gis.com/photo-gallery/e7a1513a-b977-420b-99a8-4047b940792d_600x900.jpg 600w, https://i7.photo.2gis.com/photo-gallery/e7a1513a-b977-420b-99a8-4047b940792d_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i7.photo.2gis.com/photo-gallery/e7a1513a-b977-420b-99a8-4047b940792d_400x600.jpg" alt="Шуба: шоколадная, длинная, с капюшоном"><span class="look__n">№&nbsp;10</span></div>
+          <figcaption><span class="look__d">Шоколадная, длинная, с&nbsp;капюшоном</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="light" data-l="short" data-f="hood" data-n="11" data-d="Сливочная, с капюшоном в пятнистой отделке">
+          <div class="look__img"><img src="https://i9.photo.2gis.com/photo-gallery/8df669bf-f974-40e8-ab9c-d37734fcccdf_600x900.jpg" srcset="https://i9.photo.2gis.com/photo-gallery/8df669bf-f974-40e8-ab9c-d37734fcccdf_400x600.jpg 400w, https://i9.photo.2gis.com/photo-gallery/8df669bf-f974-40e8-ab9c-d37734fcccdf_600x900.jpg 600w, https://i9.photo.2gis.com/photo-gallery/8df669bf-f974-40e8-ab9c-d37734fcccdf_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i9.photo.2gis.com/photo-gallery/8df669bf-f974-40e8-ab9c-d37734fcccdf_400x600.jpg" alt="Шуба: сливочная, с капюшоном в пятнистой отделке"><span class="look__n">№&nbsp;11</span></div>
+          <figcaption><span class="look__d">Сливочная, с&nbsp;капюшоном в&nbsp;пятнистой отделке</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="light" data-l="short" data-f="hood" data-n="12" data-d="Молочная, укороченная, с капюшоном">
+          <div class="look__img"><img src="https://i0.photo.2gis.com/photo-gallery/474d1d08-2a17-40c4-ab46-76ec75d3e197_600x900.jpg" srcset="https://i0.photo.2gis.com/photo-gallery/474d1d08-2a17-40c4-ab46-76ec75d3e197_400x600.jpg 400w, https://i0.photo.2gis.com/photo-gallery/474d1d08-2a17-40c4-ab46-76ec75d3e197_600x900.jpg 600w, https://i0.photo.2gis.com/photo-gallery/474d1d08-2a17-40c4-ab46-76ec75d3e197_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i0.photo.2gis.com/photo-gallery/474d1d08-2a17-40c4-ab46-76ec75d3e197_400x600.jpg" alt="Шуба: молочная, укороченная, с капюшоном"><span class="look__n">№&nbsp;12</span></div>
+          <figcaption><span class="look__d">Молочная, укороченная, с&nbsp;капюшоном</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="bright" data-l="midi" data-f="hood" data-n="13" data-d="Пудрово-розовая, до колена, с капюшоном">
+          <div class="look__img"><img src="https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_600x900.jpg" srcset="https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_400x600.jpg 400w, https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_600x900.jpg 600w, https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_400x600.jpg" alt="Шуба: пудрово-розовая, до колена, с капюшоном"><span class="look__n">№&nbsp;13</span></div>
+          <figcaption><span class="look__d">Пудрово-розовая, до&nbsp;колена, с&nbsp;капюшоном</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="grey" data-l="long" data-f="hood" data-n="14" data-d="Сиреневато-серая, длинная, с капюшоном">
+          <div class="look__img"><img src="https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_600x900.jpg" srcset="https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_400x600.jpg 400w, https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_600x900.jpg 600w, https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i7.photo.2gis.com/photo-gallery/1d96c09f-a685-46fb-8b28-a263fb0f569d_400x600.jpg" alt="Шуба: сиреневато-серая, длинная, с капюшоном"><span class="look__n">№&nbsp;14</span></div>
+          <figcaption><span class="look__d">Сиреневато-серая, длинная, с&nbsp;капюшоном</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="dark" data-l="long" data-f="hood" data-n="15" data-d="Тёмно-синяя, длинная, с капюшоном">
+          <div class="look__img"><img src="https://i2.photo.2gis.com/photo-gallery/ca8074fb-4e97-4c3e-98f5-813c76a4b852_600x900.jpg" srcset="https://i2.photo.2gis.com/photo-gallery/ca8074fb-4e97-4c3e-98f5-813c76a4b852_400x600.jpg 400w, https://i2.photo.2gis.com/photo-gallery/ca8074fb-4e97-4c3e-98f5-813c76a4b852_600x900.jpg 600w, https://i2.photo.2gis.com/photo-gallery/ca8074fb-4e97-4c3e-98f5-813c76a4b852_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i2.photo.2gis.com/photo-gallery/ca8074fb-4e97-4c3e-98f5-813c76a4b852_400x600.jpg" alt="Шуба: тёмно-синяя, длинная, с капюшоном"><span class="look__n">№&nbsp;15</span></div>
+          <figcaption><span class="look__d">Тёмно-синяя, длинная, с&nbsp;капюшоном</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="light" data-l="short" data-f="collar" data-n="16" data-d="Серебристо-бежевая, укороченная, с длинным ворсом">
+          <div class="look__img"><img src="https://i7.photo.2gis.com/photo-gallery/d6976c9e-a2fd-4aca-9a0b-0a329ad7b969_600x900.jpg" srcset="https://i7.photo.2gis.com/photo-gallery/d6976c9e-a2fd-4aca-9a0b-0a329ad7b969_400x600.jpg 400w, https://i7.photo.2gis.com/photo-gallery/d6976c9e-a2fd-4aca-9a0b-0a329ad7b969_600x900.jpg 600w, https://i7.photo.2gis.com/photo-gallery/d6976c9e-a2fd-4aca-9a0b-0a329ad7b969_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i7.photo.2gis.com/photo-gallery/d6976c9e-a2fd-4aca-9a0b-0a329ad7b969_400x600.jpg" alt="Шуба: серебристо-бежевая, укороченная, с длинным ворсом"><span class="look__n">№&nbsp;16</span></div>
+          <figcaption><span class="look__d">Серебристо-бежевая, укороченная, с&nbsp;длинным ворсом</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="brown" data-l="midi" data-f="" data-n="17" data-d="Карамельная, до колена, с отложным воротником">
+          <div class="look__img"><img src="https://i1.photo.2gis.com/photo-gallery/9c26e8b6-ac59-44b7-8656-6fca3c112e91_600x900.jpg" srcset="https://i1.photo.2gis.com/photo-gallery/9c26e8b6-ac59-44b7-8656-6fca3c112e91_400x600.jpg 400w, https://i1.photo.2gis.com/photo-gallery/9c26e8b6-ac59-44b7-8656-6fca3c112e91_600x900.jpg 600w, https://i1.photo.2gis.com/photo-gallery/9c26e8b6-ac59-44b7-8656-6fca3c112e91_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i1.photo.2gis.com/photo-gallery/9c26e8b6-ac59-44b7-8656-6fca3c112e91_400x600.jpg" alt="Шуба: карамельная, до колена, с отложным воротником"><span class="look__n">№&nbsp;17</span></div>
+          <figcaption><span class="look__d">Карамельная, до&nbsp;колена, с&nbsp;отложным воротником</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="brown" data-l="long" data-f="" data-n="18" data-d="Карамельная, длинная, с воротником-стойкой">
+          <div class="look__img"><img src="https://i9.photo.2gis.com/photo-gallery/9dd2a58a-7eb1-431d-a4d2-cc3c34f40c22_600x900.jpg" srcset="https://i9.photo.2gis.com/photo-gallery/9dd2a58a-7eb1-431d-a4d2-cc3c34f40c22_400x600.jpg 400w, https://i9.photo.2gis.com/photo-gallery/9dd2a58a-7eb1-431d-a4d2-cc3c34f40c22_600x900.jpg 600w, https://i9.photo.2gis.com/photo-gallery/9dd2a58a-7eb1-431d-a4d2-cc3c34f40c22_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i9.photo.2gis.com/photo-gallery/9dd2a58a-7eb1-431d-a4d2-cc3c34f40c22_400x600.jpg" alt="Шуба: карамельная, длинная, с воротником-стойкой"><span class="look__n">№&nbsp;18</span></div>
+          <figcaption><span class="look__d">Карамельная, длинная, с&nbsp;воротником-стойкой</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+        <figure class="look" data-c="light" data-l="long" data-f="hood belt" data-n="19" data-d="Молочная, длинная, с капюшоном и поясом">
+          <div class="look__img"><img src="https://i8.photo.2gis.com/photo-gallery/9aaa1829-afd4-4462-83b6-3f3b5fea560e_600x900.jpg" srcset="https://i8.photo.2gis.com/photo-gallery/9aaa1829-afd4-4462-83b6-3f3b5fea560e_400x600.jpg 400w, https://i8.photo.2gis.com/photo-gallery/9aaa1829-afd4-4462-83b6-3f3b5fea560e_600x900.jpg 600w, https://i8.photo.2gis.com/photo-gallery/9aaa1829-afd4-4462-83b6-3f3b5fea560e_800x1200.jpg 800w" sizes="(max-width:640px) 68vw, 290px" width="600" height="900" loading="lazy" decoding="async" data-thumb="https://i8.photo.2gis.com/photo-gallery/9aaa1829-afd4-4462-83b6-3f3b5fea560e_400x600.jpg" alt="Шуба: молочная, длинная, с капюшоном и поясом"><span class="look__n">№&nbsp;19</span></div>
+          <figcaption><span class="look__d">Молочная, длинная, с&nbsp;капюшоном и&nbsp;поясом</span><a class="look__ask" href="tel:+79505580875">Спросить о&nbsp;модели <svg class="ico"><use href="#i-arrow"/></svg></a></figcaption>
+        </figure>
+      </div>
+      <p class="lb__note">Фото владельца из&nbsp;карточки магазина в&nbsp;2ГИС. Наличие и&nbsp;размеры уточняйте у&nbsp;консультанта.</p>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="block reveal" id="photos"><div class="wrap">
-  <h2 class="h2">Фото</h2><p class="sub">Фотографии компании из&nbsp;2ГИС.</p>
-  <div class="gallery"><img src="https://i9.photo.2gis.com/photo-gallery/41f6bbae-0f18-45da-af8e-55c523f32686.jpg" width="2333" height="3500" loading="lazy" decoding="async" alt="Шубы шик — фото"><img src="https://i0.photo.2gis.com/photo-gallery/fe84b556-a0c0-4d17-91f1-cc444f8c70a4.jpg" width="2333" height="3500" loading="lazy" decoding="async" alt="Шубы шик — фото"><img src="https://i7.photo.2gis.com/photo-gallery/698cc56e-d2e7-4158-9ac8-2d12d7f8997c.jpg" width="2333" height="3500" loading="lazy" decoding="async" alt="Шубы шик — фото"><img src="https://i3.photo.2gis.com/photo-gallery/c36781ef-48ae-46ca-aa24-c5e2123fe21b.jpg" width="2333" height="3500" loading="lazy" decoding="async" alt="Шубы шик — фото"><img src="https://i4.photo.2gis.com/photo-gallery/653e03e2-c9ba-4f28-bb60-c749287def82.jpg" width="2333" height="3500" loading="lazy" decoding="async" alt="Шубы шик — фото"><img src="https://i7.photo.2gis.com/photo-gallery/f2bf3e14-55ce-4d9d-ab5d-fd757f63fac4.jpg" width="2333" height="3500" loading="lazy" decoding="async" alt="Шубы шик — фото"><img src="https://i3.photo.2gis.com/photo-gallery/c4d15d14-d16e-4026-8bbd-35b857aa0b24.jpg" width="2333" height="3500" loading="lazy" decoding="async" alt="Шубы шик — фото"><img src="https://i8.photo.2gis.com/photo-gallery/cc7dbcd4-d4b6-4cd0-a1f3-8d36efa83753.jpg" width="2333" height="3500" loading="lazy" decoding="async" alt="Шубы шик — фото"></div>
-</div></section>
-
-<section class="block reveal" id="contacts" style="background:var(--soft)"><div class="wrap contacts">
-  <div>
-    <h2 class="h2">Как нас найти</h2>
-    <table class="ctable">
-      <tr><td>Адрес</td><td>Екатеринбург, улица Свердлова, 58<br><small>1 этаж</small></td></tr>
-      <tr><td>Часы</td><td><span class="nowrap">Пн–Вс 10:00–19:00</span></td></tr>
-      <tr><td>Телефон</td><td><a class="nowrap" href="tel:+79505580875">+7 950 558-08-75</a></td></tr>
-    </table>
-    <div class="cta-row" style="margin-top:22px"><a class="btn" href="https://yandex.ru/maps/?rtext=~56.853782,60.6056&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут</a></div>
+<section class="sec grey" id="praise">
+  <div class="wrap praise">
+    <div class="score rv">
+      <span class="kick">За что хвалят</span>
+      <div class="score__num">5<span>,</span>0</div>
+      <span class="stars" aria-label="5 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+      <p><b>96 оценок</b> в&nbsp;2ГИС. Пересказываем, что пишут покупатели.</p>
+      <a href="https://2gis.ru/ekaterinburg/firm/70000001054938957" target="_blank" rel="noopener">Читать отзывы в&nbsp;2ГИС <svg class="ico" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div>
+      <div class="pts">
+        <article class="pt rv"><h3><small>01 · Выбор</small>Выбор, ради которого едут через весь город</h3><p>Пишут, что обошли пол-Екатеринбурга и&nbsp;даже ездили в&nbsp;Тюмень, а&nbsp;купили здесь. Хвалят огромный выбор моделей на&nbsp;любой вкус и&nbsp;размер, особенно норки.</p></article>
+        <article class="pt rv"><h3><small>02 · Консультанты</small>Подбирают под ваши критерии</h3><p>Сначала спрашивают про длину, фасон и&nbsp;потолок по&nbsp;цене, потом показывают подходящие модели. Помогают с&nbsp;цветом и&nbsp;размером, рассказывают про уход за&nbsp;мехом.</p></article>
+        <article class="pt rv"><h3><small>03 · Качество</small>Густой мех и&nbsp;приятные бонусы</h3><p>Отмечают качество меха и&nbsp;современные модели. Многие пишут, что им сделали скидку или небольшой подарок к&nbsp;покупке.</p></article>
+      </div>
+      <div class="said rv" aria-label="Коротко из отзывов">
+        <span>приехали из&nbsp;Тюмени и&nbsp;купили здесь</span>
+        <span>шли за&nbsp;одной шубой, ушли с&nbsp;двумя</span>
+        <span>подобрали шубу маме на&nbsp;день рождения</span>
+        <span>нашли модель на&nbsp;размер XXL+</span>
+        <span>покупаем здесь не&nbsp;первый раз</span>
+      </div>
+    </div>
   </div>
-  <iframe class="map" src="https://yandex.ru/map-widget/v1/?ll=60.6056,56.853782&amp;z=16&amp;pt=60.6056,56.853782,pm2rdm" loading="lazy" title="Карта: Шубы шик"></iframe>
-</div></section>
+</section>
 
-<section class="block final"><div class="wrap">
-  <h2 class="h2">Обсудим вашу задачу?</h2>
-  <p class="sub" style="opacity:.8">Позвоните или напишите — ответим и&nbsp;сориентируем по&nbsp;срокам и&nbsp;стоимости.</p>
-  <div class="cta-row"><a class="btn" href="tel:+79505580875">Позвонить <span class="nowrap">+7 950 558-08-75</span></a><a class="btn ghost" href="https://wa.me/79505580875?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%C2%AB%D0%A8%D1%83%D0%B1%D1%8B%20%D1%88%D0%B8%D0%BA%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5." target="_blank" rel="noopener">Написать в WhatsApp</a></div>
-</div></section>
-</main>
-<footer><div class="wrap">Демо-концепт сайта по&nbsp;открытым данным <a href="https://2gis.ru/ekaterinburg/firm/70000001054938957" target="_blank" rel="noopener">карточки в&nbsp;2ГИС</a>. Не&nbsp;является официальным сайтом компании.</div></footer>
-<a class="fab" href="tel:+79505580875" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+<section class="sec dark" id="fit">
+  <div class="wrap">
+    <div class="fit__head rv">
+      <div>
+        <span class="kick">Примерочная онлайн</span>
+        <h2 class="h2">Соберите свою шубу&nbsp;— <em>покажем похожие модели</em></h2>
+      </div>
+      <p class="muted">Отметьте длину, цвет и&nbsp;детали&nbsp;— сразу появятся подходящие модели из&nbsp;лукбука, а&nbsp;готовую заявку можно одним нажатием отправить консультанту в&nbsp;WhatsApp.</p>
+    </div>
+    <div class="fit">
+      <form class="rv" id="quiz" onsubmit="return false">
+        <fieldset class="q"><legend><span>01</span>Для кого шуба</legend>
+          <div class="chips" data-q="who">
+            <button class="opt" type="button" data-v="себе">Себе</button>
+            <button class="opt" type="button" data-v="маме">Маме</button>
+            <button class="opt" type="button" data-v="жене">Жене</button>
+            <button class="opt" type="button" data-v="дочери">Дочери</button>
+            <button class="opt" type="button" data-v="в подарок">В&nbsp;подарок</button>
+          </div>
+        </fieldset>
+        <fieldset class="q"><legend><span>02</span>Длина</legend>
+          <div class="chips" data-q="len">
+            <button class="opt" type="button" data-v="short" data-t="укороченная, до бедра">Укороченная</button>
+            <button class="opt" type="button" data-v="midi" data-t="до колена">До&nbsp;колена</button>
+            <button class="opt" type="button" data-v="long" data-t="длинная">Длинная</button>
+            <button class="opt" type="button" data-v="" data-t="">Пока не&nbsp;знаю</button>
+          </div>
+        </fieldset>
+        <fieldset class="q"><legend><span>03</span>Цвет</legend>
+          <div class="chips" data-q="color">
+            <button class="opt" type="button" data-v="dark" data-t="тёмные"><i class="sw" style="background:#1d1d24"></i>Тёмные</button>
+            <button class="opt" type="button" data-v="brown" data-t="карамель и шоколад"><i class="sw" style="background:#a47a52"></i>Карамель и&nbsp;шоколад</button>
+            <button class="opt" type="button" data-v="light" data-t="молочные"><i class="sw" style="background:#efe9df"></i>Молочные</button>
+            <button class="opt" type="button" data-v="grey" data-t="серые"><i class="sw" style="background:#a5a9bd"></i>Серые</button>
+            <button class="opt" type="button" data-v="bright" data-t="яркие, пудровые"><i class="sw" style="background:#6a2fd0"></i>Яркие</button>
+          </div>
+        </fieldset>
+        <fieldset class="q"><legend><span>04</span>Детали <small class="muted" style="font:500 13px var(--sans)">можно несколько</small></legend>
+          <div class="chips" data-q="feat" data-multi>
+            <button class="opt" type="button" data-v="hood" data-t="капюшон">Капюшон</button>
+            <button class="opt" type="button" data-v="belt" data-t="пояс">Пояс</button>
+            <button class="opt" type="button" data-v="collar" data-t="меховой воротник">Меховой воротник</button>
+          </div>
+        </fieldset>
+        <fieldset class="q"><legend><span>05</span>Размер</legend>
+          <div class="chips" data-q="size">
+            <button class="opt" type="button" data-v="40–44">40–44</button>
+            <button class="opt" type="button" data-v="46–48">46–48</button>
+            <button class="opt" type="button" data-v="50–52">50–52</button>
+            <button class="opt" type="button" data-v="54 и больше">54 и&nbsp;больше</button>
+            <button class="opt" type="button" data-v="подскажите по размеру">Не&nbsp;знаю</button>
+          </div>
+        </fieldset>
+        <fieldset class="q" style="border-bottom:0;margin-bottom:0"><legend><span>06</span>Бюджет и&nbsp;оплата</legend>
+          <input type="text" id="budget" maxlength="60" placeholder="Ваш потолок по цене — по желанию" aria-label="Потолок по цене">
+          <label class="chk" style="margin-top:14px"><input type="checkbox" id="credit">Интересует рассрочка</label>
+        </fieldset>
+      </form>
+      <aside class="res rv" aria-live="polite">
+        <div class="res__top"><h3>Похожие модели</h3><span class="res__cnt" id="resCnt"></span></div>
+        <div class="res__grid" id="resGrid"></div>
+        <div class="res__sum" id="resSum"></div>
+        <div class="res__cta">
+          <a class="btn btn--ink" id="resWa" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Отправить в&nbsp;WhatsApp</a>
+          <a class="btn btn--line" href="tel:+79505580875"><svg class="ico"><use href="#i-phone"/></svg>Позвонить</a>
+        </div>
+        <p class="res__hint">Номера моделей уйдут в&nbsp;сообщении&nbsp;— консультант поймёт, что вам понравилось.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick">Как проходит покупка</span>
+      <h2 class="h2">От&nbsp;звонка до&nbsp;шубы&nbsp;— <em>четыре шага</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><svg class="ico"><use href="#i-phone"/></svg><h3>Расскажите, что ищете</h3><p>Позвоните или напишите: длина, цвет, фасон, размер. Можно отправить результат подбора с&nbsp;сайта.</p></div>
+      <div class="step rv"><svg class="ico"><use href="#i-shop"/></svg><h3>Приезжайте на&nbsp;Свердлова,&nbsp;58</h3><p>Магазин на&nbsp;1&nbsp;этаже, открыт каждый день с&nbsp;<span class="nw">10:00</span> до&nbsp;<span class="nw">19:00</span>.</p></div>
+      <div class="step rv"><svg class="ico"><use href="#i-mirror"/></svg><h3>Примерьте с&nbsp;консультантом</h3><p>Вам покажут несколько моделей под ваши критерии, помогут с&nbsp;размером и&nbsp;цветом, расскажут про уход.</p></div>
+      <div class="step rv"><svg class="ico"><use href="#i-bag"/></svg><h3>Оформите покупку</h3><p>Оплата сразу или в&nbsp;рассрочку&nbsp;— условия уточняйте у&nbsp;консультанта.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grey" id="contacts">
+  <div class="wrap cnt">
+    <div class="rv">
+      <span class="kick">Контакты</span>
+      <p class="addr">ул. Свердлова,&nbsp;58</p>
+      <p class="muted">1&nbsp;этаж · Железнодорожный район, Екатеринбург</p>
+      <dl class="rows">
+        <div class="row"><dt>Часы</dt><dd><span class="nw">Ежедневно 10:00–19:00</span> · <span class="status" data-status><i></i><span></span></span></dd></div>
+        <div class="row"><dt>Телефон</dt><dd><a class="nw" href="tel:+79505580875">+7&nbsp;950&nbsp;558‑08‑75</a></dd></div>
+        <div class="row"><dt>ВКонтакте</dt><dd><a href="https://vk.ru/shubishik66" target="_blank" rel="noopener">vk.ru/shubishik66</a></dd></div>
+      </dl>
+      <div class="cnt__cta">
+        <a class="btn btn--ink" href="https://yandex.ru/maps/?rtext=~56.853782,60.6056&amp;rtt=auto" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Построить маршрут</a>
+        <a class="btn btn--line" href="tel:+79505580875"><svg class="ico"><use href="#i-phone"/></svg>Позвонить</a>
+      </div>
+    </div>
+    <div class="map rv">
+      <iframe src="https://yandex.ru/map-widget/v1/?ll=60.6056,56.853782&amp;z=16&amp;pt=60.6056,56.853782,pm2rdm" loading="lazy" title="Шубы шик на карте: ул. Свердлова, 58" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap fin">
+    <div class="rv">
+      <span class="kick">Ежедневно 10:00–19:00</span>
+      <h2 class="h2">Приезжайте на&nbsp;примерку&nbsp;— <em>Свердлова,&nbsp;58</em></h2>
+      <p class="muted">Позвоните или напишите заранее: расскажите, что ищете, и&nbsp;уточните, есть&nbsp;ли нужные модели и&nbsp;размеры.</p>
+      <div class="fin__cta">
+        <a class="btn btn--brass" href="tel:+79505580875"><svg class="ico"><use href="#i-phone"/></svg>Позвонить</a>
+        <a class="btn btn--ghost js-wa" href="#" data-text="Здравствуйте! Пишу с сайта. Хочу приехать на примерку, подскажите, пожалуйста."><svg class="ico"><use href="#i-chat"/></svg>Написать в&nbsp;WhatsApp</a>
+      </div>
+    </div>
+    <div class="fin__ph rv"><div><img src="https://i7.photo.2gis.com/photo-gallery/f2bf3e14-55ce-4d9d-ab5d-fd757f63fac4_800x1200.jpg" srcset="https://i7.photo.2gis.com/photo-gallery/f2bf3e14-55ce-4d9d-ab5d-fd757f63fac4_600x900.jpg 600w, https://i7.photo.2gis.com/photo-gallery/f2bf3e14-55ce-4d9d-ab5d-fd757f63fac4_800x1200.jpg 800w" sizes="(max-width:640px) 90vw, 420px" width="800" height="1200" loading="lazy" decoding="async" alt="Яркая фиолетовая укороченная шуба"></div></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Шубы шик · меховой магазин · Екатеринбург, ул.&nbsp;Свердлова,&nbsp;58</span>
+    <span>Демо-концепт по&nbsp;открытым данным 2ГИС: адрес, часы, телефон, рейтинг, отзывы и&nbsp;фото владельца. Не&nbsp;официальный сайт.</span>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+79505580875"><svg class="ico"><use href="#i-phone"/></svg>Позвонить</a>
+
 <script>
-(()=>{const S={"Fri":{"working_hours":[{"from":"10:00","to":"19:00"}]},"Mon":{"working_hours":[{"from":"10:00","to":"19:00"}]},"Sat":{"working_hours":[{"from":"10:00","to":"19:00"}]},"Sun":{"working_hours":[{"from":"10:00","to":"19:00"}]},"Thu":{"working_hours":[{"from":"10:00","to":"19:00"}]},"Tue":{"working_hours":[{"from":"10:00","to":"19:00"}]},"Wed":{"working_hours":[{"from":"10:00","to":"19:00"}]}},TZ=300;const el=document.getElementById('status');
-if(S&&el){const D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const n=new Date(Date.now()+(TZ+new Date().getTimezoneOffset())*6e4);const m=n.getHours()*60+n.getMinutes();const t=s=>{const[a,b]=s.split(':');return a*60+ +b};
-const today=S[D[n.getDay()]];let txt='Сегодня выходной',open=false;
-if(S.is_24x7){txt='Открыто круглосуточно';open=true}else if(today){for(const h of today.working_hours){const f=t(h.from),to=h.to==='24:00'?1440:t(h.to);if(m>=f&&m<to){open=true;txt='Открыто до '+h.to;break}if(m<f){txt='Закрыто · откроется в '+h.from;break}}if(!open&&txt==='Сегодня выходной')txt='Закрыто до завтра'}
-el.classList.toggle('open',open);el.querySelector('span').textContent=txt}
-const steps=[...document.querySelectorAll('.qstep')],ans=[];let k=0;const prog=document.getElementById('qprog');
-document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{ans.push(steps[k].dataset.q+' — '+b.textContent.trim());steps[k].classList.remove('on');k++;steps[k].classList.add('on');prog.style.width=(k/(steps.length-1)*100)+'%';
-if(k===steps.length-1){const txt="Здравствуйте! Пишу с сайта «Шубы шик»."+'\n'+ans.join('\n');document.getElementById('qsum').textContent=ans.join(' · ');document.getElementById('qsend').href='https://wa.me/79505580875?text='+encodeURIComponent(txt)}}));
-const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
-document.querySelectorAll('.reveal').forEach(s=>io?io.observe(s):s.classList.add('in'));})();
+(function(){
+  var d=document, WA='79505580875';
+  d.documentElement.classList.add('js');
+  function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+  d.querySelectorAll('.js-wa').forEach(function(a){a.href=wa(a.dataset.text);a.target='_blank';a.rel='noopener'});
+
+  /* статус по времени Екатеринбурга (UTC+5), ежедневно 10:00–19:00 */
+  var now=new Date(), loc=new Date(now.getTime()+now.getTimezoneOffset()*60000+300*60000), m=loc.getHours()*60+loc.getMinutes();
+  var open=m>=600&&m<1140, txt=open?'Открыто до 19:00':(m<600?'Закрыто · откроется в 10:00':'Закрыто · откроется завтра в 10:00');
+  d.querySelectorAll('[data-status]').forEach(function(s){s.classList.toggle('is-closed',!open);s.querySelector('span').textContent=txt});
+
+  /* лукбук: фильтр и стрелки */
+  var rail=d.getElementById('rail'), looks=[].slice.call(rail.querySelectorAll('.look'));
+  d.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){
+    d.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var f=b.dataset.filter; looks.forEach(function(l){l.hidden=!(f==='all'||l.dataset.c===f)}); rail.scrollTo({left:0,behavior:'smooth'});
+  })});
+  function step(dir){var c=rail.querySelector('.look:not([hidden])');rail.scrollBy({left:dir*((c?c.offsetWidth:280)+20)*2,behavior:'smooth'})}
+  d.querySelector('.arrow.prev').addEventListener('click',function(){step(-1)});
+  d.querySelector('.arrow.next').addEventListener('click',function(){step(1)});
+  looks.forEach(function(l){var a=l.querySelector('.look__ask');a.href=wa('Здравствуйте! Пишу с сайта. Интересует модель №'+l.dataset.n+' ('+l.dataset.d.toLowerCase()+'). Есть ли в наличии и какие размеры?');a.target='_blank';a.rel='noopener'});
+
+  /* примерочная */
+  var st={who:'',len:'',color:'',feat:[],size:''}, labels={len:'',color:'',feat:{}};
+  d.querySelectorAll('#quiz [data-q]').forEach(function(g){
+    var q=g.dataset.q, multi=g.hasAttribute('data-multi');
+    g.querySelectorAll('.opt').forEach(function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){
+      var v=b.dataset.v, on=b.getAttribute('aria-pressed')==='true';
+      if(multi){b.setAttribute('aria-pressed',!on); st[q]=on?st[q].filter(function(x){return x!==v}):st[q].concat(v); labels.feat[v]=b.dataset.t}
+      else{g.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed','false')}); if(!on){b.setAttribute('aria-pressed','true');st[q]=v;if(b.dataset.t!==undefined)labels[q]=b.dataset.t}else{st[q]='';labels[q]=''}}
+      render();
+    })});
+  });
+  d.getElementById('budget').addEventListener('input',render);
+  d.getElementById('credit').addEventListener('change',render);
+  var grid=d.getElementById('resGrid'), cnt=d.getElementById('resCnt'), sum=d.getElementById('resSum'), btn=d.getElementById('resWa'), last='';
+  function render(){
+    var scored=looks.filter(function(l){return l.dataset.dup!=='1'}).map(function(l){
+      var f=l.dataset.f.split(' '), s=0, exact=true;
+      if(st.color){if(l.dataset.c===st.color)s+=3;else exact=false}
+      if(st.len){if(l.dataset.l===st.len)s+=2;else exact=false}
+      st.feat.forEach(function(x){if(f.indexOf(x)>-1)s+=1;else exact=false});
+      return {l:l,s:s,exact:exact};
+    });
+    var any=st.color||st.len||st.feat.length, ex=scored.filter(function(o){return o.exact});
+    scored.sort(function(a,b){return b.s-a.s});
+    var rest=scored.filter(function(o){return !o.exact||!any}), pick=(any?ex.concat(rest):scored).slice(0,6);
+    cnt.textContent=!any?'Выберите параметры':(ex.length?'Точно подходит: '+ex.length+(ex.length<6?' · и похожие':''):'Точных нет — ближайшие');
+    var key=pick.map(function(o){return o.l.dataset.n}).join();
+    if(key!==last){last=key;grid.innerHTML='';pick.forEach(function(o,i){
+      var im=o.l.querySelector('img'), fg=d.createElement('figure');
+      fg.style.animationDelay=(i*50)+'ms';
+      fg.innerHTML='<img src="'+im.dataset.thumb+'" width="400" height="600" loading="lazy" decoding="async" alt="'+im.alt+'"><figcaption>№ '+o.l.dataset.n+'</figcaption>';
+      grid.appendChild(fg)})}
+    var lines=['Здравствуйте! Подбираю шубу на сайте.'];
+    if(st.who)lines.push('Для кого: '+st.who);
+    if(st.len)lines.push('Длина: '+labels.len);
+    if(st.color)lines.push('Цвет: '+labels.color);
+    if(st.feat.length)lines.push('Детали: '+st.feat.map(function(x){return labels.feat[x]}).join(', '));
+    if(st.size)lines.push('Размер: '+st.size);
+    var bud=d.getElementById('budget').value.trim(); if(bud)lines.push('Бюджет: '+bud);
+    if(d.getElementById('credit').checked)lines.push('Интересует рассрочка');
+    if(any)lines.push('Понравились модели с сайта: '+pick.slice(0,3).map(function(o){return '№'+o.l.dataset.n}).join(', '));
+    lines.push('Подскажите, что есть в наличии?');
+    sum.textContent=lines.join('\n'); btn.href=wa(lines.join('\n'));
+  }
+  render();
+
+  /* появления */
+  var rv=d.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(e){io.observe(e)})}
+  else rv.forEach(function(e){e.classList.add('in')});
+})();
 </script>
 </body>
 </html>
