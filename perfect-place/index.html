@@ -12,358 +12,459 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap"></noscript>
 <style>
-:root{--bg:#f6f1ea;--paper:#fffaf4;--ink:#2a1f1a;--mute:#6a5a50;--line:#e0d3c4;--clay:#84563f;--clay-2:#6d4633;--blush:#ecdccf;--dark:#261c17;--on-dark:#f3eadf;
---serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Jost,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;--pad:clamp(18px,5vw,64px);--max:1240px}
+:root{--bg:#ece4da;--card:#fffaf5;--ink:#2a1f1a;--mute:#6a5a50;--line:#e3d6c7;--clay:#8a5a43;--clay-2:#6f4734;--blush:#ead9cb;--dark:#261c17;--on-dark:#f3eadf;--gold:#d9b9a3;
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Jost,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;--pad:clamp(10px,2.2vw,28px);--in:clamp(18px,3.4vw,52px);--r:clamp(22px,2.6vw,36px);--max:1320px}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(16px,.35vw + 15px,18px)/1.6 var(--sans);overflow-x:hidden;padding-bottom:0}
-img{max-width:100%;height:auto;display:block}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(16px,.3vw + 15px,17.5px)/1.6 var(--sans);overflow-x:hidden}
+img,video{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(34px,5.2vw,68px)}
-h3{font-size:clamp(24px,2.6vw,34px)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;margin:0;letter-spacing:-.012em}
+h2{font-size:clamp(34px,4.6vw,62px)}
+h2 em,h1 em{font-style:italic;color:var(--clay)}
+h3{font-size:clamp(23px,2.2vw,30px)}
 p{margin:0 0 1em}
 .nw{white-space:nowrap}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.eyebrow{font:500 12.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+.sec{max-width:var(--max);margin:0 auto;padding:clamp(6px,.9vw,10px) var(--pad)}
+.card{background:var(--card);border-radius:var(--r);padding:var(--in)}
+.dark{background:var(--dark);color:var(--on-dark)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--clay);border:1px solid currentColor;border-radius:999px;padding:6px 13px;margin-bottom:16px}
+.dark .eyebrow{color:var(--gold)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 28px;margin-bottom:clamp(22px,3vw,40px)}
+.head p{color:var(--mute);max-width:32em;margin:0}
+.dark .head p{color:rgba(243,234,223,.78)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:6px}
 .dark :focus-visible{outline-color:var(--on-dark)}
 
 .demo{background:var(--dark);color:var(--on-dark);font-size:13px;line-height:1.35;text-align:center;padding:7px 14px}
 .demo b{font-weight:500}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:0 26px;border-radius:999px;border:1.5px solid var(--clay);background:var(--clay);color:#fff;font:500 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s,border-color .2s}
-.btn:hover{background:var(--clay-2);border-color:var(--clay-2);transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid var(--clay);background:var(--clay);color:#fff;font:500 16px/1.1 var(--sans);text-decoration:none;text-align:center;cursor:pointer;transition:background .2s,color .2s,transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{background:var(--clay-2);border-color:var(--clay-2);transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(42,31,26,.7)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(42,31,26,.45)}
+.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
 .dark .btn{background:var(--on-dark);border-color:var(--on-dark);color:var(--dark)}
 .dark .btn:hover{background:#fff;border-color:#fff}
-.dark .btn.ghost{background:transparent;color:var(--on-dark);border-color:rgba(243,234,223,.55)}
+.dark .btn.ghost{background:transparent;color:var(--on-dark);border-color:rgba(243,234,223,.5)}
 .dark .btn.ghost:hover{background:var(--on-dark);color:var(--dark)}
 .link{display:inline-flex;align-items:center;gap:.4em;min-height:44px;font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}
 .link:hover{color:var(--clay)}
-.dark .link:hover{color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;font:400 15px/1 var(--sans);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--clay);color:var(--clay)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
 
-header.top{position:sticky;top:0;z-index:30;background:rgba(246,241,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.top{position:sticky;top:8px;z-index:30;max-width:var(--max);margin:8px auto 0;padding:0 var(--pad)}
+.top .bar0{display:flex;align-items:center;gap:16px;min-height:64px;padding:8px 10px 8px 20px;border-radius:999px;background:rgba(255,250,245,.9);backdrop-filter:blur(12px);box-shadow:0 10px 30px -22px rgba(42,31,26,.6)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-height:44px}
-.brand img{width:46px;height:auto}
-.brand span{font:600 22px/1 var(--serif);letter-spacing:.01em}
-.top nav{display:none;gap:26px}
-.top nav a{font-size:15.5px;text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
+.brand img{width:44px;height:auto}
+.brand span{font:600 22px/1 var(--serif)}
+.top nav{display:none;gap:22px}
+.top nav a{font-size:15px;text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
 .top nav a:hover{border-color:var(--clay);color:var(--clay)}
-.top .btn{min-height:44px;padding:0 20px;font-size:15px}
-.top .tel{display:none;font-weight:500;text-decoration:none;white-space:nowrap}
+.top .tel{display:none;font-weight:500;text-decoration:none;white-space:nowrap;min-height:44px;align-items:center}
 .top .tel:hover{color:var(--clay)}
-@media(min-width:900px){.top nav{display:flex}.top .tel{display:inline-flex;align-items:center;min-height:44px}}
+@media(min-width:1000px){.top nav{display:flex}.top .tel{display:inline-flex}}
 
-.hero{position:relative;padding:clamp(28px,6vw,72px) 0 clamp(40px,7vw,96px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(26px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(56px,11.5vw,148px);line-height:.88;margin:14px 0 6px}
-.hero h1 em{display:block;font-style:italic;font-size:.34em;line-height:1.2;letter-spacing:0;color:var(--clay);margin-top:.35em}
-.hero .lead{font-size:clamp(17px,1.5vw,21px);max-width:31em;color:var(--mute);margin:20px 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.status{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px;color:var(--mute)}
+.hero .card{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:clamp(14px,1.6vw,22px)}
+.hero .txt{padding:clamp(10px,2.4vw,36px) clamp(6px,2vw,30px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(42px,6.6vw,92px);line-height:.95}
+.hero h1 span{display:block;font:400 clamp(16px,1.5vw,20px)/1.4 var(--sans);letter-spacing:0;color:var(--mute);margin-top:16px;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.chips .chip{min-height:44px;font-size:14px;padding:0 14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;margin:20px 0 0;font-size:15px;color:var(--mute)}
 .status b{font-weight:500;color:var(--ink)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3f8f5b;margin-right:7px;vertical-align:1px}
 .dot.off{background:#b98a6e}
-.stroke{position:absolute;left:-4%;top:8%;width:min(62vw,760px);height:auto;opacity:.5;pointer-events:none}
-.portrait{position:relative;justify-self:end;width:min(100%,460px);margin-right:clamp(0px,2vw,26px)}
-.portrait::before{content:"";position:absolute;inset:22px -18px -18px 22px;border:1px solid var(--clay);border-radius:4px}
-.portrait img{position:relative;border-radius:4px;aspect-ratio:3/4;object-fit:cover;width:100%}
-.portrait figcaption{position:absolute;left:-14px;bottom:26px;background:var(--paper);border:1px solid var(--line);padding:12px 16px;border-radius:4px;font-size:14px;line-height:1.35;box-shadow:0 12px 30px -18px rgba(42,31,26,.5)}
-.portrait figcaption b{display:block;font:600 21px/1.1 var(--serif)}
-@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
-@media(max-width:899px){.portrait{justify-self:center;width:min(86%,400px)}.portrait figcaption{left:-10px}}
+.pic{position:relative;border-radius:calc(var(--r) - 8px);overflow:hidden;min-height:420px;background:var(--blush)}
+.pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.pic::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,rgba(38,28,23,.72))}
+.pic .who{position:absolute;left:22px;bottom:20px;right:22px;z-index:1;color:#fff;font-size:15px;line-height:1.35;margin:0}
+.pic .who b{display:block;font:500 clamp(26px,2.6vw,34px)/1.05 var(--serif)}
+.pic .free{position:absolute;top:18px;right:18px;z-index:1;background:var(--card);color:var(--ink);border-radius:18px;padding:12px 16px 12px 14px;font-size:14px;line-height:1.3;text-decoration:none;display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px -18px rgba(0,0,0,.6);transition:transform .2s}
+.pic .free:hover{transform:translateY(-2px)}
+.pic .free i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font:500 13px var(--sans);font-style:normal}
+.pic .free b{display:block;font-weight:500}
+.pic .free em{display:block;font-style:normal}
+@media(max-width:899px){.hero .chips{order:5;margin:18px 0 0}.hero .status{order:4}.hero .cta{margin-top:22px}.hero .cta .btn{flex:1 1 auto}.pic .free{top:12px;right:auto;left:12px;padding:6px 16px 6px 6px;border-radius:999px;min-height:44px}.pic .free em{display:none}.pic .free i{width:32px;height:32px}}
+@media(min-width:900px){.hero .card{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}.pic{min-height:620px}}
 
-.dark{background:var(--dark);color:var(--on-dark)}
-.dark .eyebrow{color:#d9b9a3}
-.laser{padding:clamp(52px,8vw,112px) 0}
-.laser .head{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:clamp(28px,4vw,52px)}
-.laser .head p{color:rgba(243,234,223,.78);max-width:34em;margin:0}
-@media(min-width:900px){.laser .head{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end}}
-.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-@media(min-width:900px){.duo{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}.duo>.card:last-child{margin-top:56px}}
-.card{position:relative;border:1px solid rgba(243,234,223,.2);border-radius:6px;padding:clamp(22px,3vw,38px);overflow:hidden;display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.03)}
-.card .big{font:500 clamp(76px,11vw,150px)/.8 var(--serif);color:#d9b9a3;letter-spacing:-.03em}
-.card .big small{font-size:.24em;letter-spacing:.04em;display:block;line-height:1.3;margin-top:.5em;color:var(--on-dark);font-family:var(--sans);font-weight:400}
-.card p{margin:0;color:rgba(243,234,223,.84)}
-.card .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
-.card.men{padding:0}
-.card.men .pic{position:relative}
-.card.men .pic img{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:50% 38%}
-.card.men .txt{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:14px;flex:1}
-.tag{display:inline-block;align-self:flex-start;border:1px solid rgba(243,234,223,.45);border-radius:999px;padding:5px 13px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
-.facts{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(243,234,223,.18);border:1px solid rgba(243,234,223,.18);border-radius:6px;overflow:hidden}
-.facts li{background:var(--dark);padding:16px 18px;font-size:15px;line-height:1.4}
+.mq{overflow:hidden;padding:clamp(14px,2vw,24px) 0;white-space:nowrap;font:italic 500 clamp(24px,3.2vw,44px)/1 var(--serif);color:var(--clay)}
+.mq div{display:inline-block;animation:mq 46s linear infinite}
+.mq span::after{content:"✦";font-style:normal;font-size:.45em;margin:0 .9em;vertical-align:.35em;color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.stats div{background:var(--card);border-radius:calc(var(--r) - 8px);padding:clamp(16px,2vw,26px)}
+.stats b{display:block;font:500 clamp(38px,4.6vw,64px)/.95 var(--serif);color:var(--clay)}
+.stats span{display:block;font-size:14.5px;line-height:1.4;color:var(--mute);margin-top:8px}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:900px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.offer{border:1px solid rgba(243,234,223,.16);border-radius:calc(var(--r) - 10px);overflow:hidden;background:rgba(255,255,255,.035);display:flex;flex-direction:column}
+.offer .ph{position:relative;aspect-ratio:16/11;overflow:hidden}
+.offer .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.offer:hover .ph img{transform:scale(1.04)}
+.offer .ph .tag{position:absolute;left:14px;top:14px;background:var(--on-dark);color:var(--dark);border-radius:999px;padding:6px 14px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.offer .ph .pct{position:absolute;right:14px;bottom:10px;font:500 clamp(64px,8vw,112px)/.8 var(--serif);color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.55);letter-spacing:-.03em}
+.offer .ph.type{background:radial-gradient(120% 100% at 0 0,#a87458,#6f4734 55%,#4a2f23);display:flex;align-items:flex-end;padding:clamp(16px,2vw,26px)}
+.offer .ph.type::before{content:"";position:absolute;right:-70px;top:-70px;width:250px;height:250px;border-radius:50%;border:1px solid rgba(255,255,255,.28);box-shadow:0 0 0 34px rgba(255,255,255,.05),0 0 0 72px rgba(255,255,255,.035)}
+.ess{position:relative;color:#fff}
+.ess i{display:block;font:italic 500 clamp(30px,3.4vw,46px)/1 var(--serif);color:var(--gold)}
+.ess ul{list-style:none;margin:8px 0 0;padding:0;font-size:15px;line-height:1.5}
+.ess li::before{content:"+ ";color:var(--gold)}
+.ess b{display:block;font:500 clamp(30px,3vw,42px)/1 var(--serif);margin-top:8px}
+.ess small{font:400 14px var(--sans)}
+.offer .tx{padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;gap:12px;flex:1}
+.offer p{margin:0;color:rgba(243,234,223,.84)}
+.offer .cta{margin-top:auto;padding-top:8px}
+.facts{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.facts li{border:1px solid rgba(243,234,223,.16);border-radius:18px;padding:14px 16px;font-size:14.5px;line-height:1.4;color:rgba(243,234,223,.86)}
+.facts b{display:block;font:500 28px/1 var(--serif);color:var(--gold);margin-bottom:6px}
 @media(min-width:900px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.pay{margin:22px 0 0;font-size:14.5px;color:rgba(243,234,223,.7)}
+.pay{margin:18px 0 0;font-size:14.5px;color:rgba(243,234,223,.66)}
 
-.finder{padding:clamp(52px,8vw,112px) 0}
-.finder .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-@media(min-width:900px){.finder .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}}
+.finder .card{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vw,48px)}
+@media(min-width:900px){.finder .card{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start}}
 .finder .intro p{color:var(--mute);max-width:26em;margin-top:16px}
-.quiz{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,36px);min-height:340px}
+.quiz{background:var(--bg);border-radius:calc(var(--r) - 10px);padding:clamp(18px,2.6vw,34px);min-height:350px}
 .steps{display:flex;gap:6px;margin-bottom:22px}
-.steps i{flex:1;height:3px;background:var(--line);border-radius:2px;transition:background .3s}
+.steps i{flex:1;height:4px;background:rgba(42,31,26,.12);border-radius:2px}
 .steps i.on{background:var(--clay)}
-.quiz legend{font:500 clamp(26px,3vw,36px)/1.1 var(--serif);padding:0;margin-bottom:18px}
+.quiz legend{font:500 clamp(26px,2.8vw,36px)/1.1 var(--serif);padding:0;margin-bottom:18px}
 .quiz fieldset{border:0;margin:0;padding:0;min-width:0}
 .opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:12px 18px;border:1px solid var(--line);border-radius:6px;background:#fff;font:400 16.5px/1.35 var(--sans);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
-.opt:hover{border-color:var(--clay);background:var(--blush);transform:translateX(3px)}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 20px;border:1px solid transparent;border-radius:18px;background:var(--card);font:400 16.5px/1.35 var(--sans);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:var(--clay);transform:translateX(4px)}
 .opt::after{content:"→";margin-left:auto;color:var(--clay)}
-.back{background:none;border:0;padding:0;margin-top:18px;min-height:44px;font:500 15px var(--sans);color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.back{background:none;border:0;padding:0;margin-top:16px;min-height:44px;font:500 15px var(--sans);color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .back:hover{color:var(--ink)}
 .res{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.res img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:230px}
+.res img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:220px}
 @media(min-width:620px){.res{grid-template-columns:200px minmax(0,1fr);align-items:start}}
-.res h3{margin:6px 0 10px}
+.res h3{margin:0 0 10px}
 .res p{color:var(--mute);margin-bottom:.7em}
 .res .note{border-left:2px solid var(--clay);padding-left:14px;color:var(--ink)}
-.res .cta{margin-top:16px}
+.res .cta{margin-top:14px}
 
-.services{padding:clamp(20px,4vw,48px) 0 clamp(52px,8vw,112px)}
-.services .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:clamp(22px,3vw,40px)}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);column-gap:clamp(24px,4vw,64px)}
-@media(min-width:900px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.list a{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:92px;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s,padding .2s}
-.list a:hover{background:var(--paper);padding-left:12px;padding-right:12px}
-.list .th{width:68px;height:68px;border-radius:4px;object-fit:cover;background:var(--blush)}
-.list span.th{display:grid;place-items:center;font:500 26px/1 var(--serif);color:var(--clay)}
-.list b{display:block;font:500 clamp(21px,2vw,26px)/1.15 var(--serif)}
-.list small{display:block;font-size:14.5px;line-height:1.4;color:var(--mute);margin-top:3px}
-.list .go{font-size:14px;font-weight:500;color:var(--clay);white-space:nowrap}
+.gal{padding-left:0;padding-right:0;max-width:none}
+.gal .head{max-width:var(--max);margin-left:auto;margin-right:auto;padding:clamp(20px,3vw,40px) calc(var(--pad) + var(--in)) 0}
+.gal .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px calc(var(--pad) + 4px) 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.shot{position:relative;flex:none;width:min(72vw,330px);aspect-ratio:3/4;border-radius:calc(var(--r) - 8px);overflow:hidden;scroll-snap-align:center;background:var(--blush);margin:0}
+.shot:nth-child(3n+2){margin-top:26px}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.shot:hover img{transform:scale(1.05)}
+.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,250,245,.92);border-radius:999px;padding:6px 14px;font-size:13.5px;line-height:1.2}
+.shot[hidden]{display:none}
+.arrows{display:flex;gap:8px;justify-content:center;margin-top:2px}
+.arr{width:52px;height:52px;border-radius:50%;border:1px solid rgba(42,31,26,.35);background:var(--card);font:400 20px/1 var(--sans);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.arr:hover{background:var(--ink);color:var(--card)}
 
-.about{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(52px,8vw,112px) 0}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,72px)}
-@media(min-width:900px){.about .wrap{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start}}
-.collage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.collage img{border-radius:4px;object-fit:cover;width:100%;height:100%}
-.collage .a{grid-column:1/5;aspect-ratio:4/5}
-.collage .b{grid-column:5/7;aspect-ratio:2/3;align-self:end}
-.collage .c{grid-column:2/6;aspect-ratio:16/10;object-position:50% 38%}
-.about h2{margin:10px 0 18px}
+details.acc{background:var(--card);border-radius:calc(var(--r) - 10px);margin-bottom:10px;overflow:hidden}
+details.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:16px;align-items:center;padding:clamp(16px,2vw,24px) clamp(18px,2.6vw,34px);min-height:64px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary b{display:block;font:500 clamp(23px,2.3vw,31px)/1.1 var(--serif)}
+details.acc summary small{display:block;font-size:14.5px;color:var(--mute);margin-top:4px;line-height:1.4}
+details.acc summary i{width:48px;height:48px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font:400 24px/1 var(--sans);font-style:normal;color:var(--clay);transition:transform .3s,background .2s,color .2s}
+details.acc summary:hover i{background:var(--clay);color:#fff}
+details.acc[open] summary i{transform:rotate(45deg)}
+.acc .in{padding:0 clamp(18px,2.6vw,34px) clamp(18px,2.4vw,30px)}
+.acc .in>p{color:var(--mute);max-width:46em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 clamp(24px,4vw,56px)}
+@media(min-width:800px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols h4{font:500 12.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:14px 0 4px}
+.pr{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35}
+.pr span:last-child{white-space:nowrap;font-weight:500;text-align:right}
+.acc .cta{margin-top:18px}
+.faq details.acc summary b{font:500 clamp(18px,1.5vw,20px)/1.3 var(--sans)}
+.faq details.acc summary{grid-template-columns:minmax(0,1fr) 40px;padding-top:14px;padding-bottom:14px}
+.faq details.acc summary i{width:40px;height:40px;font-size:20px}
+.faq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 12px;align-items:start}
+@media(min-width:900px){.faq .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.about .card{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+@media(min-width:900px){.about .card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.mosaic{position:sticky;top:96px}}
+.mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.mosaic img{border-radius:18px;object-fit:cover;width:100%;height:100%}
+.mosaic .a{grid-column:1/5;aspect-ratio:4/5}
+.mosaic .b{grid-column:5/7;aspect-ratio:2/5}
+.mosaic .c{grid-column:1/4;aspect-ratio:1}
+.mosaic .d{grid-column:4/7;aspect-ratio:1;object-position:50% 30%}
+.mosaic .e{grid-column:1/7;aspect-ratio:16/7}
 .about p{color:var(--mute);max-width:36em}
-.founder{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
-.founder h3{margin-bottom:10px}
-.adv{list-style:none;counter-reset:a;margin:30px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-.adv li{counter-increment:a;display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:14px 0;border-top:1px solid var(--line)}
-.adv li::before{content:"0" counter(a);font:500 22px/1.2 var(--serif);color:var(--clay)}
-.adv b{display:block;font-weight:500}
-.adv span{display:block;font-size:15px;color:var(--mute);line-height:1.45}
+.team{list-style:none;margin:22px 0;padding:0;border-top:1px solid var(--line)}
+.team li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.team b{font:500 clamp(22px,2vw,27px)/1.1 var(--serif)}
+.team span{font-size:14.5px;color:var(--mute);text-align:right}
+.adv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.adv li{background:var(--bg);border-radius:18px;padding:16px}
+.adv li:last-child{grid-column:1/-1}
+.adv b{display:block;font-weight:500;margin-bottom:4px}
+.adv span{display:block;font-size:14.5px;color:var(--mute);line-height:1.45}
 
-.contact{padding:clamp(52px,8vw,112px) 0 clamp(40px,6vw,80px)}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(26px,4vw,56px)}
-@media(min-width:900px){.contact .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
-.contact h2{margin:10px 0 22px}
-.info{display:grid;gap:14px;margin:0 0 24px}
+.rev .card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center;background:var(--clay);color:#fff}
+.rev h2{color:#fff}
+.rev p{margin:10px 0 0;color:rgba(255,255,255,.86);max-width:34em}
+.rev .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.rev .btn:hover{background:var(--card);border-color:var(--card)}
+.rev .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.rev .btn.ghost:hover{background:#fff;color:var(--ink)}
+@media(min-width:900px){.rev .card{grid-template-columns:minmax(0,1fr) auto}}
+
+.posts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:800px){.posts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.post{display:flex;flex-direction:column;background:var(--card);border-radius:calc(var(--r) - 8px);overflow:hidden;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.post:hover{transform:translateY(-4px);box-shadow:0 22px 40px -30px rgba(42,31,26,.7)}
+.post img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.post div{padding:18px 20px 22px}
+.post small{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+.post b{display:block;font:500 clamp(22px,2vw,27px)/1.12 var(--serif);margin:8px 0 10px}
+.post span{font-size:14.5px;font-weight:500;color:var(--clay)}
+.more{display:grid;grid-template-columns:minmax(0,1fr);gap:0 12px;margin-top:12px}
+@media(min-width:800px){.more{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.more a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 20px;margin-bottom:8px;background:var(--card);border-radius:18px;text-decoration:none;font-size:15.5px;line-height:1.3;transition:background .2s,color .2s}
+.more a span{color:var(--clay)}
+.more a:hover{background:var(--ink);color:var(--card)}
+.more a:hover span{color:var(--card)}
+
+.contact .card{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3.4vw,48px)}
+@media(min-width:900px){.contact .card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.info{display:grid;gap:14px;margin:6px 0 24px}
 .info div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;font-size:16.5px}
 .info dt{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);padding-top:5px}
 .info dd{margin:0}
 .info a{display:inline-block;padding:11px 0;margin:-11px 0;text-underline-offset:4px}
 .info a:hover{color:var(--clay)}
-.map{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--blush);aspect-ratio:4/3}
-@media(min-width:900px){.map{aspect-ratio:16/11}}
+.map{border-radius:calc(var(--r) - 10px);overflow:hidden;background:var(--blush);aspect-ratio:4/3}
+@media(min-width:900px){.map{aspect-ratio:16/10}}
 .map iframe{width:100%;height:100%;border:0;display:block}
-form.ask{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+form.ask{margin-top:12px;background:var(--bg);border-radius:calc(var(--r) - 10px);padding:clamp(16px,2.2vw,26px);display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 @media(min-width:620px){form.ask{grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end}form.ask h3,form.ask .msg{grid-column:1/-1}}
-form.ask h3{font-size:clamp(22px,2.2vw,28px)}
 label{display:grid;gap:6px;font-size:13.5px;color:var(--mute)}
-input{min-height:50px;border:1px solid var(--line);border-radius:6px;padding:0 14px;font:400 16px var(--sans);color:var(--ink);background:#fff;width:100%}
+input{min-height:52px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font:400 16px var(--sans);color:var(--ink);background:var(--card);width:100%}
 input:hover{border-color:var(--clay)}
 .msg{font-size:14.5px;color:var(--mute);margin:0}
 .msg.ok{color:var(--ink)}
 
-footer{border-top:1px solid var(--line);padding:26px 0 110px;font-size:14.5px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+footer{max-width:var(--max);margin:0 auto;padding:22px calc(var(--pad) + 8px) 112px;font-size:14.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
 footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 footer a:hover{color:var(--ink)}
 footer .cp{margin-right:auto}
-@media(min-width:900px){footer{padding-bottom:30px}}
+@media(min-width:900px){footer{padding-bottom:34px}}
 
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(246,241,234,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-.bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:999px;border:1.5px solid var(--ink);font:500 15px/1 var(--sans);text-decoration:none;white-space:nowrap}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(236,228,218,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:999px;border:1.5px solid rgba(42,31,26,.5);font:500 15px/1 var(--sans);text-decoration:none;white-space:nowrap;background:var(--card)}
 .bar a:first-child{background:var(--clay);border-color:var(--clay);color:#fff}
-.bar a:active{transform:scale(.98)}
 .bar svg{width:17px;height:17px;flex:none}
-@media(min-width:900px){.bar{display:none}}
+.fab{display:none;position:fixed;right:26px;bottom:26px;z-index:40;width:112px;height:112px;border-radius:50%;background:var(--clay);color:#fff;place-items:center;text-align:center;text-decoration:none;font:500 15px/1.2 var(--sans);box-shadow:0 18px 40px -18px rgba(42,31,26,.8);transition:transform .25s,background .2s,opacity .3s}
+.fab{opacity:0;pointer-events:none}
+.fab.on{opacity:1;pointer-events:auto}
+.fab.on:hover{transform:scale(1.06);background:var(--clay-2)}
+.fab::before{content:"";position:absolute;inset:-7px;border:1px solid var(--clay);border-radius:50%;opacity:.55;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{to{transform:scale(1.18);opacity:0}}
+@media(min-width:900px){.bar{display:none}.fab{display:grid}}
 
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn,.opt,.list a{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.mq div,.fab::before{animation:none}.btn,.opt,.shot img,.offer .ph img,.post{transition:none}}
 </style>
 </head>
 <body>
 <div class="demo"><b>Demo concept.</b> Built from perfectplacebeauty.com content — not the official website.</div>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Perfect Place — home"><img src="img/logo.svg" alt="" width="46" height="32"><span>Perfect Place</span></a>
-    <nav aria-label="Site">
-      <a href="#laser">Laser</a>
-      <a href="#finder">Permanent Makeup</a>
-      <a href="#services">Services</a>
-      <a href="#about">Studio</a>
-      <a href="#contact">Contacts</a>
-    </nav>
-    <a class="tel" href="tel:+14452147232">(445)&nbsp;214-7232</a>
-    <a class="btn" href="https://perfectplacestudio.glossgenius.com/" target="_blank" rel="noopener">Book now</a>
-  </div>
-</header>
+<header class="top"><div class="bar0">
+  <a class="brand" href="#top" aria-label="Perfect Place — home"><img src="img/logo.svg" alt="" width="44" height="31"><span>Perfect Place</span></a>
+  <nav aria-label="Site">
+    <a href="#laser">Laser</a><a href="#finder">Permanent makeup</a><a href="#work">Our work</a><a href="#prices">Prices</a><a href="#about">Studio</a><a href="#faq">FAQ</a><a href="#contact">Contacts</a>
+  </nav>
+  <a class="tel" href="tel:+14452147232">(445)&nbsp;214-7232</a>
+  <a class="btn sm" href="https://perfectplacestudio.glossgenius.com/" target="_blank" rel="noopener">Book now</a>
+</div></header>
 
 <main id="top">
-<section class="hero">
-  <svg class="stroke" viewBox="0 0 760 260" fill="none" aria-hidden="true"><path d="M8 214C120 70 330 6 520 38c96 16 172 62 232 132" stroke="#d9c3b2" stroke-width="1.5"/><path d="M40 232C160 118 330 66 500 86c88 10 160 44 222 96" stroke="#e6d6c8" stroke-width="1"/></svg>
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Southampton, PA · Permanent makeup &amp; laser hair removal</p>
-      <h1>Perfect Place <em>by Iryna Sakharova</em></h1>
-      <p class="lead">Discover the ease of permanent makeup. Each treatment is tailored for a&nbsp;seamless, natural look.</p>
-      <div class="cta">
-        <a class="btn" href="https://perfectplacestudio.glossgenius.com/" target="_blank" rel="noopener">Book online</a>
-        <a class="btn ghost" href="tel:+14452147232">Call <span class="nw">(445)&nbsp;214-7232</span></a>
-      </div>
-      <p class="status"><span><span class="dot" id="dot"></span><b id="open">Mon–Fri <span class="nw">9:00 am – 7:00 pm</span></b></span><span>260 Knowles Ave, Unit&nbsp;116</span></p>
+<section class="sec hero"><div class="card">
+  <div class="txt">
+    <p class="eyebrow" style="align-self:flex-start">Studio in Southampton, PA</p>
+    <h1>Permanent makeup <em>&amp;</em> laser hair removal<span>Natural permanent makeup, laser hair removal, lashes and sugar waxing at Iryna Sakharova’s studio. Each treatment is tailored for a&nbsp;seamless, natural look.</span></h1>
+    <div class="chips" aria-label="Services">
+      <a class="chip" href="#finder">permanent makeup</a><a class="chip" href="#laser">laser hair removal</a><a class="chip" href="#laser">men’s laser</a><a class="chip" href="#p-lashes">lashes</a><a class="chip" href="#p-brows">brows</a><a class="chip" href="#p-sugar">sugar waxing</a><a class="chip" href="#p-makeup">makeup &amp; hair</a><a class="chip" href="#p-pmu">PMU removal</a>
     </div>
-    <figure class="portrait">
-      <img src="img/iryna-720.webp" srcset="img/iryna-720.webp 720w, img/iryna-1200.webp 1200w" sizes="(min-width:900px) 460px, 86vw" width="720" height="960" alt="Iryna Sakharova, founder of Perfect Place Studio" fetchpriority="high">
-      <figcaption><b>Iryna Sakharova</b>Founder · over 20&nbsp;years in&nbsp;beauty</figcaption>
-    </figure>
+    <div class="cta">
+      <a class="btn" href="https://perfectplacestudio.glossgenius.com/" target="_blank" rel="noopener">Book online</a>
+      <a class="btn ghost" href="tel:+14452147232">Call <span class="nw">(445)&nbsp;214-7232</span></a>
+    </div>
+    <p class="status"><span><span class="dot" id="dot"></span><b id="open">Mon–Fri <span class="nw">9:00 am – 7:00 pm</span></b></span><span>260 Knowles Ave, Unit&nbsp;116</span></p>
   </div>
-</section>
+  <div class="pic">
+    <img src="img/iryna-720.webp" srcset="img/iryna-720.webp 720w, img/iryna-1200.webp 1200w" sizes="(min-width:900px) 44vw, 94vw" width="720" height="960" alt="Iryna Sakharova, founder of Perfect Place Studio" fetchpriority="high">
+    <a class="free" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-c4818548-bd6b-4fc6-b200-164726737861" target="_blank" rel="noopener"><i>$0</i><span><b>Free PMU consultation</b><em>Schedule yours today →</em></span></a>
+    <p class="who"><b>Iryna Sakharova</b>Founder · over 20&nbsp;years in the beauty industry</p>
+  </div>
+</div></section>
 
-<section class="laser dark" id="laser">
-  <div class="wrap">
-    <div class="head rv">
-      <div><p class="eyebrow">Special offers</p><h2>Laser hair removal</h2></div>
-      <p>Advanced diode laser technology with an integrated cooling system. Treatments performed under medical supervision, with a&nbsp;personalized plan for your skin and hair type.</p>
-    </div>
-    <div class="duo">
-      <article class="card rv">
-        <span class="tag">Women</span>
-        <p class="big">−20%<small>when you choose a&nbsp;6-session package</small></p>
-        <p>Or book <b>Essential</b>: full legs, Brazilian and underarms for <span class="nw">$320</span> per visit — save <span class="nw">$58</span> compared with booking the three areas separately.</p>
-        <div class="row">
+<div class="mq" aria-hidden="true"><div><span>Lip blush</span><span>Powder brows</span><span>Nano brows</span><span>Eyeliner</span><span>Laser hair removal</span><span>LED lash extensions</span><span>Lash lift</span><span>Sugar waxing</span><span>Makeup &amp; hair</span><span>Lip blush</span><span>Powder brows</span><span>Nano brows</span><span>Eyeliner</span><span>Laser hair removal</span><span>LED lash extensions</span><span>Lash lift</span><span>Sugar waxing</span><span>Makeup &amp; hair</span></div></div>
+
+<section class="sec"><div class="stats rv">
+  <div><b>20+</b><span>years in the beauty industry — two decades of specialized experience in permanent makeup</span></div>
+  <div><b>12</b><span>services in one studio: brows, lips, eyeliner, lashes, laser, sugaring, makeup</span></div>
+  <div><b>$0</b><span>consultation before permanent makeup procedures</span></div>
+  <div><b>−20%</b><span>on laser packages: 6&nbsp;sessions for women, 8-session course for men</span></div>
+</div></section>
+
+<section class="sec" id="laser"><div class="card dark">
+  <div class="head rv">
+    <div><p class="eyebrow">Special offers</p><h2>Laser hair <em style="color:var(--gold)">removal</em></h2></div>
+    <p>Advanced diode laser technology with an integrated cooling system. Treatments performed under medical supervision, with a&nbsp;personalized plan for your skin and hair type.</p>
+  </div>
+  <div class="duo">
+    <article class="offer rv">
+      <div class="ph type"><span class="tag">Women</span><div class="ess"><i>Essential</i><ul><li>Full legs</li><li>Brazilian</li><li>Underarms</li></ul><b><span class="nw">$320</span> <small>per visit</small></b></div><span class="pct">−20%</span></div>
+      <div class="tx">
+        <h3>Save 20% when you choose a&nbsp;6-session package</h3>
+        <p>Or book <b>Essential</b>: full legs, Brazilian and underarms for <span class="nw">$320</span> per visit — save <span class="nw">$58</span>.</p>
+        <div class="cta">
           <a class="btn" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-45c985bf-e329-4cbe-9ea9-2cb373f121f1" target="_blank" rel="noopener">Book Essential — <span class="nw">$320</span></a>
           <a class="btn ghost" href="https://www.perfectplacebeauty.com/laser-hair-removal" target="_blank" rel="noopener">See packages</a>
         </div>
-      </article>
-      <article class="card men rv">
-        <div class="pic"><img src="img/men-back-720.webp" srcset="img/men-back-720.webp 720w, img/men-back-1200.webp 1200w" sizes="(min-width:900px) 520px, 92vw" width="720" height="1280" loading="lazy" alt="Diode laser treatment of a male client's back at Perfect Place Studio"></div>
-        <div class="txt">
-          <span class="tag">New for men</span>
-          <h3>Less daily shaving. A&nbsp;cleaner beard line.</h3>
-          <p>Free 15-minute consult + test patch. Save 20% on an&nbsp;8-session course.</p>
-          <div class="row">
-            <a class="btn" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-bf23dde6-eca3-47ed-beac-172c75d5a2b6" target="_blank" rel="noopener">Free consult + test patch</a>
-            <a class="btn ghost" href="https://www.perfectplacebeauty.com/mens-laser-hair-removal-southampton-pa" target="_blank" rel="noopener">View prices</a>
-          </div>
+      </div>
+    </article>
+    <article class="offer rv">
+      <div class="ph"><img src="img/laser-w-720.webp" srcset="img/laser-w-720.webp 720w, img/laser-w-1200.webp 1200w" sizes="(min-width:900px) 46vw, 92vw" width="720" height="1080" loading="lazy" alt="Underarm laser hair removal for a male client at Perfect Place Studio"><span class="tag">New for men</span><span class="pct">−20%</span></div>
+      <div class="tx">
+        <h3>Less daily shaving. A&nbsp;cleaner beard line.</h3>
+        <p>Free 15-minute consult + test patch. Save 20% on an&nbsp;8-session course. Treatments with Sviatlana Bukouskaya.</p>
+        <div class="cta">
+          <a class="btn" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-bf23dde6-eca3-47ed-beac-172c75d5a2b6" target="_blank" rel="noopener">Free consult + test patch</a>
+          <a class="btn ghost" href="https://www.perfectplacebeauty.com/mens-laser-hair-removal-southampton-pa" target="_blank" rel="noopener">View prices</a>
         </div>
-      </article>
-    </div>
-    <ul class="facts rv">
-      <li>Most clients need a&nbsp;series of 6–8&nbsp;sessions</li>
-      <li>Sessions are typically spaced 4–8&nbsp;weeks apart</li>
-      <li>Suitable for a&nbsp;range of skin and hair types</li>
-      <li>Results vary by person and treatment area</li>
+      </div>
+    </article>
+  </div>
+  <ul class="facts rv">
+    <li><b>6–8</b>sessions — the series most clients need</li>
+    <li><b>4–8</b>weeks between sessions, typically</li>
+    <li><b>15&nbsp;min</b>free consult and test patch for men</li>
+    <li><b>$320</b>Essential per visit: full legs, Brazilian and underarms</li>
+  </ul>
+  <p class="pay">Pay over time with Afterpay, Affirm, or Klarna — available for eligible purchases; approval and payment terms vary by provider. Results vary by person and treatment area.</p>
+</div></section>
+
+<section class="sec finder" id="finder"><div class="card">
+  <div class="intro rv">
+    <p class="eyebrow">Permanent makeup</p>
+    <h2>Find your <em>technique</em></h2>
+    <p>Three quick questions — and you will see which treatment to ask about. The free consultation is available before permanent makeup procedures.</p>
+    <a class="link" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-c4818548-bd6b-4fc6-b200-164726737861" target="_blank" rel="noopener">Skip and book a free PMU consultation →</a>
+  </div>
+  <div class="quiz rv" id="quiz" aria-live="polite"><noscript><p>Brows, lips or eyeliner — book a free PMU consultation and our specialist will help you decide on the technique.</p></noscript></div>
+</div></section>
+
+<section class="sec gal" id="work">
+  <div class="head rv">
+    <div><p class="eyebrow">Studio portfolio</p><h2>Our <em>work</em></h2></div>
+    <div class="tools" id="filters" role="group" aria-label="Filter the gallery"></div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Gallery of studio work"></div>
+  <div class="arrows"><button class="arr" type="button" id="prev" aria-label="Previous photos">←</button><button class="arr" type="button" id="next" aria-label="Next photos">→</button></div>
+</section>
+
+<section class="sec" id="prices">
+  <div class="head rv" style="padding:clamp(20px,3vw,40px) var(--in) 0">
+    <div><p class="eyebrow">Services &amp; prices</p><h2>Choose your <em>service</em></h2></div>
+    <a class="link" href="https://perfectplacestudio.glossgenius.com/" target="_blank" rel="noopener">Full menu in online booking →</a>
+  </div>
+  <div id="acc" class="rv"></div>
+</section>
+
+<section class="sec about" id="about"><div class="card">
+  <div class="mosaic rv">
+    <img class="a" src="img/sign-720.webp" srcset="img/sign-720.webp 720w, img/sign-1200.webp 1200w" sizes="(min-width:900px) 30vw, 60vw" width="720" height="960" loading="lazy" alt="Reception desk with the Perfect Place by Iryna Sakharova sign">
+    <img class="b" src="img/process-720.webp" width="720" height="1080" loading="lazy" alt="An artist working with a client at Perfect Place Studio">
+    <img class="c" src="img/room-720.webp" width="720" height="960" loading="lazy" alt="Treatment room at Perfect Place Studio">
+    <img class="d" src="img/team-720.webp" width="720" height="960" loading="lazy" alt="The Perfect Place Studio team at the reception">
+    <img class="e" src="img/hall-720.webp" width="720" height="960" loading="lazy" alt="Inside Perfect Place Studio">
+  </div>
+  <div class="rv">
+    <p class="eyebrow">The studio</p>
+    <h2>Beauty should enhance who you are — <em>not change you</em></h2>
+    <p style="margin-top:18px">Perfect Place Studio is a&nbsp;space where natural beauty, expertise, and care come together. We focus on creating soft, balanced, and elegant results that highlight your natural features through precision, attention to detail, and a&nbsp;deep understanding of facial harmony.</p>
+    <p>Founder Iryna Sakharova is a&nbsp;highly experienced beauty professional with over 20&nbsp;years in the beauty industry and two decades of specialized experience in permanent makeup. Throughout her career, she has worked with thousands of clients.</p>
+    <ul class="team">
+      <li><b>Iryna Sakharova</b><span>Founder · permanent makeup</span></li>
+      <li><b>Maria</b><span>Makeup artist &amp; educator · brows</span></li>
+      <li><b>Sviatlana Bukouskaya</b><span>Laser hair removal</span></li>
     </ul>
-    <p class="pay">Pay over time with Afterpay, Affirm, or Klarna. Available for eligible purchases; approval and payment terms vary by provider.</p>
+    <ul class="adv">
+      <li><b>Natural results</b><span>Every procedure is designed to look soft, balanced, and harmonious.</span></li>
+      <li><b>Expert approach</b><span>Each treatment begins with a&nbsp;detailed consultation.</span></li>
+      <li><b>Safety &amp; sterility</b><span>Professional sterilization standards and high-quality products.</span></li>
+      <li><b>Personalized experience</b><span>Services tailored so results look natural and feel comfortable.</span></li>
+      <li><b>Attention to detail</b><span>Precision and detail are at the heart of everything we do — because small details create beautiful results.</span></li>
+    </ul>
   </div>
+</div></section>
+
+<section class="sec rev"><div class="card rv">
+  <div><h2>See what clients say</h2><p>Read reviews of Perfect Place Studio on Google, and follow new work on Instagram.</p></div>
+  <div class="cta"><a class="btn" href="https://share.google/uWT4hjPYwpWDGJSqI" target="_blank" rel="noopener">Reviews on Google</a><a class="btn ghost" href="https://www.instagram.com/perfectplace.pmu/" target="_blank" rel="noopener">Instagram</a></div>
+</div></section>
+
+<section class="sec faq" id="faq">
+  <div class="head rv" style="padding:clamp(20px,3vw,40px) var(--in) 0"><div><p class="eyebrow">FAQ</p><h2>Questions before <em>you book</em></h2></div></div>
+  <div class="grid rv" id="faqs"></div>
 </section>
 
-<section class="finder" id="finder">
-  <div class="wrap">
-    <div class="intro rv">
-      <p class="eyebrow">Permanent makeup</p>
-      <h2>Find your technique</h2>
-      <p>Three quick questions — and you will see which treatment to ask about. The free consultation is available before permanent makeup procedures.</p>
-      <a class="link" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-c4818548-bd6b-4fc6-b200-164726737861" target="_blank" rel="noopener">Skip and book a free PMU consultation →</a>
-    </div>
-    <div class="quiz rv" id="quiz" aria-live="polite">
-      <noscript><p>Brows, lips or eyeliner — book a free PMU consultation and our specialist will help you decide on the technique.</p></noscript>
-    </div>
+<section class="sec">
+  <div class="head rv" style="padding:clamp(20px,3vw,40px) var(--in) 0">
+    <div><p class="eyebrow">Journal</p><h2>From the <em>blog</em></h2></div>
+    <a class="link" href="https://www.perfectplacebeauty.com/blog" target="_blank" rel="noopener">All 35 articles →</a>
   </div>
+  <div class="posts rv" id="posts"></div>
+  <div class="more rv" id="more"></div>
 </section>
 
-<section class="services" id="services">
-  <div class="wrap">
-    <div class="head rv">
-      <div><p class="eyebrow">Perfect Place Studio</p><h2>Our services</h2></div>
-      <a class="link" href="https://perfectplacestudio.glossgenius.com/" target="_blank" rel="noopener">Full menu and prices →</a>
+<section class="sec contact" id="contact"><div class="card">
+  <div class="rv">
+    <p class="eyebrow">Contacts</p>
+    <h2>Visit the <em>studio</em></h2>
+    <dl class="info" style="margin-top:22px">
+      <div><dt>Address</dt><dd>260 Knowles Ave, Unit&nbsp;116<br>Southampton, PA&nbsp;18966</dd></div>
+      <div><dt>Hours</dt><dd>Mon–Fri: <span class="nw">9:00 am – 7:00 pm</span><br>Saturday: <span class="nw">9:00 am – 5:00 pm</span><br>Sunday: Closed</dd></div>
+      <div><dt>Phone</dt><dd><a class="nw" href="tel:+14452147232">(445) 214-7232</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:perfectplacepmu@gmail.com">perfectplacepmu@gmail.com</a></dd></div>
+    </dl>
+    <div class="cta">
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=260+Knowles+Ave+Unit+116+Southampton+PA+18966" target="_blank" rel="noopener">Directions · Google Maps</a>
+      <a class="btn ghost" href="https://maps.apple.com/?daddr=260+Knowles+Ave+Unit+116,+Southampton,+PA+18966" target="_blank" rel="noopener">Apple Maps</a>
     </div>
-    <ul class="list rv" id="list"></ul>
+    <p class="chips" style="margin-bottom:0"><a class="chip" href="https://www.instagram.com/perfectplace.pmu/" target="_blank" rel="noopener">Instagram</a><a class="chip" href="https://www.facebook.com/perfectplacepmu/" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://www.youtube.com/@PerfectPlaceStudio" target="_blank" rel="noopener">YouTube</a></p>
   </div>
-</section>
-
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="collage rv">
-      <img class="a" src="img/sign-720.webp" srcset="img/sign-720.webp 720w, img/sign-1200.webp 1200w" sizes="(min-width:900px) 380px, 62vw" width="720" height="960" loading="lazy" alt="Reception desk with the Perfect Place by Iryna Sakharova sign">
-      <img class="b" src="img/process-720.webp" width="720" height="1080" loading="lazy" alt="A brow artist working with a client at Perfect Place Studio">
-      <img class="c" src="img/team-720.webp" srcset="img/team-720.webp 720w, img/team-1200.webp 1200w" sizes="(min-width:900px) 380px, 62vw" width="720" height="960" loading="lazy" alt="The Perfect Place Studio team at the reception">
-    </div>
-    <div class="rv">
-      <p class="eyebrow">The studio</p>
-      <h2>Beauty should enhance who you are — not change you</h2>
-      <p>Perfect Place Studio is a&nbsp;space where natural beauty, expertise, and care come together. We focus on creating soft, balanced, and elegant results that highlight your natural features.</p>
-      <p>Our studio follows strict hygiene and sterilization protocols, uses high-quality materials, and provides personalized consultations to ensure the best possible results.</p>
-      <div class="founder">
-        <h3>Founder</h3>
-        <p>Iryna Sakharova is a&nbsp;highly experienced beauty professional with over 20&nbsp;years in the beauty industry and two decades of specialized experience in permanent makeup. Throughout her career, she has worked with thousands of clients.</p>
-      </div>
-      <ol class="adv">
-        <li><div><b>Natural results</b><span>Every procedure is designed to look soft, balanced, and harmonious.</span></div></li>
-        <li><div><b>Expert approach</b><span>Each treatment begins with a&nbsp;detailed consultation.</span></div></li>
-        <li><div><b>Safety &amp; sterility</b><span>Professional sterilization standards and high-quality products.</span></div></li>
-        <li><div><b>Personalized experience</b><span>Services are tailored so results look natural and feel comfortable.</span></div></li>
-        <li><div><b>Attention to detail</b><span>Small details create beautiful results.</span></div></li>
-      </ol>
-    </div>
+  <div class="rv">
+    <div class="map"><iframe title="Perfect Place Studio on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=260+Knowles+Ave+Unit+116,+Southampton,+PA+18966&z=15&output=embed"></iframe></div>
+    <form class="ask" id="ask" novalidate>
+      <h3>Questions? We will call you back</h3>
+      <label>Name<input name="name" autocomplete="name"></label>
+      <label>Phone*<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <button class="btn" type="submit">Send</button>
+      <p class="msg" id="msg">To book an appointment or a&nbsp;free consultation, use the booking buttons.</p>
+    </form>
   </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Contacts</p>
-      <h2>Visit the studio</h2>
-      <dl class="info">
-        <div><dt>Address</dt><dd>260 Knowles Ave, Unit&nbsp;116<br>Southampton, PA&nbsp;18966</dd></div>
-        <div><dt>Hours</dt><dd>Mon–Fri: <span class="nw">9:00 am – 7:00 pm</span><br>Saturday: <span class="nw">9:00 am – 5:00 pm</span><br>Sunday: Closed</dd></div>
-        <div><dt>Phone</dt><dd><a class="nw" href="tel:+14452147232">(445) 214-7232</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:perfectplacepmu@gmail.com">perfectplacepmu@gmail.com</a></dd></div>
-      </dl>
-      <div class="cta">
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=260+Knowles+Ave+Unit+116+Southampton+PA+18966" target="_blank" rel="noopener">Directions · Google Maps</a>
-        <a class="btn ghost" href="https://maps.apple.com/?daddr=260+Knowles+Ave+Unit+116,+Southampton,+PA+18966" target="_blank" rel="noopener">Apple Maps</a>
-      </div>
-    </div>
-    <div class="rv">
-      <div class="map"><iframe title="Perfect Place Studio on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=260+Knowles+Ave+Unit+116,+Southampton,+PA+18966&z=15&output=embed"></iframe></div>
-      <form class="ask" id="ask" novalidate>
-        <h3>Questions? We will call you back</h3>
-        <label>Name<input name="name" autocomplete="name"></label>
-        <label>Phone*<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
-        <button class="btn" type="submit">Send</button>
-        <p class="msg" id="msg">To book an appointment or a&nbsp;free consultation, use the booking buttons.</p>
-      </form>
-    </div>
-  </div>
-</section>
+</div></section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span class="cp">© 2024–2026 Perfect Place Studio. All rights reserved.</span>
-    <a href="https://www.instagram.com/perfectplace.pmu/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.facebook.com/perfectplacepmu/" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://www.youtube.com/@PerfectPlaceStudio" target="_blank" rel="noopener">YouTube</a>
-    <a href="https://www.perfectplacebeauty.com/blog" target="_blank" rel="noopener">Blog</a>
-  </div>
+  <span class="cp">© 2024–2026 Perfect Place Studio. All rights reserved.</span>
+  <a href="https://www.instagram.com/perfectplace.pmu/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.facebook.com/perfectplacepmu/" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://www.youtube.com/@PerfectPlaceStudio" target="_blank" rel="noopener">YouTube</a>
+  <a href="https://www.perfectplacebeauty.com/blog" target="_blank" rel="noopener">Blog</a>
 </footer>
 
+<a class="fab" href="https://perfectplacestudio.glossgenius.com/" target="_blank" rel="noopener"><span>Book<br>online</span></a>
 <nav class="bar" aria-label="Quick actions">
   <a href="https://perfectplacestudio.glossgenius.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book</a>
   <a href="tel:+14452147232"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Call</a>
@@ -373,48 +474,87 @@ footer .cp{margin-right:auto}
 <script>
 (function(){
 var GG='https://perfectplacestudio.glossgenius.com/',BK=GG+'book?service_token=1000f-',W='https://www.perfectplacebeauty.com/';
-var CONSULT=BK+'c4818548-bd6b-4fc6-b200-164726737861';
-
-/* services */
-var S=[
-['PMU Lips','Beautiful, natural-looking lips — without daily makeup.','lips',BK+'2fb5dd0e-388c-439c-ad56-0431fc2463a0','Book'],
-['Laser Hair Removal','Advanced diode laser with an integrated cooling system.','','#laser','Offers'],
-['Men’s Laser','Free 15-minute consult + test patch.','','#laser','Offers'],
-['PMU Powder Eyebrows','Soft, natural-looking eyebrows designed to enhance your features.','powder',BK+'8e4113c3-87a9-44b8-85bb-15ed2c72b037','Book'],
-['PMU Eyeliner','Enhance your eyes with soft, natural-looking definition.','eyeliner',GG,'Book'],
-['Nano / Hair Stroke Brows','A modern alternative to traditional microblading.','nano',BK+'368c266f-2c98-4dd9-8b44-78c3ab6ea7bc','Book'],
-['LED Lash Extensions','From soft definition to expressive volume. Full sets start at $135.','lashes',W+'eyelash-extensions','Details'],
-['Organic Brows & Lash Lift','Lash Lift adds curl and definition to your own lashes: $110 · 70 minutes.','organic',BK+'91d004ee-d9cf-4374-aa67-9f6d5aad14f5','Book'],
-['Brows: Shaping, Tinting & Care','','',GG,'Menu'],
-['Sugar Waxing','Brazilian, bikini line, underarms, facial and body services.','',W+'sugaring-southampton-pa','Details'],
-['Makeup & Hair Styling','For parties, photoshoots, and special events.','makeup',W+'makeup-southampton-pa','Details'],
-['PMU / Tattoo Removal','Correct or remove unwanted permanent makeup safely and professionally.','removal',CONSULT,'Consult']];
-var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
-document.getElementById('list').innerHTML=S.map(function(s,i){
-  var th=s[2]?'<img class="th" src="img/'+s[2]+'-360.webp" width="68" height="68" loading="lazy" alt="">':'<span class="th" aria-hidden="true">'+(i<9?'0':'')+(i+1)+'</span>';
-  var ext=s[3].charAt(0)==='#'?'':' target="_blank" rel="noopener"';
-  return '<li><a href="'+s[3]+'"'+ext+'>'+th+'<span><b>'+esc(s[0])+'</b>'+(s[1]?'<small>'+esc(s[1])+'</small>':'')+'</span><span class="go">'+s[4]+' →</span></a></li>';
-}).join('');
+var CONSULT=BK+'c4818548-bd6b-4fc6-b200-164726737861',LIPS=BK+'2fb5dd0e-388c-439c-ad56-0431fc2463a0',POWDER=BK+'8e4113c3-87a9-44b8-85bb-15ed2c72b037',NANO=BK+'368c266f-2c98-4dd9-8b44-78c3ab6ea7bc',LIFT=BK+'91d004ee-d9cf-4374-aa67-9f6d5aad14f5',ESS=BK+'45c985bf-e329-4cbe-9ea9-2cb373f121f1',MEN=BK+'bf23dde6-eca3-47ed-beac-172c75d5a2b6';
+var $=function(i){return document.getElementById(i)};
+var a=function(h,t,g){return '<a class="btn sm'+(g?' ghost':'')+'" href="'+h+'" target="_blank" rel="noopener">'+t+'</a>'};
 
 /* open now, studio time (America/New_York) */
 try{
   var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
-  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),t=(+p.hour%24)*60+ +p.minute;
+  var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],d=D.indexOf(p.weekday),t=(+p.hour%24)*60+ +p.minute;
   var H=[null,[540,1140],[540,1140],[540,1140],[540,1140],[540,1140],[540,1020]];
   var f=function(m){var h=Math.floor(m/60);return (h%12||12)+':'+('0'+m%60).slice(-2)+(h<12?' am':' pm')};
-  var el=document.getElementById('open'),dot=document.getElementById('dot'),h=H[d];
-  if(h&&t>=h[0]&&t<h[1]){el.innerHTML='Open now · until <span class="nw">'+f(h[1])+'</span>'}
-  else{dot.className='dot off';var n=d,k=0;if(!(h&&t<h[0])){do{n=(n+1)%7;k++}while(!H[n])}
-    el.innerHTML='Closed now · opens '+(k===0?'today':k===1?'tomorrow':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][n])+' <span class="nw">'+f(H[n][0])+'</span>'}
+  var h=H[d];
+  if(h&&t>=h[0]&&t<h[1]){$('open').innerHTML='Open now · until <span class="nw">'+f(h[1])+'</span>'}
+  else{$('dot').className='dot off';var n=d,k=0;if(!(h&&t<h[0])){do{n=(n+1)%7;k++}while(!H[n])}
+    $('open').innerHTML='Closed now · opens '+(k===0?'today':k===1?'tomorrow':D[n])+' <span class="nw">'+f(H[n][0])+'</span>'}
 }catch(e){}
 
+/* gallery */
+var G=[['lips','Lips','Lip blush'],['g-browface','Brows','Brows'],['lashes','Eyes & lashes','LED lash extensions'],['g-mk1','Makeup','Makeup by Maria'],['g-strokes','Brows','Hair stroke brows'],['g-liner2','Eyes & lashes','Lash enhancement'],['laser-w','Laser','Men’s laser hair removal'],
+['VIDEO','Eyes & lashes','Lash lift'],['g-lipwork','Lips','Lip blush'],['powder','Brows','Powder brows'],['g-3d','Eyes & lashes','3D Volume lashes'],['g-mk2','Makeup','Makeup by Maria'],['g-nanoface','Brows','Nano brows'],
+['eyeliner','Eyes & lashes','PMU eyeliner'],['g-lips2','Lips','Lip blush'],['g-powder2','Brows','Powder brows'],['g-closed','Eyes & lashes','Lash extensions'],['g-hair','Makeup','Hair styling'],['g-shape','Brows','Brow shaping'],['g-led','Eyes & lashes','LED lash extensions'],['men-back','Laser','Men’s laser · back'],['men-ear','Laser','Men’s laser'],['makeup','Makeup','Makeup']];
+$('track').innerHTML=G.map(function(g){
+  var m=g[0]==='VIDEO'?'<video src="img/lashlift.mp4" poster="img/lashlift-poster-720.webp" muted loop playsinline preload="none" aria-label="Lash lift video from the studio portfolio"></video>':'<img src="img/'+g[0]+'-720.webp" width="720" height="960" loading="lazy" alt="'+g[2]+' — Perfect Place Studio portfolio">';
+  return '<figure class="shot" data-c="'+g[1]+'">'+m+'<figcaption>'+g[2]+'</figcaption></figure>'}).join('');
+var cats=['All','Brows','Lips','Eyes & lashes','Makeup','Laser'];
+$('filters').innerHTML=cats.map(function(c,i){return '<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-c="'+c+'">'+c.replace('&','&amp;')+'</button>'}).join('');
+$('filters').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var c=b.getAttribute('data-c');
+  [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});
+  [].forEach.call($('track').children,function(s){s.hidden=c!=='All'&&s.getAttribute('data-c')!==c});$('track').scrollTo({left:0,behavior:'smooth'})});
+var step=function(k){$('track').scrollBy({left:k*Math.min(innerWidth*.8,700),behavior:'smooth'})};
+$('prev').onclick=function(){step(-1)};$('next').onclick=function(){step(1)};
+var vid=document.querySelector('.shot video');
+if(vid&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){vid.play().catch(function(){})}else vid.pause()})},{threshold:.4}).observe(vid)}
+
+/* services & prices */
+var rows=function(r){return r.map(function(x){return '<div class="pr"><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'}).join('')};
+var P=[
+['p-pmu','Permanent makeup','Lips, powder brows, nano brows, eyeliner, removal',
+ '<p>Each treatment is carefully customized to match your features, skin tone, and desired level of color — from soft and natural to more defined. Our goal is to enhance your natural beauty, never create heavy or overly tattooed brows.</p><div class="cols"><div>'+rows([['Lip Blush &amp; Permanent Makeup for Lips','Book online'],['Powder Brows / Soft Shading Brows','lasts 1–2 years'],['Nano Brows / Hair Stroke Brows','lasts 1–2 years']])+'</div><div>'+rows([['PMU Eyeliner','lasts 1–2 years'],['PMU / Tattoo Removal','consultation first'],['Consultation before PMU','Free']])+'</div></div><div class="cta">'+a(CONSULT,'Free PMU consultation')+a(LIPS,'Book lips',1)+a(POWDER,'Book powder brows',1)+a(NANO,'Book nano brows',1)+'</div>'],
+['p-laser','Laser hair removal','Women and men · diode laser with cooling',
+ '<div class="cols"><div><h4>Women</h4>'+rows([['Essential: full legs, Brazilian and underarms','$320 per visit'],['Any 6-session package','save 20%']])+'</div><div><h4>Men</h4>'+rows([['15-minute consult + test patch','Free'],['8-session course','save 20%']])+'</div></div><div class="cta">'+a(ESS,'Book Essential — $320')+a(MEN,'Men: free consult',1)+a(W+'laser-hair-removal','Women’s prices',1)+a(W+'mens-laser-hair-removal-southampton-pa','Men’s prices',1)+'</div>'],
+['p-lashes','Lashes','Full sets from $135 · refills · lash lift',
+ '<div class="cols"><div><h4>Lash full sets</h4>'+rows([['Classic','$135'],['Effects Mascara','$145'],['2D Hybrid','$155'],['3D Volume','$170'],['Mega Volume','$190']])+'<h4>Lash lift</h4>'+rows([['Lash Lift (Eyelash Lamination) · 70 minutes','$110'],['Lash Lift + Brow Lift combo · 90 minutes','$195']])+'</div><div><h4>Lash refills · 2 / 3 / 4 weeks</h4>'+rows([['Classic','$70 / $85 / $100'],['Effects Mascara','$75 / $90 / $105'],['2D','$80 / $95 / $110'],['3D','$90 / $100 / $120'],['Mega Volume','$100 / $120 / $145']])+'</div></div><div class="cta">'+a(GG,'Book lashes')+a(LIFT,'Book lash lift',1)+a(W+'eyelash-extensions','Lash gallery',1)+'</div>'],
+['p-brows','Brows','Organic brows · shaping, tinting &amp; care',
+ '<p>Organic Brows focuses on softer, more manageable natural brow hairs. Ask Maria which brow treatment suits your hair and preferred finish. Results vary with the starting condition of your brows.</p>'+rows([['Organic Brows','Book online'],['Brows: Shaping, Tinting &amp; Care','Book online'],['Lash Lift + Brow Lift combo · 90 minutes','$195']])+'<div class="cta">'+a(GG,'Full menu')+'</div>'],
+['p-sugar','Sugar waxing','Brazilian from $55 · face and body',
+ '<div class="cols"><div>'+rows([['Brazilian','from $55'],['Bikini Line','from $40'],['Underarms','$25'],['Butt Cheeks','$25'],['Full Body','from $165'],['Men’s Back','$60'],['Upper Lip','$15'],['Full Face (no brows)','$45']])+'</div><div>'+rows([['Back of Neck','$15'],['Full Belly / Full Back','$30'],['Full Legs','$60'],['Upper / Lower Legs','$40'],['Full Arms','$45'],['Upper / Lower Arms','$35'],['Bikini SPA','$15']])+'</div></div><p style="margin-top:14px">Please confirm the areas included in Full Body and combination services when booking.</p><div class="cta">'+a(GG,'Book appointment')+a(W+'sugaring-southampton-pa','Sugaring details',1)+'</div>'],
+['p-makeup','Makeup &amp; hair','Day and evening looks · personal lessons with Maria',
+ '<p>Elegant makeup and hair styling tailored to your features, style, and the occasion — special events and celebrations, photoshoots, prom or formal events, parties and nights out. Services are performed in our studio.</p><div class="cols"><div>'+rows([['Nude Makeup','Book online'],['Evening Makeup','Book online']])+'</div><div>'+rows([['Nude Makeup + Hairstyle','Book online'],['Evening Makeup + Hairstyle','Book online']])+'</div></div><div class="cta">'+a(GG,'Book makeup')+a(W+'personal-makeup-lessons-southampton-pa','Personal makeup lessons',1)+'</div>']];
+$('acc').innerHTML=P.map(function(x,i){return '<details class="acc" id="'+x[0]+'"'+(i===2?' open':'')+'><summary><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><i aria-hidden="true">+</i></summary><div class="in">'+x[3]+'</div></details>'}).join('');
+document.addEventListener('click',function(e){var l=e.target.closest('a[href^="#p-"]');if(l){var dd=$(l.getAttribute('href').slice(1));if(dd)dd.open=true}});
+
+/* faq: filled from FAQ data below */
+var F=[
+['Is the permanent makeup consultation free?','Free consultations are only available before permanent makeup procedures. During the consultation, our specialist will assess the current condition of your permanent makeup (if you have any) and help you decide on the permanent makeup technique.'],
+['I already have permanent makeup. Can you work with it?','If you have previously had permanent makeup done, we recommend booking a consultation first so we can evaluate the existing pigment and determine the best approach.'],
+['How long does permanent makeup last?','For powder brows, nano brows and eyeliner, results typically last 1–2 years, depending on skin type and lifestyle.'],
+['Does laser hair removal hurt?','Most clients describe the sensation as mild discomfort with cooling support during the procedure.'],
+['How many laser sessions will I need?','The number of sessions varies by hair type, skin tone, treatment area, and individual response. Most clients need a series of 6–8 sessions, typically spaced 4–8 weeks apart. Occasional maintenance sessions may be recommended.'],
+['Can I shave between laser sessions?','Yes. You may shave between sessions. Avoid waxing, tweezing, or other methods that remove hair from the root. Please follow your provider’s preparation instructions before each appointment.'],
+['Is laser hair removal safe?','Laser hair removal is generally considered safe when performed by a trained professional using settings selected for your skin and hair type. Temporary redness or swelling may occur. We review your medical history and treatment suitability before your session.'],
+['Can laser hair removal help with ingrown hairs?','Yes. By reducing hair growth, laser hair removal can help decrease the frequency of ingrown hairs and shaving-related irritation. Results vary by person and treatment area.'],
+['Men’s laser: can I try it before I commit?','Yes. Book a free 15-minute consult and test patch. We check your skin and hair, you feel the laser on a small spot, and you get a clear plan and price.'],
+['Can I keep my beard and just tidy the neck?','Clean Line combines beard-line and neck treatment. Discuss the boundary and the hair you want to keep before treatment. Laser reduction may be long-lasting, so do not treat beard hair you may want later.'],
+['What is sugar waxing?','Often called sugaring, this service uses a sugar-based paste to remove unwanted hair. You can choose facial or body areas from the price list above.'],
+['Is sugaring natural or organic?','Sugar-based does not automatically mean certified organic. If ingredients matter to you, ask about the product used for your appointment.']];
+var half=Math.ceil(F.length/2),col=function(arr){return '<div>'+arr.map(function(x){return '<details class="acc"><summary><b>'+x[0]+'</b><i aria-hidden="true">+</i></summary><div class="in"><p>'+x[1]+'</p></div></details>'}).join('')+'</div>'};
+$('faqs').innerHTML=col(F.slice(0,half))+col(F.slice(half));
+
+/* blog */
+var POSTS=[['how-long-does-permanent-makeup-really-last','post-pmu','Permanent makeup','How Long Does Permanent Makeup Last?'],['why-laser-hair-removal-needs-multiple-sessions','laser-w','Laser','Why Laser Hair Removal Needs Several Sessions'],['classic-vs-hybrid-vs-volume-lash-extensions-southampton-pa','g-3d','Lashes','Classic, Hybrid or Volume Lashes']];
+var MORE=[['microblading-vs-nano-brows-what-is-the-better-choice-for-your-eyebrows','Microblading vs Nano Brows'],['does-lip-blush-make-lips-bigger','Does Lip Blush Make Lips Bigger?'],['lash-lift-vs-lash-extensions-in-southampton-pa','Lash Lift vs. Extensions'],['should-i-shave-before-laser-hair-removal','Shaving Before Laser Hair Removal'],['powder-brows-healing-process-what-to-expect-after-your-appointment','Powder Brows Healing Process'],['hair-length-before-sugaring','Hair Length Before Sugaring']];
+$('more').innerHTML=MORE.map(function(x){return '<a href="'+W+'post/'+x[0]+'" target="_blank" rel="noopener">'+x[1]+'<span aria-hidden="true">→</span></a>'}).join('');
+$('posts').innerHTML=POSTS.map(function(x){return '<a class="post" href="'+W+'post/'+x[0]+'" target="_blank" rel="noopener"><img src="img/'+x[1]+'-720.webp" width="720" height="720" loading="lazy" alt=""><div><small>'+x[2]+'</small><b>'+x[3]+'</b><span>Read →</span></div></a>'}).join('');
+
 /* technique finder */
-var Q=document.getElementById('quiz'),st={};
+var Q=$('quiz'),st={};
 var R={
- powder:['PMU Powder Eyebrows','powder','Powder Brows and Soft Shading techniques create the look of softly tinted, naturally defined brows — similar to lightly filled-in brows with brow powder.','Results typically last 1–2 years, depending on skin type and lifestyle.',BK+'8e4113c3-87a9-44b8-85bb-15ed2c72b037'],
- nano:['Nano / Hair Stroke Brows','nano','Natural-looking hair stroke brows created with advanced machine techniques rather than traditional microblading blades. Ideal for soft, realistic brows or filling sparse areas.','',BK+'368c266f-2c98-4dd9-8b44-78c3ab6ea7bc'],
- lips:['Lip Blush & Permanent Makeup for Lips','lips','Lip blush can enhance your natural lip color, improve lip shape and definition. Each treatment is customized — from soft and natural to more defined.','',BK+'2fb5dd0e-388c-439c-ad56-0431fc2463a0'],
- liner:['PMU Eyeliner','eyeliner','Natural eyeliner techniques that gently enhance your eyes without looking heavy or overdone.','Results typically last 1–2 years, depending on skin type and lifestyle.',GG]};
+ powder:['Powder Brows / Soft Shading Brows','powder','Powder Brows and Soft Shading techniques create the look of softly tinted, naturally defined brows — similar to the effect of lightly filled-in brows with brow powder.','Results typically last 1–2 years, depending on skin type and lifestyle.',POWDER],
+ nano:['Nano Brows / Hair Stroke Brows','nano','Natural-looking hair stroke brows created with advanced machine techniques rather than traditional microblading blades. Ideal for clients who want soft, realistic brows or need to fill sparse areas.','Results typically last 1–2 years, depending on skin type and lifestyle.',NANO],
+ lips:['Lip Blush & Permanent Makeup for Lips','lips','Lip blush and permanent makeup can enhance your natural lip color, improve lip shape and definition. Each treatment is customized — from soft and natural to more defined.','',LIPS],
+ liner:['PMU Eyeliner','eyeliner','Natural eyeliner techniques that gently enhance your eyes without looking heavy or overdone. Each design is customized to complement your eye shape.','Results typically last 1–2 years, depending on skin type and lifestyle.',GG]};
 function bars(n){return '<div class="steps"><i class="'+(n>0?'on':'')+'"></i><i class="'+(n>1?'on':'')+'"></i><i class="'+(n>2?'on':'')+'"></i></div>'}
 function ask(n,q,o,back){Q.innerHTML=bars(n)+'<fieldset><legend>'+q+'</legend><div class="opts">'+o.map(function(x){return '<button type="button" class="opt" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></fieldset>'+(back?'<button type="button" class="back" data-v="back">← Back</button>':'')}
 function s1(){st={};ask(1,'Which area would you like to enhance?',[['brows','Brows'],['lips','Lips'],['eyes','Eyes']])}
@@ -429,21 +569,24 @@ function res(){var r=R[st.r],prev=st.p==='yes';
   (prev?'<p class="note">We recommend booking a consultation first, so our specialist can evaluate the existing pigment and determine the best approach.</p>':'')+'<div class="cta">'+b1+b2+'</div><button type="button" class="back" data-v="again">Start over</button></div></div>'}
 Q.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=b.getAttribute('data-v');
   if(v==='again')return s1();
-  if(v==='back'){if(st.p!==undefined||st.r){var a=st.a;st={a:a};return a==='lips'?s1():s2()}return s1()}
+  if(v==='back'){if(st.r&&st.a!=='lips'){st={a:st.a};return s2()}return s1()}
   if(!st.a){st.a=v;return s2()}
   if(!st.r){st.r=v==='liner2'?'liner':v;return s3()}
   st.p=v;res()});
 s1();
 
 /* callback form: demo only, nothing is sent */
-document.getElementById('ask').addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('msg'),ph=this.phone;
-  if(ph.value.replace(/\D/g,'').length<10){m.textContent='Please enter your phone number.';ph.focus();return}
+$('ask').addEventListener('submit',function(e){e.preventDefault();var m=$('msg'),ph=this.phone;
+  if(ph.value.replace(/[^0-9]/g,'').length<10){m.className='msg';m.textContent='Please enter your phone number.';ph.focus();return}
   m.className='msg ok';m.textContent='Demo: nothing was sent. On the live site this request goes straight to the studio.'});
+
+/* floating booking button appears after the first screen */
+var fab=document.querySelector('.fab'),onS=function(){fab.classList.toggle('on',scrollY>620)};addEventListener('scroll',onS,{passive:true});onS();
 
 /* reveal */
 var rv=[].slice.call(document.querySelectorAll('.rv'));
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});
   rv.forEach(function(x){io.observe(x)});
 }else rv.forEach(function(x){x.classList.add('in')});
 })();
