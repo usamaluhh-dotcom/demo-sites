@@ -65,6 +65,39 @@
     });
   });
 
+  /* ---------- 3b. калькулятор лазера: зоны → цена за визит (комбо применяются сами) → курс со скидкой 20% ---------- */
+  $$('[data-lcalc]').forEach(function (c) {
+    var D; try { D = JSON.parse(c.getAttribute('data-lcalc')); } catch (e) { return; }
+    var by = {}, sel = {}, P = $('[data-o-p]', c);
+    D.items.forEach(function (it) { by[it.k] = it; });
+    function money(v) { return '$' + (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+    function up() {
+      var keys = Object.keys(sel).filter(function (k) { return sel[k]; }), used = {}, lines = [], total = 0, full = 0, url = D.all;
+      keys.forEach(function (k) { full += by[k].p; });
+      D.combos.slice().sort(function (a, b) {
+        var sa = a.parts.reduce(function (s, k) { return s + by[k].p; }, 0) - a.p, sb = b.parts.reduce(function (s, k) { return s + by[k].p; }, 0) - b.p; return sb - sa;
+      }).forEach(function (cb) {
+        if (cb.parts.every(function (k) { return sel[k] && !used[k]; })) { cb.parts.forEach(function (k) { used[k] = 1; }); total += cb.p; lines.push(cb); }
+      });
+      keys.forEach(function (k) { if (!used[k]) { total += by[k].p; lines.push(by[k]); } });
+      if (lines.length === 1) url = lines[0].u;
+      P.textContent = money(total);
+      $('[data-o-o]', c).textContent = full > total ? money(full) : '';
+      var dEl = $('[data-o-d]', c), cEl = $('[data-o-c]', c), u = $('[data-o-u]', c);
+      if (!keys.length) { dEl.textContent = 'Choose one or more areas.'; cEl.textContent = ''; u.textContent = 'Book online'; u.href = D.all; return; }
+      var combo = lines.filter(function (x) { return x.parts; }).map(function (x) { return x.l; });
+      dEl.textContent = combo.length ? combo.join(' + ') + ' applied — you save ' + money(full - total) + ' per visit' : lines.length + (lines.length > 1 ? ' areas' : ' area') + ' per visit';
+      cEl.innerHTML = '<b>' + money(total * D.n * 0.8) + '</b> for ' + (D.n === 8 || D.n === 11 || D.n === 18 ? 'an ' : 'a ') + D.n + '-session course · save ' + money(total * D.n * 0.2);
+      u.href = url; u.textContent = lines.length === 1 ? 'Book ' + lines[0].l.toLowerCase() : 'Book these areas online';
+      if (MOTION) G.fromTo(P, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
+    }
+    c.hidden = false;
+    c.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-k]'); if (!b) return;
+      var k = b.getAttribute('data-k'); sel[k] = !sel[k]; b.setAttribute('aria-pressed', String(!!sel[k])); up();
+    });
+  });
+
   /* ---------- 4. WebGL-кадр: «жидкая» смена фото с золотой кромкой ---------- */
   function glFrame(fig) {
     var urls = (fig.getAttribute('data-gl') || '').split('|');

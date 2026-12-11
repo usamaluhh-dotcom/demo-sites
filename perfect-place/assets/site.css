@@ -603,3 +603,10 @@ main{position:relative}
 .ring-on .strip figure{top:10px}
 .hs[data-z=lips] span{top:auto;bottom:calc(100% - 2px)}
 .rows .ph{overflow:hidden}
+/* v4 · калькулятор лазера */
+.lcalc .seg button{display:inline-flex;align-items:center;gap:8px}
+.lcalc .seg small{font-size:12.5px;color:var(--mute);transition:color .2s}
+.lcalc .seg button[aria-pressed=true] small{color:#e9ddd2}
+.lc-c{font:400 15.5px/1.5 var(--sans);color:var(--ink);margin:-6px 0 18px}
+.lc-c b{font:600 20px/1 var(--serif);color:var(--red)}
+.lcalc[hidden]{display:none}
