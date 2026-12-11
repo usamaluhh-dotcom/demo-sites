@@ -678,3 +678,17 @@ main{position:relative}
   .rc-p b{font-size:40px}.rc-d{font-size:15px}
   .seg button{min-height:44px;padding:0 12px;font-size:13px}
 }
+@media(max-width:1179px){.thr path{stroke-width:1;opacity:.85}.thr circle{r:3px}}
+/* v4.3 · анимации на телефоне: барабан и закреплённые этапы */
+.sec:has(.ring-on){overflow:hidden}
+@media(max-width:639px){
+  .ring-on .rg,.ring-on .strip figure{width:var(--fw,220px)}
+  .ring-on .strip{height:calc(var(--fw,220px) * 1.42 + 20px);perspective:1100px}
+  .ring-on .strip figure{top:6px}
+  .pinned .pp{width:78vw}
+  .pinned .pp img{aspect-ratio:16/10}
+  .pp .pn{font-size:40px}
+  .pp-x{gap:12px}
+  .pp h3{font-size:17px}.pp p{font-size:14px;line-height:1.5}
+  .pp-bar{margin-top:18px}
+}

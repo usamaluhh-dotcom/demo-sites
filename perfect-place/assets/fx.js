@@ -276,11 +276,11 @@
     G.ticker.add(function () { tgt += ((tgt < 0 ? -1 : 1) - tgt) * 0.04; rate += (tgt - rate) * 0.12; mqa.playbackRate = rate; });
   }
 
-  /* 10. этапы: закреплённая горизонтальная лента на компьютере */
+  /* 10. этапы: закреплённая горизонтальная лента (компьютер и телефон) */
   var mm = G.matchMedia();
   $$('[data-pin]').forEach(function (pin) {
     var vp = $('.pp-vp', pin), tr = $('.pp-t', pin), bar = $('.pp-bar i', pin), sec = pin.closest('.sec');
-    mm.add('(min-width: 960px)', function () {
+    mm.add('(min-width: 0px)', function () {
       pin.classList.add('pinned');
       var dist = function () { return Math.max(0, tr.scrollWidth - vp.clientWidth); };
       var tl = G.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: function () { return '+=' + Math.max(400, dist() * 1.5); }, pin: true, scrub: 0.6, invalidateOnRefresh: true } });
@@ -288,20 +288,16 @@
       $$('.pp img', pin).forEach(function (im) { tl.fromTo(im, { scale: 1.15 }, { scale: 1, ease: 'none' }, 0); });
       return function () { pin.classList.remove('pinned'); };
     });
-    mm.add('(max-width: 959px)', function () {
-      var f = function () { var m = vp.scrollWidth - vp.clientWidth; bar.style.transform = 'scaleX(' + (m > 0 ? vp.scrollLeft / m : 1) + ')'; };
-      vp.addEventListener('scroll', f, { passive: true }); f();
-      return function () { vp.removeEventListener('scroll', f); bar.style.transform = ''; };
-    });
   });
 
-  /* 11. 3D-барабан работ (компьютер) */
+  /* 11. 3D-барабан работ (компьютер и телефон: прокрутка, перетаскивание пальцем, стрелки) */
   $$('[data-ring]').forEach(function (w) {
     var strip = $('.strip', w), figs = $$('figure', strip), n = figs.length; if (n < 6) return;
-    mm.add('(min-width: 900px) and (hover: hover)', function () {
+    mm.add('(min-width: 0px)', function () {
       var rg = d.createElement('div'); rg.className = 'rg'; figs.forEach(function (f) { rg.appendChild(f); }); strip.appendChild(rg);
       w.classList.add('ring-on');
-      var fw = 320, R = fw / (2 * Math.tan(Math.PI / n)) * 1.06, step = 360 / n, base = 0, scr = 0, cur = 0, drag = null;
+      var fw = innerWidth < 640 ? Math.round(innerWidth * 0.58) : 320; w.style.setProperty('--fw', fw + 'px');
+      var R = fw / (2 * Math.tan(Math.PI / n)) * 1.06, step = 360 / n, base = 0, scr = 0, cur = 0, drag = null;
       figs.forEach(function (f, i) { f.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + R + 'px)'; });
       function render() {
         cur += ((base + scr) - cur) * 0.08;
@@ -313,31 +309,32 @@
       var btns = $$('[data-dir]', w), onBtn = function (e) { e.stopImmediatePropagation(); base += +this.getAttribute('data-dir') * step; };
       btns.forEach(function (b) { b.addEventListener('click', onBtn, true); });
       var down = function (e) { drag = { x: e.clientX, b: base }; w.classList.add('drag'); };
-      var move = function (e) { if (drag) base = drag.b - (e.clientX - drag.x) * 0.25; };
+      var move = function (e) { if (drag) base = drag.b - (e.clientX - drag.x) * (fw < 320 ? 0.4 : 0.25); };
       var up = function () { if (drag) { base = Math.round(base / step) * step; drag = null; w.classList.remove('drag'); } };
-      strip.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up);
+      strip.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
       return function () {
         G.ticker.remove(render); stt.kill(); btns.forEach(function (b) { b.removeEventListener('click', onBtn, true); });
-        strip.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+        strip.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); w.style.removeProperty('--fw');
         figs.forEach(function (f) { f.style.transform = ''; f.style.opacity = ''; strip.appendChild(f); }); rg.remove(); w.classList.remove('ring-on');
       };
     });
   });
 
-  /* 12. золотая нить через страницу (широкий экран) */
+  /* 12. золотая нить через страницу (ПК — в полях, телефон — по краям экрана) */
   var main = $('main'), thr = null;
   function buildThread() {
     if (thr) { thr.kill(); thr = null; }
     var old = $('.thr'); if (old) old.remove();
-    if (innerWidth < 1180 || !main) return;
+    if (!main) return;
+    var mob = innerWidth < 1180, K = mob ? 34 : 70;
     var mt = main.getBoundingClientRect().top + scrollY;
     var secs = $$('main > section, main > .pin-spacer').filter(function (s) { return !s.classList.contains('hero') && !s.classList.contains('marq'); });
     if (secs.length < 3) return;
-    var wrap = $('.wrap', secs[0]).getBoundingClientRect(), cw = html.clientWidth, gut = Math.max(20, wrap.left + 18), xL = gut * 0.45, xR = cw - gut * 0.45;
+    var wrap = $('.wrap', secs[0]).getBoundingClientRect(), cw = html.clientWidth, gut = Math.max(20, wrap.left + 18), xL = mob ? 7 : gut * 0.45, xR = mob ? cw - 7 : cw - gut * 0.45;
     var y0 = secs[0].getBoundingClientRect().top + scrollY - mt, side = 0, x = xR, dP = 'M' + x + ' ' + y0;
     for (var i = 1; i < secs.length; i++) {
       var yb = secs[i].getBoundingClientRect().top + scrollY - mt, nx = side ? xR : xL;
-      dP += ' L' + x + ' ' + (yb - 70) + ' C' + x + ' ' + yb + ' ' + nx + ' ' + yb + ' ' + nx + ' ' + (yb + 70);
+      dP += ' L' + x + ' ' + (yb - K) + ' C' + x + ' ' + yb + ' ' + nx + ' ' + yb + ' ' + nx + ' ' + (yb + K);
       x = nx; side = 1 - side;
     }
     var yEnd = main.scrollHeight - 40; dP += ' L' + x + ' ' + yEnd;
