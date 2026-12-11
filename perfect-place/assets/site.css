@@ -636,3 +636,45 @@ main{position:relative}
   .steps.vals .step{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px}
   .steps.vals .step::before{grid-row:1/3;margin:12px 0 0}
 }
+/* 11.12.2026 v4.2 · своя шкала для телефона: не «сжатый ПК», а компактная мобильная вёрстка */
+@media(max-width:639px){
+  :root{--hh:58px;--pad:18px}
+  body{font-size:15px;line-height:1.6}
+  h1,.hx h1{font-size:31px;line-height:1.04}
+  .hpm h1{font-size:29px}
+  h2{font-size:24px;line-height:1.1}
+  h3{font-size:17px}
+  .lead{font-size:15.5px;line-height:1.6}
+  .hx .sub{font-size:16px;margin:-2px 0 12px}
+  .small{font-size:13px}
+  .label{font-size:10.5px;letter-spacing:.16em;gap:10px;margin-bottom:12px}
+  .label::before{width:22px}
+  .sec,.ofr{padding:40px 0}
+  .head{margin-bottom:22px}
+  .btn{min-height:46px;padding:0 18px;font-size:11.5px}
+  .btns{margin-top:18px;gap:8px}
+  .demo{font-size:10.5px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand{gap:9px}.brand img{width:34px}.brand b{font-size:14px}.brand i{font-size:11.5px;margin-top:2px}
+  .burger{width:44px;height:44px}
+  .bar{padding:6px 10px calc(6px + env(safe-area-inset-bottom));gap:6px}
+  .bar a{min-height:44px;font-size:11px}
+  .lcalc .rc-out{bottom:calc(57px + env(safe-area-inset-bottom))}
+  .hero .hx-p img{height:clamp(220px,32svh,300px)}
+  .hero .hx-p{margin:0 12px 20px 0}
+  .proof li{padding:16px 10px 18px 0}.proof b{font-size:25px}.proof span{font-size:12.5px;margin-top:4px}
+  .ofr .big{font-size:68px}.ofr .big+p{font-size:18px}
+  .rate b{font-size:56px}.rate{padding:20px}.rate .st{font-size:18px;margin:8px 0 4px}
+  .si{padding:14px 0;gap:2px 14px}.si .ic{width:30px;height:30px}.si b{font-size:16px}.si small{font-size:13px}.si .pz{font-size:15px}
+  .themes p{font-size:15.5px}
+  .typo{min-height:0;padding:22px}.typo .big{font-size:64px}.typo p{font-size:16px}
+  .strip{grid-auto-columns:62%;gap:10px}
+  .offers{grid-auto-flow:column;grid-auto-columns:86%;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-18px;padding-right:18px;gap:12px}
+  .offers::-webkit-scrollbar{display:none}
+  .offers>*{scroll-snap-align:start}
+  .foot{font-size:14px;padding-bottom:100px}
+  .faq summary,.faq button{font-size:15px}
+  .crumbs{font-size:12.5px;margin-bottom:14px}
+  .status{font-size:13px}
+  .rc-p b{font-size:40px}.rc-d{font-size:15px}
+  .seg button{min-height:44px;padding:0 12px;font-size:13px}
+}
