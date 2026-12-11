@@ -88,7 +88,7 @@
       var combo = lines.filter(function (x) { return x.parts; }).map(function (x) { return x.l; });
       dEl.textContent = combo.length ? combo.join(' + ') + ' applied — you save ' + money(full - total) + ' per visit' : lines.length + (lines.length > 1 ? ' areas' : ' area') + ' per visit';
       cEl.innerHTML = '<b>' + money(total * D.n * 0.8) + '</b> for ' + (D.n === 8 || D.n === 11 || D.n === 18 ? 'an ' : 'a ') + D.n + '-session course · save ' + money(total * D.n * 0.2);
-      u.href = url; u.textContent = lines.length === 1 ? 'Book ' + lines[0].l.toLowerCase() : 'Book these areas online';
+      u.href = url; u.textContent = lines.length === 1 && lines[0].l.length <= 16 ? 'Book ' + lines[0].l.toLowerCase() : lines.length === 1 ? 'Book this area' : 'Book online';
       if (MOTION) G.fromTo(P, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
     }
     c.hidden = false;
