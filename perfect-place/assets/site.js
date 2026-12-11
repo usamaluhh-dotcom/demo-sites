@@ -1,0 +1,63 @@
+/* Perfect Place Studio: меню, «открыто сейчас», квиз перманента, фильтр блога, демо-форма */
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+
+/* mobile menu */
+var bg=$('.burger');
+if(bg)bg.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');bg.setAttribute('aria-expanded',o)});
+$$('.mnav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open')})});
+
+/* open now (studio time, America/New_York) */
+var op=$$('[data-open]');
+if(op.length)try{
+  var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+  var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],d=D.indexOf(p.weekday),t=(+p.hour%24)*60+ +p.minute;
+  var H=[null,[540,1140],[540,1140],[540,1140],[540,1140],[540,1140],[540,1020]];
+  var f=function(m){var h=Math.floor(m/60);return (h%12||12)+':'+('0'+m%60).slice(-2)+(h<12?' am':' pm')};
+  var h=H[d],txt,on=false;
+  if(h&&t>=h[0]&&t<h[1]){on=true;txt='Open now · until <span class="nw">'+f(h[1])+'</span>'}
+  else{var n=d,k=0;if(!(h&&t<h[0])){do{n=(n+1)%7;k++}while(!H[n])}
+    txt='Closed now · opens '+(k===0?'today':k===1?'tomorrow':D[n])+' <span class="nw">'+f(H[n][0])+'</span>'}
+  op.forEach(function(e){e.innerHTML='<span class="dot'+(on?'':' off')+'"></span><b>'+txt+'</b>'});
+}catch(e){}
+
+/* blog filter */
+var ch=$('.chips[data-filter]');
+if(ch)ch.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.getAttribute('data-c');
+  $$('button',ch).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  $$('.posts .post').forEach(function(x){x.hidden=c!=='all'&&x.getAttribute('data-c')!==c})});
+
+/* demo form: nothing is sent */
+var fm=$('#ask');
+if(fm)fm.addEventListener('submit',function(e){e.preventDefault();var m=$('#msg'),ph=fm.phone;
+  if(ph.value.replace(/[^0-9]/g,'').length<10){m.textContent='Please enter your phone number.';ph.focus();return}
+  m.textContent='Demo: nothing was sent. On the live site this request goes straight to the studio.'});
+
+/* PMU technique finder */
+var Q=$('#quiz');if(!Q)return;
+var BK='https://perfectplacestudio.glossgenius.com/book?service_token=1000f-',CONSULT=BK+'c4818548-bd6b-4fc6-b200-164726737861',IMG=Q.getAttribute('data-img').split('|');
+var R={
+ powder:['Powder Brows / Soft Shading Brows',IMG[0],'Powder Brows and Soft Shading techniques create the look of softly tinted, naturally defined brows — similar to the effect of lightly filled-in brows with brow powder.','Results typically last 1–2 years, depending on skin type and lifestyle.',BK+'8e4113c3-87a9-44b8-85bb-15ed2c72b037'],
+ nano:['Nano Brows / Hair Stroke Brows',IMG[1],'Natural-looking hair stroke brows created with advanced machine techniques rather than traditional microblading blades. Ideal for clients who want soft, realistic brows or need to fill sparse areas.','Results typically last 1–2 years, depending on skin type and lifestyle.',BK+'368c266f-2c98-4dd9-8b44-78c3ab6ea7bc'],
+ lips:['Lip Blush & Permanent Makeup for Lips',IMG[2],'Lip blush and permanent makeup can enhance your natural lip color, improve lip shape and definition. Each treatment is customized — from soft and natural to more defined.','',BK+'2fb5dd0e-388c-439c-ad56-0431fc2463a0'],
+ liner:['PMU Eyeliner',IMG[3],'Natural eyeliner techniques that gently enhance your eyes without looking heavy or overdone. Each design is customized to complement your eye shape.','Results typically last 1–2 years, depending on skin type and lifestyle.','https://perfectplacestudio.glossgenius.com/']};
+var st={};
+function bars(n){return '<div class="qbar"><i class="'+(n>0?'on':'')+'"></i><i class="'+(n>1?'on':'')+'"></i><i class="'+(n>2?'on':'')+'"></i></div>'}
+function ask(n,q,o,back){Q.innerHTML=bars(n)+'<fieldset><legend>'+q+'</legend>'+o.map(function(x){return '<button type="button" class="opt" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</fieldset>'+(back?'<button type="button" class="back" data-v="back">← Back</button>':'')}
+function s1(){st={};ask(1,'Which area would you like to enhance?',[['brows','Brows'],['lips','Lips'],['eyes','Eyes']])}
+function s2(){if(st.a==='brows')ask(2,'Which brow finish do you prefer?',[['powder','Softly tinted, like brows filled in with powder'],['nano','Realistic hair strokes, filling sparse areas']],1);
+  else if(st.a==='eyes')ask(2,'Which eyeliner look do you prefer?',[['liner','Subtle lash line enhancement (invisible eyeliner)'],['liner2','Soft shaded eyeliner, slightly more defined']],1);
+  else{st.r='lips';s3()}}
+function s3(){ask(3,'Have you had permanent makeup in this area before?',[['no','No, this is my first time'],['yes','Yes, I have previous work']],1)}
+function res(){var r=R[st.r],prev=st.p==='yes';
+  Q.innerHTML=bars(3)+'<div class="res"><img src="'+r[1]+'" width="720" height="900" alt="'+r[0]+' at Perfect Place Studio"><div><p class="label">Ask about</p><h3>'+r[0]+'</h3><p class="mute">'+r[2]+'</p>'+(r[3]?'<p class="mute">'+r[3]+'</p>':'')+
+  (prev?'<p class="note">We recommend booking a consultation first, so our specialist can evaluate the existing pigment and determine the best approach.</p>':'')+
+  '<div class="btns"><a class="btn" href="'+(prev?CONSULT:r[4])+'" target="_blank" rel="noopener">'+(prev?'Book a free consultation':'Book now')+'</a>'+(prev?'':'<a class="btn line" href="'+CONSULT+'" target="_blank" rel="noopener">Free consultation first</a>')+'</div><button type="button" class="back" data-v="again">Start over</button></div></div>'}
+Q.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=b.getAttribute('data-v');
+  if(v==='again')return s1();
+  if(v==='back'){if(st.r&&st.a!=='lips'){st={a:st.a};return s2()}return s1()}
+  if(!st.a){st.a=v;return s2()}
+  if(!st.r){st.r=v==='liner2'?'liner':v;return s3()}
+  st.p=v;res()});
+s1();
+})();
