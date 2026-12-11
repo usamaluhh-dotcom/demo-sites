@@ -692,3 +692,39 @@ main{position:relative}
   .pp h3{font-size:17px}.pp p{font-size:14px;line-height:1.5}
   .pp-bar{margin-top:18px}
 }
+/* 11.12.2026 v5 · телефон как приложение: фото во всю ширину, сторис-полоски, панель-«шторка», плитки услуг */
+.gl img{object-position:var(--f,50% 50%)}
+.gl-st{position:absolute;left:14px;right:14px;top:12px;z-index:4;display:flex;gap:4px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.gl-st i{flex:1;height:2px;background:rgba(255,255,255,.45);position:relative;overflow:hidden;border-radius:1px}
+.gl-st i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.gl-st i.done::after{transform:none}
+.gl-st i.run::after{animation:glst 4.2s linear forwards}
+@keyframes glst{to{transform:none}}
+@media(min-width:640px){.gl-st{display:none}}
+@media(max-width:639px){
+  /* первый экран */
+  .hero:has(.hx-p){padding-top:0}
+  .hero .wrap:has(.hx-p){gap:0}
+  .hero .hx-p{margin:0 -18px}
+  .hero .hx-p::before,.hero .gl-n{display:none}
+  .hero .hx-p img{height:auto;aspect-ratio:4/5;max-height:72svh}
+  .hero .hx-p .gl-c{box-shadow:inset 0 -60px 60px -40px rgba(0,0,0,.25)}
+  .hero .hx-sig{left:14px;right:auto;bottom:44px;padding:9px 13px;background:rgba(255,255,255,.94);box-shadow:none}
+  .hero .wrap:has(.hx-p)>div:first-child{position:relative;z-index:2;background:#fff;margin:-28px -18px 0;padding:24px 18px 0;border-radius:18px 18px 0 0}
+  .hero .wrap:has(.hx-p)>div:first-child::before{content:"";position:absolute;left:50%;top:9px;width:38px;height:3px;margin-left:-19px;border-radius:2px;background:var(--gold);opacity:.7}
+  .hero.hx:not(.hpm) .lead{display:none}
+  .hero .btns{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .hero .btns .btn{width:100%}
+  /* плитки услуг */
+  .svc-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-top:0}
+  .si,.si:hover{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 12px;border:1px solid var(--line);min-height:148px;background:#fff}
+  .si:active{background:var(--soft)}
+  .si .ic{width:28px;height:28px;margin-bottom:auto}
+  .si b{font-size:13.5px;line-height:1.2;letter-spacing:.02em}
+  .si small{display:none}
+  .si .pz{font-size:15px}
+  /* фото до краёв экрана */
+  .fm-ph,.mosaic,.rows .ph,.gal{margin-left:-18px;margin-right:-18px}
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:639px){.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.gal figure{margin:0}.gal .w{grid-column:1/-1}.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}.gal .w img{aspect-ratio:4/3}}
