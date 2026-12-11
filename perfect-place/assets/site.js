@@ -35,7 +35,7 @@ if(fm)fm.addEventListener('submit',function(e){e.preventDefault();var m=$('#msg'
 
 /* PMU technique finder */
 var Q=$('#quiz');if(!Q)return;
-var BK='https://perfectplacestudio.glossgenius.com/book?service_token=1000f-',CONSULT=BK+'c4818548-bd6b-4fc6-b200-164726737861',IMG=Q.getAttribute('data-img').split('|');
+var BK='https://perfectplacestudio.glossgenius.com/book?service_token=1000f-',CONSULT=BK+'c4818548-bd6b-4fc6-b200-164726737861',IMG=Q.getAttribute('data-img').split('|'),PR={};try{PR=JSON.parse(Q.getAttribute('data-pr')||'{}')}catch(e){}
 var R={
  powder:['Powder Brows / Soft Shading Brows',IMG[0],'Powder Brows and Soft Shading techniques create the look of softly tinted, naturally defined brows — similar to the effect of lightly filled-in brows with brow powder.','Results typically last 1–2 years, depending on skin type and lifestyle.',BK+'8e4113c3-87a9-44b8-85bb-15ed2c72b037'],
  nano:['Nano Brows / Hair Stroke Brows',IMG[1],'Natural-looking hair stroke brows created with advanced machine techniques rather than traditional microblading blades. Ideal for clients who want soft, realistic brows or need to fill sparse areas.','Results typically last 1–2 years, depending on skin type and lifestyle.',BK+'368c266f-2c98-4dd9-8b44-78c3ab6ea7bc'],
@@ -49,15 +49,15 @@ function s2(){if(st.a==='brows')ask(2,'Which brow finish do you prefer?',[['powd
   else if(st.a==='eyes')ask(2,'Which eyeliner look do you prefer?',[['liner','Subtle lash line enhancement (invisible eyeliner)'],['liner2','Soft shaded eyeliner, slightly more defined']],1);
   else{st.r='lips';s3()}}
 function s3(){ask(3,'Have you had permanent makeup in this area before?',[['no','No, this is my first time'],['yes','Yes, I have previous work']],1)}
-function res(){var r=R[st.r],prev=st.p==='yes';
-  Q.innerHTML=bars(3)+'<div class="res"><img src="'+r[1]+'" width="720" height="900" alt="'+r[0]+' at Perfect Place Studio"><div><p class="label">Ask about</p><h3>'+r[0]+'</h3><p class="mute">'+r[2]+'</p>'+(r[3]?'<p class="mute">'+r[3]+'</p>':'')+
+function res(){var r=R[st.r],prev=st.p==='yes',pr=PR[st.k||st.r]||[];if(pr[1])r=r.slice(0,4).concat([pr[1]]);
+  Q.innerHTML=bars(3)+'<div class="res"><img src="'+r[1]+'" width="720" height="900" alt="'+r[0]+' at Perfect Place Studio"><div><p class="label">Ask about</p><h3>'+r[0]+'</h3>'+(pr[0]?'<p class="qprice"><b>'+pr[0]+'</b>'+(pr[2]?' · '+pr[2]:'')+' · the consultation before permanent makeup is free</p>':'')+'<p class="mute">'+r[2]+'</p>'+(r[3]?'<p class="mute">'+r[3]+'</p>':'')+
   (prev?'<p class="note">We recommend booking a consultation first, so our specialist can evaluate the existing pigment and determine the best approach.</p>':'')+
   '<div class="btns"><a class="btn" href="'+(prev?CONSULT:r[4])+'" target="_blank" rel="noopener">'+(prev?'Book a free consultation':'Book now')+'</a>'+(prev?'':'<a class="btn line" href="'+CONSULT+'" target="_blank" rel="noopener">Free consultation first</a>')+'</div><button type="button" class="back" data-v="again">Start over</button></div></div>'}
 Q.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=b.getAttribute('data-v');
   if(v==='again')return s1();
   if(v==='back'){if(st.r&&st.a!=='lips'){st={a:st.a};return s2()}return s1()}
   if(!st.a){st.a=v;return s2()}
-  if(!st.r){st.r=v==='liner2'?'liner':v;return s3()}
+  if(!st.r){st.r=v==='liner2'?'liner':v;st.k=v;return s3()}
   st.p=v;res()});
 s1();
 })();
@@ -74,8 +74,5 @@ s1();
     sel(0)});
   d.querySelectorAll('[data-strip]').forEach(function(w){var s=w.querySelector('.strip');
     w.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){s.scrollBy({left:+b.dataset.dir*s.clientWidth*.8,behavior:'smooth'})})})});
-  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
-    d.querySelectorAll('.sec>.wrap>*,.ofr .wrap>*').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv');io.observe(el)})}
   d.querySelectorAll('.tl').forEach(function(t){function f(){t.classList.toggle('more',t.scrollLeft+t.clientWidth<t.scrollWidth-4)}f();t.addEventListener('scroll',f,{passive:true});addEventListener('resize',f)});
 })();
