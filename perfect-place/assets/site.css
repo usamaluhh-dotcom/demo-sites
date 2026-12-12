@@ -776,3 +776,8 @@ main{position:relative}
   .m3d-n{font-size:19px}.m3d-d{font-size:16px}
 }
 .m3d-l.flip{flex-direction:row;translate:0 -50%}.m3d-l.flip i{margin:0 0 0 -3.5px}.m3d-l.flip b{border-right:0;border-left:1px solid var(--gold)}
+/* 12.12.2026 — кнопка крупного плана в 3D */
+.m3d-zoom{position:absolute;top:12px;right:12px;z-index:3;min-height:40px;padding:8px 16px;background:rgba(255,255,255,.9);border:1px solid var(--gold);border-radius:999px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.m3d-zoom:hover,.m3d-zoom:focus-visible{background:var(--red);border-color:var(--red);color:#fff;outline:none}
+.m3d-zoom[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.m3d:not(.m3d-on) .m3d-zoom{display:none}
