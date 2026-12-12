@@ -205,6 +205,19 @@
   }
   $$('.gl[data-gl]').forEach(glFrame);
 
+  /* 4b. 3D-модели (Three.js) — модуль грузится, только когда блок подъезжает к экрану */
+  var m3 = $$('[data-m3d]');
+  if (m3.length && 'IntersectionObserver' in W) {
+    var m3io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; m3io.unobserve(e.target);
+        var el = e.target, url = new URL(el.getAttribute('data-src'), location.href).href;
+        import(url).then(function (m) { m.mount(el); }).catch(function () { el.classList.add('m3d-off'); });
+      });
+    }, { rootMargin: '600px 0px' });
+    m3.forEach(function (el) { m3io.observe(el); });
+  }
+
   /* ---------- всё, что ниже, — только с GSAP и без «уменьшить движение» ---------- */
   if (!MOTION) return;
   html.classList.add('fx');
