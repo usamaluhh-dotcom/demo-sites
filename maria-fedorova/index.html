@@ -696,6 +696,234 @@ html{scroll-padding-top:68px}
 @media(max-width:370px){.top .brand .mark{width:25px}.top .wrap{gap:3px}.switch a{min-width:63px}.campus .actions .btn svg{display:none}.cover .actions .btn{font-size:12px}.cover .jewel{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.cover-art,.cover-words>*,.campus figure>img,.campus article>*{animation:none!important}}
 
+/* 15.12.26 · Журнал, подбор и программа */
+:root{--cherry:#67080c;--hairline:1px solid #78231740}
+.top .nav>div{gap:clamp(13px,1.46vw,30px)}
+@media(min-width:1081px) and (max-width:1240px){.top .nav>div{gap:12px;font-size:13px}.top .nav a{font-size:13px}.top .wrap{width:96%}.top .brand strong{font-size:16px}}
+.monogram{width:clamp(96px,9vw,152px);aspect-ratio:1;position:absolute;right:0;bottom:25%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(ellipse at 36% 30%,#a72620,#610108 65%);box-shadow:0 15px 35px #29000055,inset 0 0 0 1px #ffd29277,inset 0 0 0 4px #740606,inset 0 0 0 5px #ffc26c66;color:#ffe2b2;transition:scale .35s,rotate .4s;z-index:2}
+.monogram svg{width:100%;height:100%;position:absolute;inset:0;animation:revolve 38s linear infinite}
+.monogram text{fill:currentColor;stroke:none;font:600 10.3px body;letter-spacing:2px}
+.monogram b{font:400 clamp(32px,3.25vw,58px) display;letter-spacing:-.16em;padding-right:.16em}
+.monogram:before{content:'';position:absolute;inset:21%;border-radius:50%;border:1px solid #ffc47666}
+.monogram:hover{scale:1.075;color:#fff8e3}
+.campus .monogram{right:-5%;top:7%;bottom:auto}
+.campus .program-link{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;color:var(--cherry);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:6px}
+.program-link svg{width:16px;transition:translate .4s}
+.program-link:hover svg{translate:4px -4px}
+.campus figure:after,.cover-promo:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(110deg,transparent 36%,#ffefcb40 49%,transparent 62%) no-repeat 190% 0 / 260% 100%;animation:shine 9s ease-in-out infinite}
+#collection{background:linear-gradient(122deg,#340505,#210100);color:var(--pearl);display:grid;grid-template-columns:27% minmax(0,1fr);align-items:center;padding:clamp(30px,3vw,50px) 0 clamp(30px,3vw,50px) max(var(--pad),calc((100% - 1560px)/2));border-top:1px solid #ffd7974a}
+#collection .menu-row{display:block;margin:0;width:auto}
+#collection h2{font-size:clamp(34px,3.7vw,75px);margin:18px 0 28px}
+#collection .script{display:block;max-width:100%;width:fit-content;margin:5px 0 0 0;color:#f6cc9f;font-size:clamp(30px,3.05vw,60px);line-height:1}
+#collection .tag{color:#e8c29a}
+#collection .slide-controls{gap:8px}
+#collection .round{color:#ffe2ba;border:1px solid #ffdbc569;background:none;width:45px;height:45px}
+#collection .round:hover{background:#fff0d8;color:var(--wine)}
+#collection .film{padding:0 var(--pad) 0 0;scroll-padding-inline:0;mask-image:linear-gradient(90deg,black 93%,transparent)}
+#collection .film button{width:clamp(158px,15vw,285px);aspect-ratio:.83;border-radius:3px}
+#collection .film button:nth-child(3n+2){width:clamp(203px,21vw,365px);aspect-ratio:auto}
+#collection .film span{font:400 clamp(18px,1.45vw,29px) display;padding:44px 14px 13px}
+#caseLine{border-left:1px solid #e8bc78;color:#f2d3b1;font-size:clamp(15px,1.1vw,19px);max-width:31em;padding:1px 0 1px 20px;margin:23px 0}
+.edit-head{display:flex;align-items:center;justify-content:space-between;gap:48px;margin:18px 0 42px}
+.edit-head h2{margin:0;font-size:clamp(44px,4.45vw,85px)}
+.edit-head h2 .script{margin-left:.15em}
+.edit-head p{max-width:28em;width:35%;font-size:clamp(15px,1.15vw,22px);line-height:1.65}
+.spreads{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:clamp(18px,2vw,40px);align-items:start}
+.spreads button{text-align:left}
+.spreads figure{overflow:hidden;position:relative;aspect-ratio:1;border-radius:4px;background:#d4ac9a}
+.spreads button:first-child figure{aspect-ratio:1.12}
+.spreads figure span{position:absolute;left:16px;top:16px;background:#fff4e6;padding:8px 14px;font:680 11px body;color:var(--wine);letter-spacing:.13em;text-transform:uppercase}
+.spreads img{scale:1.1;transition:scale .7s var(--ease)}
+.spreads button:hover img{scale:1.18}
+.headline{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:19px 0 0;font:400 clamp(24px,2vw,41px)/1.19 display;letter-spacing:-.02em;text-wrap:balance}
+.headline svg{width:1.1em;height:1em;margin-top:.12em;color:var(--red);transition:translate .4s}
+.spreads button:hover svg{translate:4px -4px}
+#reader{padding:0;width:min(910px,93vw);border-radius:7px;max-height:88svh}
+#reader .close{position:sticky;float:right;margin:12px 12px -56px 0;top:12px;box-shadow:0 1px 10px #43030022}
+#page{display:grid;grid-template-columns:37% 63%}
+#page figure{position:sticky;top:0;height:88svh;max-height:100%}
+#page article{padding:52px 8%}
+#page h2,#page h3{font-family:display;line-height:1.15}
+#page h3{font-size:26px;margin:23px 0 8px}
+#page p{font-size:15px;line-height:1.68}
+#page .intro{color:var(--red);font-size:17px}
+#page .btn{margin-top:24px}
+#journal{padding-block:clamp(58px,6vw,112px)}
+.school-path{padding:clamp(32px,4.6vw,90px) 0;background:radial-gradient(90% 180% at 5% 20%,#790707,#350305)}
+.school-path .wrap{display:grid;grid-template-columns:42% minmax(0,1fr);border:1px solid #efc79088}
+.path-art{position:relative;isolation:isolate;overflow:hidden;background:#2d0000}
+.path-art img{position:absolute;z-index:-2;inset:0;object-position:center 28%;scale:1.07}
+.path-art:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,#27010290 68%,#160000fa);z-index:-1}
+.path-art>div{position:absolute;bottom:10%;left:9%}
+.path-art h2{font-size:clamp(44px,4.5vw,86px);margin:14px 0 0}
+.path-panel{padding:clamp(32px,4.8vw,94px);min-height:clamp(555px,40vw,770px);background:linear-gradient(125deg,#f7e4cd,#fff8e9);color:var(--ink)}
+.path-tools{display:flex;align-items:center;gap:6px;color:var(--red)}
+.path-tools span{margin-right:auto}
+.path-tools i{height:2px;background:#6a06052e;width:10%}
+.path-tools .paint{background:var(--red)}
+#pathScreen h3{font:400 clamp(36px,3.45vw,69px)/1.08 display;margin:clamp(26px,3vw,50px) 0 24px;max-width:14em;letter-spacing:-.03em}
+#pathScreen p{line-height:1.67;font-size:clamp(16px,1.18vw,21px);margin:16px 0 24px}
+#pathScreen b{font:400 30px display;color:var(--cherry)}
+[data-pick]{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:14px;width:100%;padding:13px 0;border-top:var(--hairline);font-size:clamp(16px,1.24vw,26px)}
+[data-pick]:last-child{border-bottom:var(--hairline)}
+[data-pick] span{display:grid;place-items:center;width:36px;height:36px;border:1px solid #65050561;border-radius:50%;color:var(--red);flex:none;transition:color .35s,background .35s}
+[data-pick]:hover span{background:var(--red);color:white}
+#pathBack{min-height:44px;margin-top:10px;color:var(--red);font-size:14px;font-weight:600}
+.studies{position:relative;padding:3% 0 2% 48%;min-height:clamp(500px,39vw,725px)}
+.studies button{display:flex;align-items:center;text-align:left;gap:17px;width:100%;font:400 clamp(24px,2.14vw,44px)/1.25 display;padding:19px 0;border-top:var(--hairline);scroll-margin-top:15px}
+.studies small{font:500 13px body;color:var(--red)}
+.studies button:after{content:"+";margin-left:auto;font:300 21px body}
+.studies [aria-pressed=true]{color:var(--red)}
+.studies [aria-pressed=true]:after{content:"−"}
+.studies article>div{position:absolute;inset:0 auto 0 0;width:42%;overflow:hidden;border-radius:4px}
+.studies article>div span{position:absolute;bottom:6%;left:6%;color:white;font:400 3vw script;text-shadow:0 1px 14px #210100;rotate:-6deg}
+.studies article>div:before{position:absolute;inset:48% 0 0;content:'';background:linear-gradient(transparent,#260202b0)}
+.studies p,.studies li{font-size:clamp(15px,1.12vw,22px);line-height:1.65}
+.studies ul{padding:10px 0 20px;list-style:none}
+.studies li{display:flex;align-items:baseline;gap:12px;padding-top:6px}
+.studies li:before{content:'✧';color:var(--red);flex:none}
+#lab{padding-bottom:0}
+#lab .text-link{margin:14px 0 0 48%;font-size:14px}
+.screening{background:#440608;color:#fff3dc}
+.screening .wrap{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:4%;padding-block:60px;align-items:center}
+.screening .tag,.screening .script{color:#f6ce99}
+.screening h2{font-size:clamp(36px,3.3vw,56px);margin:14px 0}
+.screening p{font-size:15px;max-width:27em}
+.screening a{display:flex;align-items:center;gap:16px;padding-block:24px;border-block:1px solid #e6bb7760}
+.screening a span{display:grid;place-items:center;border-radius:50%;border:1px solid #f1c68c9c;width:56px;aspect-ratio:1;color:#ffe0ac;font-size:17px;transition:.4s;flex:none}
+.screening a:hover{color:white}
+.screening a:hover span{color:#530707;background:#ffe3bb}
+.screening b{font:400 clamp(21px,2vw,34px) display}
+.screening small,.screening time{display:block;font:540 12px body;color:#f3cb94}
+.screening time{margin-left:auto}
+#learn-faq{padding-bottom:0}
+#learn-faq .text-link{display:flex;width:fit-content}
+@media(prefers-reduced-motion:no-preference){
+ .cover-art,.campus figure img,.path-art img,.spreads img{translate:0 var(--drift,0)}
+ .cover-promo,.monogram{transform:perspective(800px) rotateY(var(--tilt,0deg));transition:rotate .35s,transform .35s,scale .35s}
+ .cover-words .autograph,.campus .autograph{animation:ink 1.55s var(--ease) .32s backwards}
+ .entered:is(.price-lines,.courses,.spreads,.screening .wrap)>button,.entered.studies button,.entered.school-path .path-panel,.entered.screening a,.entered.lesson img{animation:riseIn .76s var(--ease) backwards}
+ .entered>*:nth-child(2),.entered.screening a:first-of-type,.entered.studies button:nth-of-type(2){animation-delay:.1s!important}
+ .entered>*:nth-child(3),.entered.screening a:last-child,.entered.studies button:nth-of-type(3){animation-delay:.2s!important}
+ .entered>*:nth-child(4){animation-delay:.26s!important}
+ .entered>*:nth-child(5){animation-delay:.32s!important}
+ .entered>*:nth-child(6){animation-delay:.38s!important}
+ .entered>*:nth-child(7){animation-delay:.44s!important}
+ .entered.edit-head .script{animation:ink 1.3s var(--ease) .1s backwards}
+ .entered.studies img{animation:reframe .9s var(--ease)}
+ .entered.cardface{animation:reframe .95s var(--ease)}
+}
+@keyframes shine{0%,65%{background-position:180% 0}94%,100%{background-position:-80% 0}}
+@keyframes revolve{to{transform:rotate(360deg)}}
+@keyframes ink{from{clip-path:inset(-50% 100% -50% -40%)}to{clip-path:inset(-50% -40% -50% -40%)}}
+@keyframes riseIn{from{opacity:.15;translate:0 25px}to{opacity:1;translate:0 0}}
+@keyframes reframe{from{opacity:.5;scale:1.06;clip-path:inset(0 0 16%)}to{opacity:1;scale:1;clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.monogram svg,.campus figure:after,.cover-promo:after{animation:none}}
+@media(max-width:1050px){
+ .edit-head{display:block}.edit-head p{margin-top:22px;width:auto;max-width:38em}
+ .screening .wrap{grid-template-columns:1fr 1fr;gap:25px}.screening .wrap>div{grid-column:1/-1}.screening p{max-width:100%}
+ .top .nav>div{gap:10px}
+ .monogram{bottom:26%}
+ .path-art h2 .script{display:block;width:fit-content;margin:.05em 0 0 .25em}
+}
+@media(max-width:760px){
+ .monogram{width:76px;right:0;top:clamp(199px,55vw,359px);bottom:auto}
+ .monogram b{font-size:26px}
+ .campus .monogram{width:82px;top:auto;bottom:6%;right:6%}
+ .campus .program-link{font-size:13px;margin:7px 0 0;min-height:44px}
+ .campus article{padding-bottom:23px}
+ #collection{display:block;padding-block:26px 31px}
+ #collection .menu-row{display:flex;align-items:center;padding-right:var(--pad);gap:8px;margin:0 0 20px}
+ #collection .tag{font-size:9px;gap:7px}
+ #collection .tag:before{width:20px}
+ #collection h2{font-size:28px;margin:9px 0 0}
+ #collection .script{margin-top:1px;font-size:26px}
+ #collection .slide-controls{gap:3px}
+ #collection .round{width:44px;height:44px}
+ #collection .film{gap:12px}
+ #collection .film button{width:42vw}
+ #collection .film button:nth-child(3n+2){width:51vw}
+ #caseLine{padding-left:14px;margin:16px 0}
+ .edit-head{margin:14px 0 23px}
+ .edit-head h2{font-size:clamp(38px,9.9vw,55px)}
+ .edit-head h2 .script{display:block;width:fit-content;margin:1px 0 0 .65em;font-size:1em}
+ .edit-head p{font-size:15px;margin-top:24px}
+ .spreads{display:block}
+ .spreads button{display:flex;width:100%;align-items:center;padding:13px 0;border-top:var(--hairline);gap:15px}
+ .spreads button:first-child{display:block;padding-top:0;border:none;margin-bottom:5px}
+ .spreads figure{width:32%;flex:none}
+ .spreads figure span{font-size:9px;left:6px;top:auto;bottom:6px;padding:5px 7px}
+ .spreads button:first-child figure{width:100%;aspect-ratio:1.7}
+ .headline{padding:0;gap:10px;flex:1;font-size:clamp(21px,5.8vw,30px)}
+ .spreads button:first-child .headline{font-size:26px;padding-top:14px}
+ #page{display:block}
+ #page figure{position:relative;height:195px}
+ #page article{padding:24px 21px 32px}
+ #page h2{font-size:33px}
+ .school-path{padding:0}
+ .school-path .wrap{display:block;width:100%;border:none}
+ .path-art{height:clamp(248px,65vw,360px)}
+ .path-art img{object-position:center 22%}
+ .path-art>div{bottom:8%;left:5%}
+ .path-art h2{font-size:41px;margin-top:8px}
+ .path-art h2 .script{display:inline;margin:0 .15em}
+ .path-panel{padding:26px var(--pad) 20px;min-height:330px}
+ #pathScreen h3{margin:20px 0 18px;font-size:33px}
+ .studies{padding:0;min-height:auto}
+ .studies article>div{width:100%;height:clamp(208px,60vw,340px);position:relative;margin-bottom:14px}
+ .studies article>div span{font-size:33px}
+ .studies button{font-size:23px;gap:12px;padding:16px 0}
+ #lab .text-link{margin:12px 0 0}
+ .screening .wrap{display:block;padding-block:40px}
+ .screening a{padding-block:15px}
+ .screening a:first-of-type{margin-top:22px;border-bottom:none}
+ .screening h2{font-size:39px}
+ .screening b{font-size:25px}
+ .screening a span{width:48px}
+}
+/* 15.12.26 · Оттенки из портфолио */
+.palette-link{display:inline-flex;align-items:center;min-height:44px;gap:11px;font-weight:600;font-size:14px;color:#f5dfc4;margin-top:15px}
+.palette-link:hover{color:white}
+.palette-link span,.chips,#lipCard{display:flex;align-items:center}
+.palette-link i,.chips i{display:block;width:29px;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 31% 23%,#ffffff55,transparent 43%),linear-gradient(140deg,transparent 45%,#38020b40),var(--tone);border:1px solid #ffe6c1a6;transition:translate .34s}
+.palette-link i+i{margin-left:-8px}
+.palette-link:hover i:nth-child(2n+1){translate:0 -4px}
+.palette-link svg,#talkTone svg{width:16px;height:16px}
+#lipCard{gap:14px;justify-content:space-between;padding:15px 0;border-bottom:var(--hairline)}
+#lipCard b{font:400 clamp(20px,1.56vw,30px) display}
+#lipCard small{display:block;color:#70554b;font-size:12px}
+.chips button{display:grid;place-items:center;width:44px;height:49px}
+.chips button i{width:32px;outline:1px solid transparent;outline-offset:3px;transition:.28s}
+.chips button:hover i{scale:1.08}
+.chips [aria-pressed=true] i{outline-color:var(--cherry)}
+#talkTone{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:650;color:var(--red)}
+#talkTone:hover{color:var(--wine)}
+#lipLook{min-width:0;scroll-margin-top:10px}
+.campus figure>img{translate:none;clip-path:inset(0)}
+.campus .wrap{padding-bottom:0}
+@media(min-width:1080px){
+ .cover .wrap{min-height:clamp(675px,calc(100svh - 162px),min(55vw,965px));padding-block:55px 118px}
+ .cover .location{bottom:24px}
+ .cover .cover-promo{bottom:24px}
+ .cover .cover-words>p{margin:27px 0 24px}
+ .cover-art{object-position:55% 14%}
+ .path-panel{display:flex;flex-direction:column;justify-content:center;align-items:start}
+ .path-panel>*:not(button){width:100%}
+}
+@media(max-width:1180px){#lipCard{flex-wrap:wrap;gap:6px 12px}#talkTone{min-height:44px}}
+@media(max-width:760px){
+ #lipCard{gap:8px}
+ #lipCard b{font-size:22px}
+ #lipCard small{font-size:11px}
+ #talkTone{font-size:14px;width:100%;justify-content:center;border:1px solid #67080c60;border-radius:35px;margin-top:5px}
+ .palette-link{margin-top:9px;font-size:13px}
+ .palette-link i{width:23px}
+ .cover .cover-promo{margin-top:7px}
+ .campus .wrap{padding-bottom:0}
+ .campus article{padding-bottom:15px}
+ .cover .wrap{padding-bottom:16px}
+}
+
 </style>
 </head>
 <body id="top">
@@ -722,7 +950,7 @@ html{scroll-padding-top:68px}
 <symbol id="call" viewBox="0 0 24 24"><path d="M4 3q-3 1 0 8 3 7 10 10 6 2 7-1l.4-4-5-2-2 2Q10 14 8 10l2-2-2-5Z"/></symbol>
 <symbol id="bloom" viewBox="0 0 40 40"><path transform="rotate(0 20 20)" d="M20 16Q12 7 20 1Q28 7 20 16Z"/><path transform="rotate(45 20 20)" d="M20 16Q12 7 20 1Q28 7 20 16Z"/><path transform="rotate(90 20 20)" d="M20 16Q12 7 20 1Q28 7 20 16Z"/><path transform="rotate(135 20 20)" d="M20 16Q12 7 20 1Q28 7 20 16Z"/><path transform="rotate(180 20 20)" d="M20 16Q12 7 20 1Q28 7 20 16Z"/><path transform="rotate(225 20 20)" d="M20 16Q12 7 20 1Q28 7 20 16Z"/><path transform="rotate(270 20 20)" d="M20 16Q12 7 20 1Q28 7 20 16Z"/><path transform="rotate(315 20 20)" d="M20 16Q12 7 20 1Q28 7 20 16Z"/><circle cx="20" cy="20" r="2.5"/></symbol></defs></svg>
 <div class="demo">Демо-концепт по материалам Марии Федоровой · Неофициальный сайт</div>
-<header class="top"><div class="wrap"><a class="brand" href="#studio" aria-label="Мария Федорова, начало"><svg aria-hidden="true" class="mark"><use href="#crown"/></svg><strong>Мария Федорова<small>Студия и школа</small></strong></a><div class="switch" aria-label="Направление"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav class="nav"><div class="for-studio"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="for-school"><a href="#programs">Программы</a><a href="#tuition">Цены</a><a href="#lesson">Пробный урок</a><a href="#mentor">Наставник</a><a href="#academy-contact">Контакты</a></div></nav><div class="top-end"><button class="btn small light for-studio" data-book="">Записаться <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button class="btn small fill for-school" data-book="Открытый урок">На урок <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button class="round menu" aria-label="Меню" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></div><div class="read-meter"></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#studio" aria-label="Мария Федорова, начало"><svg aria-hidden="true" class="mark"><use href="#crown"/></svg><strong>Мария Федорова<small>Студия и школа</small></strong></a><div class="switch" aria-label="Направление"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav class="nav"><div class="for-studio"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#gallery">Работы</a><a href="#journal">Журнал</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="for-school"><a href="#programs">Программы</a><a href="#tuition">Цены</a><a href="#route">Подбор</a><a href="#lesson">Урок</a><a href="#mentor">Наставник</a><a href="#academy-contact">Контакты</a></div></nav><div class="top-end"><button class="btn small light for-studio" data-book="">Записаться <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button class="btn small fill for-school" data-book="Открытый урок">На урок <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button class="round menu" aria-label="Меню" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></div><div class="read-meter"></div></header>
 <main><div id="studio" class="direction"><section class="cover">
 <img alt="" class="cover-art" width="1774" height="887" fetchpriority="high" src="assets/scene.webp">
 <div class="wrap">
@@ -732,10 +960,15 @@ html{scroll-padding-top:68px}
 <div class="autograph">Марии Федоровой</div>
 <p>Естественный изгиб бровей, выразительный взгляд и&nbsp;цвет губ, который идёт именно вам.</p>
 <div class="actions"><a class="btn light" href="#prices">Услуги и цены <svg aria-hidden="true" class=""><use href="#arrow"/></svg></a><a class="btn outline" href="#gallery">До и после <svg aria-hidden="true" class=""><use href="#next"/></svg></a></div>
+<a class="palette-link" href="#lipLook"><span><i style="--tone:#aa4c56"></i><i style="--tone:#da2933"></i><i style="--tone:#9e2439"></i><i style="--tone:#cf6974"></i></span>Палитра губ <svg aria-hidden="true" class=""><use href="#arrow"/></svg></a>
 </div>
-<button class="cover-promo" data-gift><span class="mini"><img alt="" src="assets/horse.webp"></span><span>Карта привилегий<small>Для первого визита</small></span><svg aria-hidden="true" class=""><use href="#arrow"/></svg></button>
+<a class="monogram" aria-label="Работы студии" href="#collection"><svg viewBox="0 0 120 120" aria-hidden="true"><path id="circleM" d="M60,60m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0" stroke="none"/><text><textPath href="#circleM" textLength="288" lengthAdjust="spacing">✦ РАБОТЫ СТУДИИ ✦ САМАРА </textPath></text></svg><b>МФ</b></a><button class="cover-promo"  data-gift><span class="mini"><img alt="" src="assets/horse.webp"></span><span>Карта привилегий<small>Для первого визита</small></span><svg aria-hidden="true" class=""><use href="#arrow"/></svg></button>
 <a class="location" href="#contacts"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>Московское шоссе, 55</a>
 </div></section>
+
+<section class="collection reveal" id="collection">
+<div class="wrap menu-row"><div><div class="tag">Портфолио</div><h2>Детали <span class="script">крупным планом</span></h2></div><div class="slide-controls"><button class="round ink" id="pauseFilm" aria-label="Остановить показ">Ⅱ</button><button class="round ink" aria-label="Предыдущие фото" data-roll="-1"><svg><use href="#prev"/></svg></button><button class="round ink" aria-label="Следующие фото" data-roll="1"><svg><use href="#next"/></svg></button></div></div>
+<div class="film" aria-label="Галерея работ"></div></section>
 <section id="prices" class="studio-price">
 <div class="folio reveal">
 <div class="plate"><img alt="Художественная афиша с Марией и расписным конём" width="1086" height="1448" loading="lazy" src="assets/poster.webp"><div class="poster-heading">Прайс<small>студии</small></div></div>
@@ -752,15 +985,15 @@ html{scroll-padding-top:68px}
 <div class="filter" id="zones" aria-label="Выбор зоны"><button aria-pressed="true">Губы</button><button aria-pressed="false">Брови</button><button aria-pressed="false">Глаза</button></div>
 <p class="description" id="serviceText" aria-live="polite">Хочется добавить губам цвета или сделать контур чётче? Посмотрите, как меняется акцент от нежного розового до насыщенного ягодного.</p>
 <div class="zoneRates"></div><div class="actions"><button class="btn fill" id="zoneBook" data-book="Губы">Записаться <svg class="" aria-hidden="true"><use href="#arrow"/></svg></button></div></article>
-<figure class="portfolio" id="works"><img loading="lazy" src="assets/140.webp" alt="Перманентный макияж губ" id="workPhoto"><button class="round zoom" aria-label="Рассмотреть фото"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 16h6v-6M4 4l6 6m4 4 6 6"/></svg></button>
-<figcaption class="caption"><div aria-live="polite"><small id="workCount">01 / 04</small><b id="workTitle">Перманент губ</b></div><div class="slide-controls"><button class="round " data-slide="work" data-by="-1" aria-label="Назад"><svg class="" aria-hidden="true"><use href="#prev"/></svg></button><button class="round " data-slide="work" data-by="1" aria-label="Вперёд"><svg class="" aria-hidden="true"><use href="#next"/></svg></button></div></figcaption></figure></div>
-</section>
-<section class="dark section" id="gallery"><div class="wrap two reveal"><article><div class="tag">Работы Марии</div><h2>До <span class="script">и после</span></h2><p class="description">Потяните за&nbsp;линию, чтобы сравнить два снимка. Обратите внимание на&nbsp;изгиб бровей, линию ресниц и&nbsp;контур губ.</p><div class="slide-controls"><button class="round " data-slide="compare" data-by="-1" aria-label="Назад"><svg class="" aria-hidden="true"><use href="#prev"/></svg></button><span id="caseCount" aria-live="polite">01 / 03</span><button class="round " data-slide="compare" data-by="1" aria-label="Вперёд"><svg class="" aria-hidden="true"><use href="#next"/></svg></button></div><button class="text-link" data-book="Консультация">Обсудить мой образ ↗</button></article>
+<div id="lipLook"><figure class="portfolio" id="works"><img loading="lazy" src="assets/140.webp" alt="Перманентный макияж губ" id="workPhoto"><button class="round zoom" aria-label="Рассмотреть фото"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 16h6v-6M4 4l6 6m4 4 6 6"/></svg></button>
+<figcaption class="caption"><div aria-live="polite"><small id="workCount">01 / 04</small><b id="workTitle">Перманент губ</b></div><div class="slide-controls"><button class="round " data-slide="work" data-by="-1" aria-label="Назад"><svg class="" aria-hidden="true"><use href="#prev"/></svg></button><button class="round " data-slide="work" data-by="1" aria-label="Вперёд"><svg class="" aria-hidden="true"><use href="#next"/></svg></button></div></figcaption></figure><div id="lipCard"><div class="shade-title"><b>Палитра губ</b><small>Оттенки на фото</small></div><div class="chips"><button data-tone="0" aria-label="Розовое дерево" style="--tone:#aa4c56" aria-pressed="true"><i></i></button><button data-tone="1" aria-label="Алый" style="--tone:#da2933" aria-pressed="false"><i></i></button><button data-tone="2" aria-label="Ягодный" style="--tone:#9e2439" aria-pressed="false"><i></i></button><button data-tone="3" aria-label="Тёплая роза" style="--tone:#cf6974" aria-pressed="false"><i></i></button></div><button id="talkTone">Обсудить оттенок <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button></div></div></div></section>
+<section class="dark section" id="gallery"><div class="wrap two reveal"><article><div class="tag">Работы Марии</div><h2>До <span class="script">и после</span></h2><p class="description">Потяните за&nbsp;линию, чтобы сравнить два снимка.</p><p id="caseLine" aria-live="polite"></p><div class="slide-controls"><button class="round " data-slide="compare" data-by="-1" aria-label="Назад"><svg class="" aria-hidden="true"><use href="#prev"/></svg></button><span id="caseCount" aria-live="polite">01 / 03</span><button class="round " data-slide="compare" data-by="1" aria-label="Вперёд"><svg class="" aria-hidden="true"><use href="#next"/></svg></button></div><button class="text-link" data-book="Консультация">Обсудить мой образ ↗</button></article>
 <div class="compare"><img class="after" loading="lazy" src="assets/115.webp" srcset="assets/115s.webp 660w, assets/115.webp 1280w" sizes="(max-width:760px) 175vw, 90vw" alt="После перманентного макияжа"><div class="beforeClip"><img class="before" loading="lazy" src="assets/115.webp" srcset="assets/115s.webp 660w, assets/115.webp 1280w" sizes="(max-width:760px) 175vw, 90vw" alt="До процедуры"></div><span>До</span><span>После</span><i></i><input type="range" value="50" min="0" max="100" aria-label="Граница между снимками до и после"></div>
 </div></section>
-<section class="collection reveal" id="collection">
-<div class="wrap menu-row"><div><div class="tag">Портфолио</div><h2>Детали <span class="script">крупным планом</span></h2></div><div class="slide-controls"><button class="round ink" aria-label="Предыдущие фото" data-roll="-1"><svg><use href="#prev"/></svg></button><button class="round ink" aria-label="Следующие фото" data-roll="1"><svg><use href="#next"/></svg></button></div></div>
-<div class="film" aria-label="Галерея работ"></div></section>
+<section id="journal" class="wrap section"><div class="tag">Журнал студии · Перед визитом</div>
+<div class="edit-head"><h2>Три детали <span class="script">вашего образа</span></h2><p>Что показать мастеру, о чём спросить и как описать результат, который вам нравится.</p></div>
+<div class="spreads"><button data-read="0"><figure><img loading="lazy" src="assets/87.webp" alt=""><span>01 / Губы</span></figure><span class="headline">С чего начать выбор оттенка?<svg aria-hidden="true"><use href="#arrow"/></svg></span></button><button data-read="1"><figure><img loading="lazy" src="assets/105.webp" alt=""><span>02 / Брови</span></figure><span class="headline">Как объяснить, какую форму вы хотите?<svg aria-hidden="true"><use href="#arrow"/></svg></span></button><button data-read="2"><figure><img loading="lazy" src="assets/30.webp" alt=""><span>03 / Глаза</span></figure><span class="headline">Межресничка или мягкая стрелка?<svg aria-hidden="true"><use href="#arrow"/></svg></span></button></div></section>
+
 <section id="about" class="about"><div class="wrap two reveal"><article><div class="tag">Ваш мастер</div><h2>Мария<br><em>Федорова</em></h2><p class="description">Когда мы выбираем эскиз, мне важно понять, какой вы&nbsp;хотите видеть себя в&nbsp;зеркале каждый день.</p><br><p class="description">Покажите мне, как вы обычно краситесь. Мы обсудим, что хочется подчеркнуть и&nbsp;какие оттенки вам нравятся.</p><button class="text-link" data-book="Консультация">Задать вопрос Марии <svg class="" aria-hidden="true"><use href="#arrow"/></svg></button></article><figure class="portrait"><img src="assets/4.webp" srcset="assets/4s.webp 660w, assets/4.webp 1280w" sizes="(max-width:760px) 90vw, 44vw" alt="Мария Федорова в красном жакете" loading="lazy"></figure></div></section>
 <section class="wrap section review reveal" id="reviews"><div><div class="tag">По отзывам во ВКонтакте</div><h2>После встречи</h2><div class="slide-controls"><button class="round ink" data-slide="review" data-by="-1" aria-label="Назад"><svg class="" aria-hidden="true"><use href="#prev"/></svg></button><span id="reviewCount">01 / 03</span><button class="round ink" data-slide="review" data-by="1" aria-label="Вперёд"><svg class="" aria-hidden="true"><use href="#next"/></svg></button></div></div><div aria-live="polite"><p id="reviewText">Клиентка переживала, что после перманента потеряет индивидуальность. Примеры работ помогли решиться, а&nbsp;результат ей так понравился, что она готова рекомендовать Марию подругам.</p><a id="reviewSource" target="_blank" rel="noopener">Посмотреть оригинал во ВКонтакте ↗</a></div></section>
 <section class="dark section" id="gift"><div class="wrap two reveal"><article><div class="tag">Для новых гостей</div><h2>Карта <span class="script">привилегий</span></h2><p class="description">Впервые у&nbsp;Марии? Запросите карту перед записью. Мария расскажет в&nbsp;Telegram, что входит в&nbsp;карту и&nbsp;как ей воспользоваться.</p><button class="btn light" data-gift>Запросить карту <svg class="" aria-hidden="true"><use href="#arrow"/></svg></button></article><div class="cardface" aria-hidden="true"><img alt="" src="assets/horse.webp"><b>Мария Федорова</b><p>Карта<br>привилегий</p><small>СТУДИЯ · САМАРА</small></div></div></section>
@@ -799,9 +1032,13 @@ html{scroll-padding-top:68px}
 <div class="wrap">
 <article><div class="jewel">Авторская школа · Самара</div><h1>Школа<br>перманентного<br>макияжа</h1><div class="autograph">Марии Федоровой</div>
 <p>От&nbsp;первого знакомства с&nbsp;машинкой до&nbsp;работы с&nbsp;клиентами. Базовые курсы для&nbsp;новичков и&nbsp;отдельные техники для&nbsp;мастеров.</p>
-<div class="actions"><a class="btn fill" href="#tuition">Программы и цены <svg aria-hidden="true" class=""><use href="#arrow"/></svg></a><a class="btn thin" href="#lesson">Бесплатный урок <svg aria-hidden="true" class=""><use href="#arrow"/></svg></a></div></article>
-<figure><img alt="Преподаватель Мария Федорова" src="assets/4.webp" srcset="assets/4s.webp 660w, assets/4.webp 1280w" sizes="(max-width:760px) 96vw, 45vw" loading="lazy"><figcaption><svg aria-hidden="true" class="art bloom"><use href="#bloom"/></svg> <span>Мария Федорова<small>Мастер и наставник</small></span></figcaption></figure>
+<div class="actions"><a class="btn fill" href="#route">Подобрать курс <svg aria-hidden="true" class=""><use href="#arrow"/></svg></a><a class="btn thin" href="#lesson">Бесплатный урок <svg aria-hidden="true" class=""><use href="#arrow"/></svg></a></div><a class="program-link" href="#tuition">Все программы и цены <svg aria-hidden="true" class=""><use href="#arrow"/></svg></a></article>
+<figure>
+<img alt="Преподаватель Мария Федорова" src="assets/4.webp" srcset="assets/4s.webp 660w, assets/4.webp 1280w" sizes="(max-width:760px) 96vw, 45vw" loading="lazy"><a class="monogram" aria-label="Подбор курса" href="#route"><svg viewBox="0 0 120 120" aria-hidden="true"><path id="circleA" d="M60,60m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0" stroke="none"/><text><textPath href="#circleA" textLength="288" lengthAdjust="spacing">✦ ПОДБОР КУРСА ✦ САМАРА </textPath></text></svg><b>МФ</b></a><figcaption><svg aria-hidden="true" class="art bloom"><use href="#bloom"/></svg> <span>Мария Федорова<small>Мастер и наставник</small></span></figcaption></figure>
 </div></section>
+<section id="route" class="school-path dark"><div class="wrap">
+<div class="path-art"><img loading="lazy" src="assets/1.webp" alt="Мария Федорова"><div><div class="tag">Подбор обучения</div><h2>С чего <span class="script">начать?</span></h2></div></div>
+<div class="path-panel"><div class="path-tools"><span class="micro" id="pathCount"></span><i></i><i></i><i></i></div><div id="pathScreen" aria-live="polite"></div><button id="pathBack" hidden></button></div></div></section>
 <section id="programs" class="wrap section"><div class="reveal"><div class="tag">Школа Марии Федоровой</div><h2>От первого штриха <span class="script">до мастерства</span></h2></div>
 <div class="school-grid reveal"><figure class="tall"><img src="assets/113.webp" srcset="assets/113s.webp 660w, assets/113.webp 960w" sizes="(max-width:760px) 90vw, 38vw" id="classPhoto" loading="lazy" alt="Практика перманентного макияжа"></figure>
 <div id="classes">
@@ -809,13 +1046,24 @@ html{scroll-padding-top:68px}
 <details><summary data-num="02">Открытый урок</summary><div><b class="cost">Бесплатно · «Попробуй профессию на вкус»</b><p>Если пока не&nbsp;уверены в&nbsp;выборе, начните со&nbsp;знакомства. Попробуете поработать машинкой и&nbsp;сможете задать вопросы о&nbsp;буднях мастера и&nbsp;базовом курсе.</p><button class="btn fill" data-book="Открытый урок">Узнать дату урока <svg class="" aria-hidden="true"><use href="#arrow"/></svg></button></div></details>
 <details><summary data-num="03">Мастер-классы</summary><div><p>Уже работаете с&nbsp;клиентами? Выберите, какую технику хотите отработать с&nbsp;Марией.</p><button class="text-link" data-book="Мастер-класс · Губы 3D">Губы 3D · 35&nbsp;000&nbsp;₽ <svg class="" aria-hidden="true"><use href="#arrow"/></svg></button><button class="text-link" data-book="Мастер-класс · Брови">Брови <svg class="" aria-hidden="true"><use href="#arrow"/></svg></button><button class="text-link" data-book="Мастер-класс · Стрелка с растушёвкой">Стрелка с растушёвкой · 35&nbsp;000&nbsp;₽ <svg class="" aria-hidden="true"><use href="#arrow"/></svg></button></div></details>
 <details><summary data-num="04">Бизнес-клуб по маркетингу</summary><div><b class="cost">3&nbsp;000&nbsp;₽</b><p>Для тех, кто хочет разобраться в продвижении своей практики. Уточните у Марии формат и темы ближайших встреч.</p><button class="btn fill" data-rate="10">Узнать об участии ↗</button></div></details>
-</div></div><div class="stages"><div><span>01</span><b>Подготовка онлайн</b><p>Знакомство с&nbsp;профессией перед очными встречами.</p></div><div><span>02</span><b>Практика в студии</b><p>Встречи с&nbsp;Марией, отработка на&nbsp;моделях и&nbsp;стажировка.</p></div><div><span>03</span><b>Первые клиенты</b><p>Как оформить страницу, назначить цену и&nbsp;отвечать на&nbsp;вопросы о&nbsp;работе.</p></div></div></section>
+</div></div></section>
 <section id="tuition" class="tuition section"><div class="wrap reveal">
 <div class="tuition-art"><img alt="" src="assets/folk.webp" loading="lazy"><div><div class="jewel">Школа</div><h2>Прайс <span class="script">на обучение</span></h2><p>Выберите программу, чтобы узнать ближайшие даты.</p></div></div>
 <div class="courses"><button data-rate="5"><svg aria-hidden="true" class="art bloom"><use href="#bloom"/></svg><span><small>Пакет 01</small>База · Брови</span><strong>60&nbsp;000&nbsp;₽</strong><svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button data-rate="6"><svg aria-hidden="true" class="art bloom"><use href="#bloom"/></svg><span><small>1 месяц</small>База с нуля</span><strong>180&nbsp;000&nbsp;₽</strong><svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button data-rate="7"><svg aria-hidden="true" class="art bloom"><use href="#bloom"/></svg><span><small>2 месяца</small>VIP</span><strong>300&nbsp;000&nbsp;₽</strong><svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button data-rate="8"><svg aria-hidden="true" class="art bloom"><use href="#bloom"/></svg><span><small>Мастер-класс</small>Стрелка с&nbsp;растушёвкой</span><strong>35&nbsp;000&nbsp;₽</strong><svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button data-rate="9"><svg aria-hidden="true" class="art bloom"><use href="#bloom"/></svg><span><small>Мастер-класс</small>Губы 3D</span><strong>35&nbsp;000&nbsp;₽</strong><svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button data-rate="10"><svg aria-hidden="true" class="art bloom"><use href="#bloom"/></svg><span><small>Маркетинг</small>Бизнес-клуб</span><strong>3&nbsp;000&nbsp;₽</strong><svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button data-rate="11"><svg aria-hidden="true" class="art bloom"><use href="#bloom"/></svg><span><small>Открытый урок</small>Пробный урок</span><strong>Бесплатно</strong><svg aria-hidden="true" class=""><use href="#arrow"/></svg></button></div></div></section>
+<section id="lab" class="section wrap"><div class="tag">Внутри базового курса</div><div class="edit-head"><h2>От практики <span class="script">к первой записи</span></h2><p>Программа объединяет работу в студии и продвижение. Откройте каждую главу, чтобы посмотреть темы.</p></div>
+<div class="syllabus"><div class="studies">
+<button aria-pressed="true" data-chapter="0"><small>01</small>Техника и практика</button><article ><div><img loading="lazy" src="assets/113.webp" alt="За рабочим столом"><span>За рабочим столом</span></div><p>Онлайн-подготовка, затем очные встречи с Марией и стажировка в студии. На моделях можно увидеть, как меняется работа с разными чертами лица.</p><ul><li>Подготовка перед занятиями</li><li>Отработка на моделях</li><li>Вопросы наставнику после курса</li></ul></article><button aria-pressed="false" data-chapter="1"><small>02</small>Портфолио и продвижение</button><article hidden><div><img loading="lazy" src="assets/136.webp" alt="В кадре"><span>В кадре</span></div><p>Как оформить страницу мастера и начать вести её регулярно. В программе есть способы найти клиентов через соцсети и рекомендации.</p><ul><li>Оформление страницы и примеры работ</li><li>Поиск клиентов во ВКонтакте</li><li>Работа с рекламой и специалистом по продвижению</li></ul></article><button aria-pressed="false" data-chapter="2"><small>03</small>Общение с клиентами</button><article hidden><div><img loading="lazy" src="assets/182.webp" alt="После процедуры"><span>После процедуры</span></div><p>Как назначить стоимость процедуры и объяснить её клиенту. Мария разбирает этапы продажи и сервис, ради которого хочется вернуться.</p><ul><li>Как ответить на «Почему так дорого?»</li><li>Пять шагов от вопроса до записи</li><li>Как работают рекомендации</li></ul></article>
+</div><a class="text-link" href="https://vk.ru/wall-178489211_1532" rel="noopener" target="_blank">О курсе в блоге Марии ↗</a></div></section>
 <section id="lesson" class="lesson wrap section two reveal"><figure><img src="assets/156.webp" alt="Работа над формой бровей в студии" loading="lazy"><img src="assets/182.webp" alt="Обсуждение результата у зеркала" loading="lazy"></figure><article><div class="tag">Открытый урок · Бесплатно</div><h2>Попробуйте<br>профессию <span class="script">на вкус</span></h2><p class="description">Возьмите машинку в&nbsp;руки и&nbsp;попробуйте сделать первые штрихи. Посмотрите, как работает мастер, и&nbsp;задайте Марии вопросы о&nbsp;практике и&nbsp;обучении.</p><button class="btn fill" data-book="Открытый урок">Узнать дату урока <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button></article></section>
 <section class="mentor section dark" id="mentor"><div class="wrap two reveal"><article><div class="tag">Ваш наставник</div><h2>Мария <span class="script">Федорова</span></h2><p class="description">Я&nbsp;преподаю и&nbsp;принимаю клиентов в&nbsp;Самаре. На занятиях мы разбираем, как выбирать технику под черты лица. Например, когда уместна мягкая стрелка, а&nbsp;когда достаточно подчеркнуть линию ресниц.</p><button class="btn outline" data-book="Базовый курс">Задать вопрос о курсе <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button></article><img loading="lazy" alt="Мария Федорова" src="assets/2.webp"></div></section>
 <section class="wrap section review reveal"><div><div class="tag">Из отзывов ВКонтакте</div><h2>После курса</h2></div><div><p class="quote">Ученица две недели сомневалась, стоит ли идти на базовый курс. Поддержка Марии помогла решиться, а&nbsp;после практики появилась уверенность в&nbsp;своих силах.</p><a class="text-link" href="https://vk.ru/photo-178489211_457241004" target="_blank" rel="noopener">Прочитать отзыв ↗</a></div></section>
+<section class="screening"><div class="wrap"><div><div class="tag">Видео школы · ВКонтакте</div><h2>После <span class="script">обучения</span></h2><p>Два коротких видео из подборки Марии к базовому курсу.</p></div><a href="https://vk.ru/video-178489211_456242329" target="_blank" rel="noopener"><span>▶</span><b>История 01<small>Смотреть в ВК ↗</small></b><time>00:34</time></a><a href="https://vk.ru/video-178489211_456242326" target="_blank" rel="noopener"><span>▶</span><b>История 02<small>Смотреть в ВК ↗</small></b><time>00:29</time></a></div></section>
+<section id="learn-faq" class="section wrap faq"><div><div class="tag">Перед стартом</div><h2>Вопросы <span class="script">об обучении</span></h2></div><div>
+<details><summary>Нужен ли опыт в бьюти-сфере?</summary><div>На базовый курс можно прийти с нуля. Если хочется сначала попробовать поработать машинкой, начните с бесплатного открытого урока.<a class="text-link" href="#lesson">Как проходит урок ↗</a></div></details>
+<details><summary>Что выбрать, если интересуют только брови?</summary><div>Для старта с одной зоны есть первый пакет «Брови» за 60 000 ₽. Если вы уже работаете мастером, у Марии можно уточнить программу отдельного мастер-класса.<button data-book="Мастер-класс · Брови" class="text-link">Спросить о мастер-классе ↗</button></div></details>
+<details><summary>Можно ли учиться в рассрочку?</summary><div>В школе есть рассрочка. Перед записью уточните, для каких программ она доступна, срок и график платежей.<button class="text-link" id="terms">Уточнить условия ↗</button></div></details>
+<details><summary>Что будет после курса?</summary><div>В школе предусмотрена поддержка после обучения. Обсудите с Марией, как она проходит на выбранной программе. Для тех, кто хочет отдельно заняться продвижением, есть бизнес-клуб.<button data-rate="10" class="text-link">Узнать о бизнес-клубе ↗</button></div></details>
+</div></section>
 <section class="section wrap two reveal" id="academy-contact"><article><div class="tag">Контакты</div><h2>До встречи<br><em>в Самаре</em></h2><p class="description">Московское шоссе, 55<br>ЖК «Город Мира»</p><a class="contact-number" href="tel:+79379946363">+7 937 994-63-63</a><div class="actions"><button data-book="Открытый урок" class="btn fill">На открытый урок <svg class="" aria-hidden="true"><use href="#arrow"/></svg></button><a class="btn thin" href="https://yandex.ru/maps/51/samara/?rtext=~Самара%2C%20Московское%20шоссе%2C%2055&amp;rtt=auto" rel="noopener" target="_blank">Маршрут <svg class="" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 <div class="socials"><a class="text-link" href="https://t.me/Maria_Fedorova_15" target="_blank" rel="noopener">Telegram <svg class="" aria-hidden="true"><use href="#arrow"/></svg></a><a class="text-link" href="https://vk.ru/pm_maria_lopez" target="_blank" rel="noopener">ВКонтакте <svg class="" aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
 <iframe class="map" src="https://yandex.ru/map-widget/v1/?text=Самара%2C%20Московское%20шоссе%2C%2055&amp;z=16" loading="lazy" title="Студия на карте Самары"></iframe></section>
@@ -825,7 +1073,8 @@ html{scroll-padding-top:68px}
 <aside class="notice inline" hidden><button class="inline" data-gift><span class="mini"><img src="assets/horse.webp" alt=""></span><span><b>Карта привилегий</b><small>Узнать условия первого визита ↗</small></span></button><button aria-label="Скрыть предложение" class="dismiss">×</button></aside>
 <dialog id="letter" aria-labelledby="letterTitle"><div class="tag">Сообщение в Telegram</div><h2 id="letterTitle">Проверим детали</h2><label class="field">Ваш текст<textarea id="draft" rows="7" maxlength="1000"></textarea></label>
 <a class="btn fill" id="draftLink" target="_blank" rel="noopener">Перейти в Telegram <svg><use href="#arrow"/></svg></a><p class="help">Отправьте текст в открывшемся чате. Можно также скопировать его и&nbsp;написать в&nbsp;ВК.</p><div class="inline fallback"><button id="copyText">Скопировать</button><a href="https://vk.me/pm_maria_lopez" target="_blank" rel="noopener">Написать в ВК ↗</a></div></dialog>
-<dialog id="drawer" aria-label="Навигация"><div class="switch" aria-label="Направление"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="for-studio"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a><a href="#about">О Марии</a><a href="#gift">Карта привилегий</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a></div><div class="for-school"><a href="#programs">Программы</a><a href="#tuition">Цены</a><a href="#lesson">Пробный урок</a><a href="#mentor">Наставник</a><a href="#academy-contact">Контакты</a></div></nav><button class="btn small light for-studio" data-book="">Записаться <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button class="btn small fill for-school" data-book="Открытый урок">На урок <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><br><a class="phone" href="tel:+79379946363">+7 937 994-63-63</a></dialog>
+<dialog id="drawer" aria-label="Навигация"><div class="switch" aria-label="Направление"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="for-studio"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#gallery">Работы</a><a href="#journal">Журнал</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a><a href="#about">О Марии</a><a href="#gift">Карта привилегий</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a></div><div class="for-school"><a href="#programs">Программы</a><a href="#tuition">Цены</a><a href="#route">Подбор</a><a href="#lesson">Урок</a><a href="#mentor">Наставник</a><a href="#academy-contact">Контакты</a><a href="#lab">Внутри курса</a><a href="#learn-faq">Вопросы</a></div></nav><button class="btn small light for-studio" data-book="">Записаться <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><button class="btn small fill for-school" data-book="Открытый урок">На урок <svg aria-hidden="true" class=""><use href="#arrow"/></svg></button><br><a class="phone" href="tel:+79379946363">+7 937 994-63-63</a></dialog>
+<dialog id="reader" aria-labelledby="headline"><div id="page"></div></dialog>
 <dialog id="picture" aria-label="Фото работы"><img alt="Фото работы крупным планом"></dialog>
 <dialog id="book" aria-labelledby="bookTitle"><div id="giftArt" hidden><div class="cardface" aria-hidden="true"><img alt="" src="assets/horse.webp"><b>Мария Федорова</b><p>Карта<br>привилегий</p><small>СТУДИЯ · САМАРА</small></div></div><div class="tag" id="bookTag">Самара · Мария Федорова</div><h2 id="bookTitle">Запись к Марии</h2><p id="bookIntro"></p>
 <label class="field" id="choiceField">Меня интересует<select id="choice"></select></label>
@@ -850,9 +1099,10 @@ function viewSchool(school){
 }
 const isSchool=id=>!!document.getElementById(id)?.closest('#school')
 viewSchool(isSchool(location.hash.slice(1)))
-const showFloat=()=>{$('.float').hidden=scrollY<innerHeight*.85||$(inSchool?'#academy-contact':'#contacts').getBoundingClientRect().top<innerHeight||(innerWidth<761&&['#prices','#cert','#tuition'].some(s=>{const r=$(s).getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}))}
+const showFloat=()=>{$('.float').hidden=scrollY<innerHeight*.85||$(inSchool?'#academy-contact':'#contacts').getBoundingClientRect().top<innerHeight||(innerWidth<761&&['#prices','#cert','#tuition','#journal','#lab','#route','#lipLook','#learn-faq'].some(s=>{const r=$(s).getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}))}
 addEventListener('scroll',showFloat,{passive:true});showFloat()
 
+const tones=[["Розовое дерево","#aa4c56",457240717],["Алый","#da2933",457240792],["Ягодный","#9e2439",457240812],["Тёплая роза","#cf6974",457240125]]
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('waiting');reveal.unobserve(e.target)}}),{rootMargin:'0px 0px 45px 0px'})
 all('.reveal').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight)e.classList.add('waiting');reveal.observe(e)})
 function popup(id){
@@ -888,7 +1138,7 @@ function renderWork(){
  if([105,140].includes(id)){image.sizes='(max-width:760px) 90vw, 42vw';image.srcset='assets/'+id+'s.webp 660w, assets/'+id+'.webp '+(id===105?1170:949)+'w'}else image.removeAttribute('srcset')
  image.src='assets/'+id+'.webp'
  $('#workCount').textContent=count(work,z.imgs.length)
- $('#workTitle').textContent=z.label;anim(image)
+ syncTone(z.label);anim(image)
 }
 all('#zones button').forEach((e,i)=>e.onclick=()=>{zone=i;work=0;renderWork()})
 renderWork()
@@ -929,7 +1179,7 @@ let dismissed=false
 try{dismissed=sessionStorage.getItem('mf-seen')==='1'}catch{}
 function dismissOffer(){dismissed=true;$('.notice').hidden=true;try{sessionStorage.setItem('mf-seen','1')}catch{}}
 on('.dismiss',dismissOffer)
-const offer=()=>{const y=$('#services').getBoundingClientRect(),allowed=!inSchool&&!dismissed&&!$('dialog[open]')&&y.top<100&&y.bottom>160
+const offer=()=>{const y=$('#services').getBoundingClientRect(),allowed=!inSchool&&!dismissed&&innerWidth>760&&location.hash!=="#lipLook"&&!$('dialog[open]')&&y.top<100&&y.bottom>160
 $('.notice').hidden=!allowed}
 setTimeout(()=>{offer();addEventListener('scroll',offer,{passive:true})},8000)
 const topics=['Консультация','Губы','Губы 3D','Брови','Глаза','Межресничная линия','Стрелка с растушёвкой','Базовый курс','Открытый урок','Мастер-класс · Губы 3D','Мастер-класс · Брови','Мастер-класс · Стрелка с растушёвкой','Карта привилегий']
@@ -1091,6 +1341,101 @@ if(!noMotion){
  tilt.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=tilt.getBoundingClientRect();tilt.style.transform='perspective(1000px) rotateX('+(3-6*(e.clientY-r.top)/r.height)+'deg) rotateY('+(-5+10*(e.clientX-r.left)/r.width)+'deg)'}
  tilt.onpointerleave=()=>tilt.style.transform=''
 }
+const notes=[[138,"Губы","С чего начать выбор оттенка?","Принесите любимую помаду. Даже если вы хотите совсем другой цвет, она поможет объяснить, к чему вы привыкли.",[["Соберите два примера","Сохраните фотографию губ, где вам нравится цвет, и вторую, где нравится форма. Иногда это совершенно разные работы. Покажите обе и объясните, что именно вас привлекло."],["Обсудите контур","На фотографии с разметкой хорошо видно, как линия проходит по изгибу верхней губы. Посмотрите, где вам хочется добавить чёткости, а где оставить мягкий край."],["Сравните техники","В прайсе Марии есть классический перманент губ и губы 3D. Спросите, как в каждом варианте мастер распределяет цвет и какие есть примеры после заживления."]],"Хочу обсудить оттенок и контур губ. Можете показать зажившие работы в классической технике и 3D?"],[105,"Брови","Как объяснить, какую форму вы хотите?","«Хочу естественно» каждый понимает по-своему. Чтобы говорить об одном и том же, посмотрите на три детали.",[["Начало брови","Представьте себя без макияжа. Как вы обычно оформляете брови у переносицы? Оставляете волоски как есть, слегка заполняете пробелы или прорисовываете начало?"],["Изгиб и длина","Возьмите фото, на котором вам нравятся ваши брови. Покажите, где начинается подъём и куда направлен кончик. Это удобнее, чем пытаться описать форму одним словом."],["Насыщенность","Если есть любимый карандаш или тени, покажите оттенок Марии. Расскажите, как часто красите брови и насколько яркими привыкли их видеть."]],"Хочу обсудить форму и цвет бровей. Как лучше показать, какой изгиб мне нравится?"],[30,"Глаза","Межресничка или мягкая стрелка?","Посмотрите на свой привычный макияж глаз. Где вы проводите линию и как далеко выводите её за край века?",[["Если хочется подчеркнуть ресницы","Когда вы прокрашиваете пространство между ресницами и на этом останавливаетесь, присмотритесь к межресничной линии. Можно попросить показать её на фото с открытыми глазами."],["Если любите растушёвку","Если вы рисуете хвостик и смягчаете карандаш кистью, обсудите стрелку с растушёвкой. Сравните ширину линии у ресниц и мягкость перехода выше."],["Как сравнить работы","Посмотрите на глаза и в анфас, и с опущенным веком. В первом ракурсе легче оценить общий акцент, во втором — саму линию."]],"Помогите выбрать между межресничной линией и стрелкой с растушёвкой. Можно посмотреть примеры обеих техник?"]]
+function syncTone(label){
+ $('#lipCard').hidden=zone!==0
+ $('#workTitle').textContent=zone===0?tones[work][0]:label
+ all('[data-tone]').forEach((b,i)=>b.setAttribute('aria-pressed',i===work))
+}
+on('[data-tone]',e=>{work=+e.currentTarget.dataset.tone;renderWork()})
+$('#talkTone').onclick=()=>requestText('Здравствуйте, Мария! Мне понравился оттенок губ на этом фото из вашего портфолио https://vk.ru/photo-178489211_'+tones[work][2]+'. Хочу обсудить похожий цвет и подходящую технику.')
+// Журнал и подбор
+on('[data-read]',e=>{
+ const [id,n,t,lead,paragraphs,msg]=notes[+e.currentTarget.dataset.read]
+ $('#page').innerHTML=`<figure><img alt="" src="${asset(id)}"></figure><article><div class="tag">Журнал · ${n}</div><h2 id="headline">${t}</h2><p class="intro">${lead}</p>${paragraphs.map(([h,p])=>'<h3>'+h+'</h3><p>'+p+'</p>').join('')}<button id="askNote" class="btn fill">Спросить Марию ↗</button></article>`
+ $('#askNote').onclick=()=>requestText('Здравствуйте, Мария! '+msg)
+ popup('#reader')
+})
+$('#terms').onclick=()=>requestText('Здравствуйте, Мария! Хочу узнать, для каких курсов есть рассрочка и какие сейчас условия оплаты.')
+const paths=[
+ [['Хочу попробовать на практике',11,'На открытом уроке можно взять в руки машинку и понять, подходит ли вам работа мастера.'],['Хочу начать с бровей',5,'Этот пакет посвящён одной зоне. Запросите план практики по бровям.'],['Хочу освоить профессию за месяц',6,'Онлайн-подготовка, практика в студии и темы по продвижению в одной программе.'],['Мне подходит формат на два месяца',7,'Уточните у Марии, как устроена практика и чем VIP отличается от месячного курса.']],
+ [['Стрелка с растушёвкой',8,'Возьмите на обсуждение пример своей работы и отметьте, где хочется получить более плавный переход.'],['Объём и цвет губ',9,'Мастер-класс по губам 3D. Покажите Марии результат, к которому хотите прийти.'],['Привлечение клиентов',10,'Бизнес-клуб по маркетингу. Можно заранее отправить Марии вопрос о продвижении своей страницы.'],['Форма бровей',-1,'Уточните стоимость и программу мастер-класса по бровям у Марии.']]
+]
+let trail=[]
+const pathScreen=$('#pathScreen'),backPath=$('#pathBack')
+function paintPath(){
+ const depth=trail.length
+ $('#pathCount').textContent=['01 / Ваш опыт','02 / Ваша цель','03 / Подходящий формат'][depth]
+ all('.path-tools i').forEach((el,i)=>el.classList.toggle('paint',i<=depth))
+ backPath.hidden=!depth
+ backPath.textContent=depth===2?'↺  Пройти заново':'←  Назад'
+ if(depth<2){
+  const options=depth?paths[trail[0]].map(a=>a[0]):['Начинаю с нуля','Уже работаю мастером']
+  pathScreen.innerHTML='<h3 tabindex="-1">'+(depth?(trail[0]?'Что хочется улучшить?':'Как вам удобнее начать?'):'Вы уже работали с перманентом?')+'</h3>'+options.map((label,i)=>'<button data-pick="'+i+'">'+label+'<span>↗</span></button>').join('')
+  all('[data-pick]').forEach((el,i)=>el.onclick=()=>{trail.push(i);paintPath()})
+ }else{
+  const [,idx,desc]=paths[trail[0]][trail[1]], [name,amount]=rates[idx]||['Мастер-класс · Брови',null]
+  pathScreen.innerHTML='<h3 tabindex="-1">'+name+'</h3><b>'+(amount===null?'Стоимость по запросу':rub(amount))+'</b><p>'+desc+'</p><button id="askCourse" class="btn fill">'+(amount===0?'Узнать дату урока':idx===10?'Как вступить в клуб':'Запросить программу')+' ↗</button>'
+  $('#askCourse').onclick=()=>idx===11?book('Открытый урок'):requestText('Здравствуйте, Мария! Меня интересует '+name+(amount?' ('+rub(amount)+')':'')+'. Пришлите, пожалуйста, '+(idx===10?'условия участия в клубе.':'программу, ближайшие даты и условия участия.'))
+ }
+ anim(pathScreen)
+}
+backPath.onclick=()=>{trail=[];paintPath()}
+paintPath()
+all('[data-chapter]').forEach((b,i)=>b.onclick=()=>{
+ all('[data-chapter]').forEach((el,n)=>{el.setAttribute('aria-pressed',i===n);el.nextElementSibling.hidden=i!==n})
+ anim(b.nextElementSibling)
+ if(innerWidth<=760&&b.getBoundingClientRect().top<78)b.scrollIntoView({block:'start',behavior:noMotion?'instant':'smooth'})
+})
+// Лента, обложки, сравнение фотографий
+const still=$('#pauseFilm')
+let queued=false,halted=noMotion,filmVisible=false
+function setFilm(){still.textContent=halted?'▶':'Ⅱ';still.setAttribute('aria-label',halted?'Запустить показ':'Остановить показ')}
+setFilm()
+still.onclick=()=>{halted=!halted;setFilm()}
+new IntersectionObserver(([x])=>{filmVisible=x.isIntersecting},{threshold:.45}).observe(film)
+setInterval(()=>{if(!halted&&filmVisible&&!document.hidden&&!film.matches(':hover,:focus-within')&&!$('dialog[open]')&&!inSchool)$('[data-roll="1"]').click()},5200)
+for(const key of ['pointerdown','keydown','wheel'])$('#collection').addEventListener(key,e=>{if(!e.target.closest?.('#pauseFilm')){halted=true;setFilm()}},{passive:true})
+const details=['Обратите внимание, как насыщенный цвет губ меняет общий акцент и сочетается с тёмными бровями.','Сравните контур верхней губы и мягкий розовый оттенок. Посмотрите, как выглядит лицо целиком.','Посмотрите на изгиб бровей, линию ресниц и цвет губ. Какой из трёх акцентов вы замечаете первым?']
+function detail(){ $('#caseLine').textContent=details[pair];anim($('#caseLine'))}
+detail();on('[data-slide="compare"]',detail)
+if(!noMotion){
+ const appear=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(!e.isIntersecting)return
+  const el=e.target
+  appear.unobserve(el)
+  el.classList.add('entered')
+  if(el.matches('.compare')){
+   let cancel=false,first
+   const stop=()=>{cancel=true}
+   range.addEventListener('pointerdown',stop,{once:true});range.addEventListener('keydown',stop,{once:true})
+   all('[data-slide="compare"]').forEach(b=>b.addEventListener('click',stop,{once:true}))
+   function sweep(t){if(cancel)return;first??=t;const f=Math.min(1,(t-first)/1650)
+    range.value=50-27*Math.sin(2*Math.PI*f)*Math.sin(Math.PI*f);range.oninput();if(f<1)requestAnimationFrame(sweep)}
+   requestAnimationFrame(sweep)
+  }
+ }),{threshold:.17})
+ all('.compare,.spreads,.school-path,.studies,.courses,.price-lines,.screening,.edit-head,.cardface,.lesson figure,.mentor article,.monogram').forEach(el=>appear.observe(el))
+ const layers=all('.cover-art,.campus figure img,.path-art img,.spreads img')
+ function drift(){
+  queued=false
+  for(const layer of layers){
+   const box=layer.parentElement.getBoundingClientRect()
+   if(!box.width||box.bottom<0||box.top>innerHeight)continue
+   const dy=layer.matches('.cover-art')?Math.min(30,Math.max(0,-box.top*.06)):Math.min(12,Math.max(-12,(innerHeight*.5-box.top-box.height*.5)*.04))
+   layer.style.setProperty('--drift',dy+'px')
+  }
+ }
+ addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(drift)}},{passive:true})
+ for(const el of all('.monogram,.cardface,.cover-promo')){
+  el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return
+   const r=el.getBoundingClientRect()
+   el.style.rotate='1 0 0 '+((.5-(e.clientY-r.y)/r.height)*12)+'deg'
+   el.style.setProperty('--tilt',((e.clientX-r.x)/r.width-.5)*14+'deg')})
+  el.addEventListener('pointerleave',()=>{el.style.rotate='';el.style.removeProperty('--tilt')})
+ }
+}
+
 const track=()=>{
  const links=all(inSchool?'.nav .for-school a':'.nav .for-studio a')
  const current=links.map(a=>[a,$(a.hash).getBoundingClientRect().top]).filter(a=>a[1]<innerHeight*.33).sort((a,b)=>b[1]-a[1])[0]
@@ -1106,6 +1451,7 @@ function route(animate){
   viewSchool(next)
   if(!noMotion&&animate)$(next?'#school':'#studio').animate([{opacity:.55,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:480,easing:'ease-out'})
  }
+ if(id==='lipLook'&&zone!==0){zone=0;work=0;renderWork()}
  const behavior=animate&&!noMotion&&!switching?'smooth':'instant'
  if(['top','school','studio'].includes(id))window.scrollTo({top:0,behavior})
  else to.scrollIntoView({block:'start',behavior})
