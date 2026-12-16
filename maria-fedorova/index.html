@@ -80,6 +80,89 @@ html{--red:#801c31;--sand:#f3e9df;--rim:#dfcbba}
 @media(max-width:364px){#studio .cover .tags>*{font-size:12px;padding-inline:7px}.cover .tags{gap:4px}#studio .cover .learn a{padding-inline:10px}}
 
 
+/* 16.12.2026 — обложка студии и подбор оттенка */
+header{background:rgba(245,244,242,.96)}
+.header{height:76px}
+#studio .cover{width:min(1140px,94%);margin-top:24px;padding:20px;grid-template-columns:1fr 1fr;column-gap:26px;min-height:0;border-radius:29px}
+#studio .cover-text,#studio .cover-cta{padding:0 0 0 5px;margin:0;min-width:0}
+#studio .cover-text{align-self:start}
+#studio .cover h1{font-size:clamp(40px,4.05vw,58px);line-height:.99;letter-spacing:-.048em;max-width:520px;margin:17px 0}
+#studio .cover-text>p{max-width:430px;font-size:clamp(16px,1.35vw,19px);line-height:1.25;color:#514a45}
+#studio .cover .tags{display:flex;gap:6px;max-width:100%;margin-top:21px}
+#studio .cover .learn{margin-top:6px}
+#studio .tags a{font-size:14px;min-height:33px;border-radius:7px;padding:6px 16px;line-height:1.1;position:relative}
+#studio .tags a:after{content:'';position:absolute;inset:-3px 0}
+#studio .cover-cta{display:grid;gap:9px;margin-top:28px}
+#studio .cover-cta .button{min-height:58px;font-size:17px;position:relative;letter-spacing:-.01em}
+.cover-cta svg{position:absolute;right:24px}
+#school .cover-cta svg{position:static}
+#studio .cover-cta .outline{color:var(--red);border-color:var(--red)}
+#studio .cover-cta .outline:hover{background:var(--red);color:white}
+#studio .pin{font-size:15px;color:#58524c}
+#studio .main-photo{min-height:clamp(505px,43vw,570px);border-radius:19px;background:#e6ddd7}
+#studio #leadFilm{object-position:center 45%}
+#studio #filmToggle{right:15px;top:15px;bottom:auto;background:#23100f40;color:#fff;backdrop-filter:blur(8px);border:1px solid #fff5;width:44px;height:44px}
+#studio #filmToggle:hover{background:#35120da8}
+#filmToggle svg{width:15px;height:15px}
+.film-titles{position:absolute;inset:0;background:linear-gradient(0deg,#170604aa,transparent 33%);pointer-events:none;opacity:0;transition:opacity .5s;color:white;container-type:inline-size}
+.ready+.film-titles{opacity:1}
+.film-titles>div{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:12px;bottom:7%;left:7%;right:7%;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .3s;line-height:1.1;text-shadow:0 1px 5px #14080055}
+.film-titles>div.current{opacity:1;transform:none;transition:opacity .45s .18s,transform .55s .18s}
+.film-titles b{font-size:clamp(22px,6.5cqw,39px);font-weight:590;letter-spacing:-.035em}
+.film-titles span{font-size:clamp(13px,3.4cqw,20px);font-weight:450;letter-spacing:-.01em}
+#about{padding-block:clamp(62px,6vw,96px)}
+#about h2{max-width:880px}
+#lips{padding:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:stretch;background:white}
+.lip-image,.lip-views{position:relative;isolation:isolate;overflow:hidden;border-radius:22px}
+.lip-image{min-height:450px}
+.lip-views,.lip-views img{position:absolute;inset:0;height:100%;width:100%}
+.lip-views img{transition:opacity .52s,transform .8s}
+.lip-views img:last-child{opacity:0;transform:scale(1.05);object-position:46% center}
+.lip-views.pink img:last-child{opacity:1;transform:scale(1)}
+.lip-switch{position:absolute;display:flex;bottom:22px;left:50%;transform:translateX(-50%);background:#311a174d;border-radius:42px;backdrop-filter:blur(20px);padding:4px;border:1px solid #fffb}
+.lip-switch button{color:white;min-height:44px;padding:0 23px;border-radius:42px;font-size:15px}
+.lip-switch [aria-pressed=true]{background:white;color:var(--red)}
+.lip-switch button:hover{box-shadow:inset 0 0 0 1px white}
+.lip-story{padding:36px 42px 36px 0}
+.lip-story h2{font-size:clamp(37px,3.7vw,54px);margin:22px 0}
+.lip-story aside{border-left:2px solid var(--rim);padding-left:20px;margin-top:26px}
+.lip-story aside b{font-weight:520;font-size:16px}
+.lip-story aside p{font-size:16px;margin-top:5px}
+@media(max-width:1000px){#studio .cover{margin-top:8px;gap:15px}#studio .cover-cta{margin-top:6px}#studio .tags a{padding-inline:11px}#studio .cover-cta .button{font-size:16px;min-height:53px}.lip-story{padding:20px 12px 20px 0}}
+@media(max-width:760px){
+.header{height:64px}
+#studio .cover{width:min(94%,534px);margin-top:10px;gap:0;padding:14px;border-radius:24px}
+#studio .cover-text{padding:4px 3px 16px;order:0}
+#studio .cover h1{font-size:clamp(31px,9.2vw,46px);line-height:1.02;max-width:none;margin:12px 0}
+#studio .cover-text>p{font-size:16px;line-height:1.26;max-width:none}
+#studio .cover .tags:not(.learn){margin-top:16px}
+#studio .cover .tags{gap:6px}
+#studio .cover .tags a{min-height:38px;font-size:13px;padding:6px 12px}
+#studio .tags a:after{inset:-3px -2px}
+#studio .pin{font-size:14px}
+#studio .main-photo{height:auto;aspect-ratio:4/4.75;min-height:0;border-radius:16px}
+#studio #filmToggle{right:10px;top:10px}
+#studio .cover-cta{order:1;gap:8px;padding:0;margin-top:14px}
+#studio .cover-cta .button{min-height:54px;font-size:16px}
+#studio .cover-cta svg{right:17px}
+#lips{grid-template-columns:minmax(0,1fr);gap:0;padding:10px}
+.lip-image{min-height:0;aspect-ratio:1.16;border-radius:17px}
+.lip-story{padding:22px 10px 12px}
+.lip-story h2{margin:14px 0}
+.lip-story aside{margin:18px 0 4px;padding-left:14px}
+.lip-switch{bottom:12px}
+.lip-story .button{width:100%}
+}
+@media(max-width:375px){#studio .cover .tags a{font-size:12px;padding-inline:10px}#studio .cover-cta .button{font-size:15px}}
+@media(max-width:340px){#studio .cover .tags a{padding-inline:7px}.film-titles>div{left:5%;right:5%}.film-titles span{font-size:12px}}
+
+/* Короткие экраны и зоны нажатия */
+.address-bar{display:flex;align-items:center;justify-content:space-between}.quick{display:none}
+#studio .tags a:after{inset:-5px -2px}
+#studio .tags a:hover{color:white}
+@media(max-width:760px){#studio .tags a:after{inset:-3px -2px}#studio .main-photo{aspect-ratio:1/1.035}#studio .cover-text{padding-bottom:13px}#studio .cover-cta{margin-top:11px}}
+@media(max-width:760px) and (max-height:820px){.address-bar{margin-block:-9px}.quick{color:var(--red);display:flex;gap:5px;align-items:center;min-height:44px;font-size:15px;font-weight:520}.quick svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.film-titles>div{transform:none}}
 </style></head>
 <body>
 <div class="demo">Демо-концепт · Неофициальный сайт</div>
@@ -90,21 +173,21 @@ html{--red:#801c31;--sand:#f3e9df;--rim:#dfcbba}
 <main>
 <div id="studio">
 <section class="frame cover">
-<div class="cover-text"><a class="pin" href="#contacts"><svg viewBox="0 0 24 24"><path d="M12 22S4 14.2 4 10a8 8 0 0 1 16 0c0 4.2-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>Московское шоссе, 55</a>
+<div class="cover-text"><div class="address-bar"><a class="pin" href="#contacts"><svg viewBox="0 0 24 24"><path d="M12 22S4 14.2 4 10a8 8 0 0 1 16 0c0 4.2-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>Московское шоссе, 55</a><button data-book="s" class="quick">Запись <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
 <h1>Студия перманентного макияжа в Самаре</h1>
 <p>Подберём форму и цвет с учётом ваших черт и привычного макияжа.</p>
 <div class="tags"><a href="#prices" data-service="0">Брови</a><a href="#prices" data-service="1">Губы</a><a href="#prices" data-service="3">Веки</a><a href="#prices">Все цены ↓</a></div>
 <div class="tags learn"><a href="#school">Обучение <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#masters">Мастер-классы <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
-<div class="main-photo"><img src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Перманентный макияж. Работа студии" fetchpriority="high"><video id="leadFilm" muted playsinline loop preload="none" aria-hidden="true"></video><button id="filmToggle" aria-label="Воспроизвести видео на обложке"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6 4v16l14-8Z"/><path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><button class="reels" data-roll="2559"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9Z" fill="currentColor" stroke="none"/></svg>Все видео</button></div>
-<div class="cover-cta"><button class="button primary" data-book="s">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button class="button outline" data-book="consult">Консультация<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
+<div class="main-photo"><img src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Перманентный макияж. Работа студии" fetchpriority="high"><video id="leadFilm" data-film="assets/studio-film.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><div class="film-titles" aria-hidden="true"><div><b>Взгляд</b><span>Тонкая линия у ресниц<br>или мягкая стрелка?</span></div><div><b>Брови</b><span>Подбираем ширину<br>и изгиб под черты лица.</span></div><div><b>Губы</b><span>От лёгкого оттенка<br>до насыщенного цвета.</span></div></div><button id="filmToggle" aria-label="Воспроизвести видео на обложке"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6 4v16l14-8Z"/><path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button></div>
+<div class="cover-cta"><button class="button primary" data-book="s">Записаться на процедуру<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button class="button outline" data-book="consult">Записаться на консультацию<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
 </section>
-<section id="about" class="frame intro"><span class="label">О студии</span><h2>Студия Марии Федоровой открылась в 2018 году. С тех пор мы сделали <em>более 5 000 работ.</em></h2><p>Мария принимает клиентов и ведёт обучение в Самаре. С ней можно обсудить будущий макияж или попробовать себя в профессии на открытом уроке.</p><a class="text" href="#school">Перейти в школу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
+<section id="about" class="frame intro"><span class="label">О студии</span><h2>Мария Федорова — мастер и преподаватель перманентного макияжа.</h2><p>Студия работает в Самаре с 2018 года. За это время мы сделали более 5 000 работ. Здесь же Мария учит будущих мастеров и проводит открытые уроки.</p><a class="text" href="#school">Перейти в школу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
 <section id="prices" class="frame card two"><div class="side-pic"><img src="assets/m2561.webp" srcset="assets/m2561s.webp 540w, assets/m2561.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Макияж губ крупным планом" loading="lazy"></div>
 <div class="rows"><span class="label">Перманентный макияж</span><h2>Услуги и цены</h2><div class="lines"><details class="rate"><summary><span>Брови</span><b>13 000 ₽</b></summary><div><p>Обсудим изгиб, ширину и насыщенность цвета. Можно показать Марии, как вы обычно оформляете брови.</p><button class="button compact" data-book="s0">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Губы</span><b>13 000 ₽</b></summary><div><p>Для тех, кто хочет подчеркнуть контур и добавить цвета. Возьмите с собой любимую помаду, чтобы было проще объяснить пожелания.</p><button class="button compact" data-book="s1">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Губы 3D</span><b>15 000 ₽</b></summary><div><p>Обсудите с Марией, как с помощью переходов оттенков создать акцент на объёме губ.</p><button class="button compact" data-book="s2">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Межресничная линия</span><b>7 000 ₽</b></summary><div><p>Акцент вдоль линии роста ресниц. Подходит тем, кто в повседневном макияже обходится без стрелок.</p><button class="button compact" data-book="s3">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Стрелка с растушёвкой</span><b>13 000 ₽</b></summary><div><p>Для тех, кто любит мягкую подводку. На консультации обсудим форму хвостика, ширину линии и степень растушёвки.</p><button class="button compact" data-book="s4">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details></div><button class="button outline" data-book="consult">Подобрать процедуру<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></section>
 <section class="frame section" id="gallery"><div class="head"><h2>Галерея работ</h2><div class="arrows"><button data-step="-1" aria-label="Предыдущая работа">←</button><button data-step="1" aria-label="Следующая работа">→</button></div></div>
 <div class="filters"><button aria-pressed="true">Все</button><button aria-pressed="false">Брови</button><button aria-pressed="false">Губы</button><button aria-pressed="false">Портреты</button><button aria-pressed="false">Видео</button></div>
 <div class="gallery"><button data-photo="0" data-category="Портреты" aria-label="Открыть фото · Портреты · 1" ><img src="assets/m0744.webp" srcset="assets/m0744s.webp 405w, assets/m0744.webp 720w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="1" data-category="Брови" aria-label="Включить видео · Брови · 2" data-clip="v2600" data-video="assets/v2600.mp4"><img loading="lazy" src="assets/v2600.webp" alt=""><span class="play">▶</span></button><button data-photo="2" data-category="Портреты" aria-label="Открыть фото · Портреты · 3" ><img src="assets/m9009.webp" srcset="assets/m9009s.webp 540w, assets/m9009.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="3" data-category="Губы" aria-label="Открыть фото · Губы · 4" ><img src="assets/m9002.webp" srcset="assets/m9002s.webp 720w, assets/m9002.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="4" data-category="Брови" aria-label="Открыть фото · Брови · 5" ><img src="assets/m2394.webp" srcset="assets/m2394s.webp 483w, assets/m2394.webp 854w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="5" data-category="Губы" aria-label="Включить видео · Губы · 6" data-clip="v2559" data-video="assets/v2559.mp4"><img loading="lazy" src="assets/v2559.webp" alt=""><span class="play">▶</span></button><button data-photo="6" data-category="Портреты" aria-label="Открыть фото · Портреты · 7" ><img src="assets/m2560.webp" srcset="assets/m2560s.webp 540w, assets/m2560.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="7" data-category="Губы" aria-label="Открыть фото · Губы · 8" ><img src="assets/m9004.webp" srcset="assets/m9004s.webp 720w, assets/m9004.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="8" data-category="Брови" aria-label="Открыть фото · Брови · 9" ><img src="assets/m2606.webp" srcset="assets/m2606s.webp 405w, assets/m2606.webp 417w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="9" data-category="Губы" aria-label="Включить видео · Губы · 10" data-clip="v2599" data-video="assets/v2599.mp4"><img loading="lazy" src="assets/v2599.webp" alt=""><span class="play">▶</span></button><button data-photo="10" data-category="Портреты" aria-label="Открыть фото · Портреты · 11" ><img src="assets/m2569.webp" srcset="assets/m2569s.webp 540w, assets/m2569.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="11" data-category="Брови" aria-label="Открыть фото · Брови · 12" ><img src="assets/m2364.webp" srcset="assets/m2364s.webp 405w, assets/m2364.webp 657w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="12" data-category="Губы" aria-label="Открыть фото · Губы · 13" ><img src="assets/m9005.webp" srcset="assets/m9005s.webp 540w, assets/m9005.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="13" data-category="Брови" aria-label="Включить видео · Брови · 14" data-clip="v2602" data-video="assets/v2602.mp4"><img loading="lazy" src="assets/v2602.webp" alt=""><span class="play">▶</span></button><button data-photo="14" data-category="Портреты" aria-label="Открыть фото · Портреты · 15" ><img src="assets/m0745.webp" srcset="assets/m0745s.webp 540w, assets/m0745.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="15" data-category="Портреты" aria-label="Открыть фото · Портреты · 16" ><img src="assets/m2564.webp" srcset="assets/m2564s.webp 405w, assets/m2564.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="16" data-category="Губы" aria-label="Открыть фото · Губы · 17" ><img src="assets/m2562.webp" srcset="assets/m2562s.webp 405w, assets/m2562.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="17" data-category="Губы" aria-label="Включить видео · Губы · 18" data-clip="v2607" data-video="assets/v2607.mp4"><img loading="lazy" src="assets/v2607.webp" alt=""><span class="play">▶</span></button></div></section>
-<section class="frame review"><div><span class="label">Отзыв о губах 3D</span><h2>Естественный цвет губ</h2></div><div><p>Клиентка рассказала, что Мария учла её пожелания к цвету губ. Больше всего ей понравилось, как естественно выглядит результат в технике 3D. Отдельно отметила аккуратность и заботу во время процедуры.</p><button class="button outline" data-book="s2">Обсудить губы 3D<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></section>
+<section class="frame review" id="lips"><div class="lip-image"><div class="lip-views"><img src="assets/m9002.webp" srcset="assets/m9002s.webp 720w, assets/m9002.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Помадный оттенок губ крупным планом" loading="lazy"><img src="assets/m9004.webp" srcset="assets/m9004s.webp 720w, assets/m9004.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Розовый оттенок губ крупным планом" loading="lazy"></div><div class="lip-switch"><button aria-pressed="true">Ягодный</button><button aria-pressed="false">Розовый</button></div></div><div class="lip-story"><span class="label">Губы 3D · 15 000 ₽</span><h2>Как выбрать<br>оттенок губ?</h2><p>Начнём с вашей любимой помады. Покажите Марии её оттенок и расскажите, что хочется изменить — сделать цвет мягче, выразительнее или ближе к натуральному.</p><aside><b>Из отзыва клиентки о губах 3D</b><p>Клиентке особенно понравилось, как естественно выглядит подобранный оттенок. Она также отметила аккуратность Марии и заботу во время процедуры.</p></aside><button class="button primary" data-book="s2">Обсудить оттенок<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></section>
 <section class="frame gift" id="gift"><div><span class="label">Для первого визита</span><h2>Карта привилегий</h2><p>Узнайте, как воспользоваться картой на 4 000 ₽ при первом визите в студию.</p><button class="button primary" data-book="gift">Получить карту<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><div class="horse"><img src="assets/horse.webp" alt="" loading="lazy"><span>Мария Федорова</span><b>4 000 ₽</b><small>Карта привилегий</small><span class="pearls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></section>
 <section id="cert" class="frame section">
 <div class="wrap"><h2>Подарочный сертификат</h2>
@@ -275,7 +358,7 @@ const film=$('#leadFilm'), toggle=$('#filmToggle')
 let filmVisible=false, stopRequested=reduced.matches||!!navigator.connection?.saveData
 function syncFilm(){
  if(!filmVisible||document.hidden||$('dialog[open]')||stopRequested){film.pause();return}
- if(!film.hasAttribute('src'))film.src=$('[data-clip="v2599"]').dataset.video
+ if(!film.hasAttribute('src'))film.src=film.dataset.film
  film.muted=true
  film.play().catch(()=>{})
 }
@@ -294,6 +377,22 @@ document.addEventListener('visibilitychange',syncFilm)
 reduced.addEventListener('change',e=>{stopRequested=e.matches;syncFilm()})
 
 
+
+// 16.12.2026 • Титры синхронизированы с монтажом, включая повтор ролика.
+const scenes=all('.film-titles>div')
+let activeScene=-1
+function titleAt(t){
+ const i=t<3.4?0:t<8.4?1:2
+ if(i===activeScene)return
+ scenes.forEach((el,n)=>el.classList.toggle('current',n===i))
+ activeScene=i
+}
+film.addEventListener('timeupdate',()=>titleAt(film.currentTime))
+film.addEventListener('playing',()=>titleAt(film.currentTime))
+all('.lip-switch button').forEach((b,i)=>b.onclick=()=>{
+ press('.lip-switch',i)
+ $('.lip-views').classList.toggle('pink',!!i)
+})
 
 // Сертификат. Холсты содержат только подпись и рисунок.
 let cover=0,freeAmount=false
