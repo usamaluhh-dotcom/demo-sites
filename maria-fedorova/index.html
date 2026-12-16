@@ -43,10 +43,6 @@ html{--red:#801c31;--sand:#f3e9df;--rim:#dfcbba}
 .tabs a[href="#school"]:not([aria-current]){color:var(--red);font-weight:550}
 #leadFilm{position:absolute;inset:0;height:100%;object-position:50% 42%;opacity:0;transition:opacity .6s;pointer-events:none}
 #leadFilm.ready{opacity:1}
-#filmToggle{display:grid;place-items:center;position:absolute;right:24px;bottom:24px;height:46px;width:46px;color:var(--red);background:#fffffff2;border-radius:50%;backdrop-filter:blur(9px)}
-#filmToggle svg{fill:currentColor;stroke:none;width:18px;height:18px}
-#filmToggle:hover{background:var(--red);color:white}
-#filmToggle:not(.is-playing) .pause,#filmToggle.is-playing .start{display:none}
 #prices .side-pic img{object-position:50% 14%}
 .horse b{font-size:12.8cqw;letter-spacing:-.055em;font-weight:470;white-space:nowrap}
 .horse small{font-size:4.45cqw;letter-spacing:-.01em}
@@ -65,7 +61,6 @@ html{--red:#801c31;--sand:#f3e9df;--rim:#dfcbba}
 @media(max-width:900px){#prices .side-pic img{object-position:50% 10%}}
 @media(min-width:761px) and (max-width:850px){#prices .side-pic{min-height:0;aspect-ratio:1.12}}
 @media(max-width:760px){
- #filmToggle{width:44px;height:44px;right:12px;bottom:12px}
  .cover .learn{margin-top:6px}
  .cover .learn a{gap:6px;padding-inline:14px}
  #prices .side-pic{aspect-ratio:1/1.1}
@@ -101,9 +96,6 @@ header{background:rgba(245,244,242,.96)}
 #studio .pin{font-size:15px;color:#58524c}
 #studio .main-photo{min-height:clamp(505px,43vw,570px);border-radius:19px;background:#e6ddd7}
 #studio #leadFilm{object-position:center 45%}
-#studio #filmToggle{right:15px;top:15px;bottom:auto;background:#23100f40;color:#fff;backdrop-filter:blur(8px);border:1px solid #fff5;width:44px;height:44px}
-#studio #filmToggle:hover{background:#35120da8}
-#filmToggle svg{width:15px;height:15px}
 .film-titles{position:absolute;inset:0;background:linear-gradient(0deg,#170604aa,transparent 33%);pointer-events:none;opacity:0;transition:opacity .5s;color:white;container-type:inline-size}
 .ready+.film-titles{opacity:1}
 .film-titles>div{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:12px;bottom:7%;left:7%;right:7%;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .3s;line-height:1.1;text-shadow:0 1px 5px #14080055}
@@ -141,7 +133,6 @@ header{background:rgba(245,244,242,.96)}
 #studio .tags a:after{inset:-3px -2px}
 #studio .pin{font-size:14px}
 #studio .main-photo{height:auto;aspect-ratio:4/4.75;min-height:0;border-radius:16px}
-#studio #filmToggle{right:10px;top:10px}
 #studio .cover-cta{order:1;gap:8px;padding:0;margin-top:14px}
 #studio .cover-cta .button{min-height:54px;font-size:16px}
 #studio .cover-cta svg{right:17px}
@@ -187,7 +178,7 @@ header{background:rgba(245,244,242,.96)}
 <p>Подберём форму и цвет с учётом ваших черт и привычного макияжа.</p>
 <div class="tags"><a href="#prices" data-service="0">Брови</a><a href="#prices" data-service="1">Губы</a><a href="#prices" data-service="3">Веки</a><a href="#prices">Все цены ↓</a></div>
 <div class="tags learn"><a href="#school">Обучение <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#masters">Мастер-классы <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
-<div class="main-photo"><img src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Перманентный макияж. Работа студии" fetchpriority="high"><video id="leadFilm" data-film="assets/studio-film.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><div class="film-titles" aria-hidden="true"><div><b>Взгляд</b><span>Тонкая линия у ресниц<br>или мягкая стрелка?</span></div><div><b>Брови</b><span>Подбираем ширину<br>и изгиб под черты лица.</span></div><div><b>Губы</b><span>От лёгкого оттенка<br>до насыщенного цвета.</span></div></div><button id="filmToggle" aria-label="Воспроизвести видео на обложке"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6 4v16l14-8Z"/><path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button></div>
+<div class="main-photo"><img src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Перманентный макияж. Работа студии" fetchpriority="high"><video id="leadFilm" data-film="assets/studio-film.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><div class="film-titles" aria-hidden="true"><div><b>Взгляд</b><span>Тонкая линия у ресниц<br>или мягкая стрелка?</span></div><div><b>Брови</b><span>Подбираем ширину<br>и изгиб под черты лица.</span></div><div><b>Губы</b><span>От лёгкого оттенка<br>до насыщенного цвета.</span></div></div></div>
 <div class="cover-cta"><button class="button primary" data-book="s">Записаться на процедуру<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button class="button outline" data-book="consult">Записаться на консультацию<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
 </section>
 <section id="about" class="frame intro"><span class="label">О студии</span><h2>Мария Федорова — мастер и преподаватель перманентного макияжа.</h2><p>Студия работает в Самаре с 2018 года. За это время мы сделали более 5 000 работ. Здесь же Мария учит будущих мастеров и проводит открытые уроки.</p><a class="text" href="#school">Перейти в школу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
@@ -363,7 +354,7 @@ $('#school .tags a[href="#answers"]').onclick=e=>{e.preventDefault();$('#answers
 
 
 // 16.12.2026 • Обложка студии
-const film=$('#leadFilm'), toggle=$('#filmToggle')
+const film=$('#leadFilm')
 let filmVisible=false, stopRequested=reduced.matches||!!navigator.connection?.saveData
 function syncFilm(){
  if(!filmVisible||document.hidden||$('dialog[open]')||stopRequested){film.pause();return}
@@ -371,14 +362,8 @@ function syncFilm(){
  film.muted=true
  film.play().catch(()=>{})
 }
-function playing(on){
- toggle.classList.toggle('is-playing',on)
- toggle.setAttribute('aria-label',on?'Приостановить видео на обложке':'Воспроизвести видео на обложке')
-}
-film.onplaying=()=>{film.classList.add('ready');playing(true)}
-film.onpause=()=>playing(false)
-film.onerror=()=>{film.classList.remove('ready');toggle.hidden=true}
-toggle.onclick=()=>{stopRequested=!film.paused;syncFilm()}
+film.onplaying=()=>film.classList.add('ready')
+film.onerror=()=>film.classList.remove('ready')
 new IntersectionObserver(([entry])=>{filmVisible=entry.isIntersecting;syncFilm()},{threshold:.05}).observe(film)
 const watchDialog=new MutationObserver(syncFilm)
 all('dialog').forEach(d=>watchDialog.observe(d,{attributes:true,attributeFilter:['open']}))
