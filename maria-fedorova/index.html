@@ -210,7 +210,7 @@ header{background:rgba(245,244,242,.96)}
 </div></div></div></section>
 <section class="frame section faq" id="faq"><h2>Частые вопросы</h2><div class="lines"><details><summary>Как подготовиться к консультации?</summary><p>Выберите несколько работ, которые вам нравятся. Расскажите, что именно хотите подчеркнуть, и покажите, как обычно делаете макияж.</p></details><details><summary>У меня уже есть перманент. Что делать?</summary><p>Сначала обсудите с Марией предыдущую работу и желаемый результат. В переписке мастер подскажет, какие фотографии ей нужны.</p></details><details><summary>Чем отличается межресничная линия от стрелки?</summary><p>Межресничная линия идёт вдоль корней ресниц. У стрелки с растушёвкой есть мягкий переход цвета и хвостик за внешним уголком глаза.</p></details><details><summary>Как оформить сертификат?</summary><p>Выберите оформление и процедуру или укажите сумму. Добавьте имя и пожелание. Условия, оплату и выдачу сертификата согласуйте с Марией в Telegram.</p></details></div></section></div>
 <div id="school" hidden>
-<section class="frame cover"><div class="cover-text"><span class="label">Школа Марии Федоровой · Самара</span><h1>Базовый курс перманентного макияжа</h1><p>Начните с первых штрихов и перейдите к практике на моделях в студии.</p><div class="tags"><span>1 месяц</span><span>180 000 ₽</span><a href="#answers">Рассрочка</a></div></div>
+<section class="frame cover"><div class="cover-text"><span class="label">Школа Марии Федоровой · Самара</span><h1>Базовый курс перманентного макияжа</h1><p>Начните с первых штрихов и перейдите к практике на моделях в студии.</p></div>
 <div class="main-photo"><img src="assets/m2562.webp" srcset="assets/m2562s.webp 405w, assets/m2562.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Работа мастера с губами" loading="lazy"><button class="reels" data-roll="2607"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9Z" fill="currentColor" stroke="none"/></svg>Процесс работы</button></div>
 <div class="cover-cta"><button class="button primary" data-book="c6">Бесплатный урок<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a class="button outline" href="#base">Программа курса<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></section>
 <section id="base" class="frame section"><div class="head"><h2>Программа на месяц</h2><button class="button compact" data-book="c0">Получить программу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
@@ -349,7 +349,6 @@ let timer=setTimeout(()=>{
 },15000)
 $('#cert').addEventListener('pointerdown',preventPopup)
 $('#cert').addEventListener('focusin',preventPopup)
-$('#school .tags a[href="#answers"]').onclick=e=>{e.preventDefault();$('#answers details:nth-child(2)').open=true;history.pushState({},'','#answers');route()}
 
 
 
