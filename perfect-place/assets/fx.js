@@ -244,7 +244,7 @@
     return out;
   }
   var hero = $('main .hero');
-  $$('main h1, main .sec h2, main .cta h2').forEach(function (h) {
+  $$('main h1, main .sec:not(#team) h2, main .cta h2').forEach(function (h) {
     var ws = split(h); if (!ws.length) return;
     var inHero = hero && hero.contains(h);
     G.set(ws, { yPercent: 115, rotate: 3 });
@@ -267,7 +267,7 @@
   }
 
   /* 7. появление блоков и фото при прокрутке */
-  var blocks = $$('main .sec .lead, main .sec .btns, .rvw, .themes>div, .si, .step, .faq details, .ofr-c>div, .contact>div>*, .fm-cs, .nums>div, .team li, .prices .pr, .pp, .rcalc, .post, .info>div, .quiz')
+  var blocks = $$('main .sec .lead, main .sec .btns, .rvw, .themes>div, .si, .step, .faq details, .ofr-c>div, .contact>div>*, .fm-cs, .nums>div, .prices .pr, .pp, .rcalc, .post, .info>div, .quiz')
     .filter(function (el) { return !(hero && hero.contains(el)) && below(el); });
   G.set(blocks, { opacity: 0, y: 30 });
   ST.batch(blocks, { start: 'top 92%', once: true, onEnter: function (els) { G.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07, overwrite: true }); } });
