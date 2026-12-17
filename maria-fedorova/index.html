@@ -335,8 +335,6 @@ header{background:rgba(245,244,242,.96)}
  box-shadow:0 7px 20px #45000c38,0 2px 5px #48050c24;transition:transform .32s,box-shadow .32s
 }
 #reserve>*{position:absolute;pointer-events:none}
-#reserve svg{inset:0;display:block;width:100%;height:100%;stroke:none}
-#reserve text{font:540 15.6px body,Arial,sans-serif;letter-spacing:.085em}
 body:has(dialog[open],#arrival:not([hidden])) #reserve{visibility:hidden}
 html{scroll-padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
@@ -351,68 +349,79 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
 @media(max-width:359px) and (min-height:790px){#about{padding-top:clamp(62px,100svh - 744px,126px)}}
 
 
-/* 17.12.2026 — жемчужина на шёлковой нити */
-#reserve .cameo,#arrival{background:radial-gradient(ellipse at 33% 12%,#910e1b,transparent 65%),linear-gradient(140deg,#71000a,#4e0008 80%,#65010d)}
-#reserve .cameo{inset:1.5px;border-radius:50%}
-#reserve .pearl,#arrival .pearl{
- position:absolute;left:50%;top:40%;width:38%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
- background:
- radial-gradient(ellipse 13% 8% at 32% 22%,white 10%,#ffffff86 60%,transparent),
- radial-gradient(ellipse 24% 18% at 70% 81%,#fff1d99e,transparent),
- radial-gradient(ellipse 40% 55% at 84% 37%,#f6d5c581,transparent),
- radial-gradient(ellipse 47% 38% at 18% 68%,#c1bacb9c,transparent),
- radial-gradient(circle at 40% 36%,#fffefa 4%,#fff6e7 26%,#eddbc9 44%,#b69084 64%,#f2d0b0 75%,#fff9e7 81%);
- box-shadow:inset 0 0 1px 1px #fff6e877,0 .06em .09em #34030875,0 .16em .26em #35000652;
- font-size:calc(var(--diameter)*.38)
-}
+/* 17.12.2026 — контур и жемчужная серьга */
+#arrival{position:fixed;inset:0;overflow:hidden;z-index:30;isolation:isolate;background:radial-gradient(ellipse at 49% 39%,#8d0914,transparent 62%),linear-gradient(133deg,#490107,#6e000c 55%,#450009)}
+#arrival .orb{position:absolute;left:50%;top:39%;width:min(68vw,36vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;color:#fff9ed}
+#arrival .orb:before,#reserve:before{content:'';position:absolute;inset:var(--cameo-rim,1.5px);border-radius:50%;background:radial-gradient(ellipse at 32% 17%,#940d19,transparent 65%),linear-gradient(145deg,#78000b,#500008 78%,#72010b)}
+#arrival .orb:after{content:'';position:absolute;inset:0;border-radius:50%;padding:var(--cameo-rim,1.5px);background:linear-gradient(130deg,#b77b41,#ffe9b9 21%,#bf8952 45%,#f2d7a8 71%,#a26d3c);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+:is(#reserve,#arrival) .cameo{position:absolute;left:20%;top:9%;width:60%;aspect-ratio:1}
+:is(#reserve,#arrival) svg{display:block;width:100%;height:100%;fill:none;stroke:none;overflow:visible}
+:is(#reserve,#arrival) .portrait{--metal:url(#gold24)}
+#arrival .portrait{--metal:url(#introGold)}
+:is(#reserve,#arrival) .line{stroke:var(--metal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+:is(#reserve,#arrival) .brow{fill:var(--metal)}
+:is(#reserve,#arrival) .lash{stroke-width:1.6}
+:is(#reserve,#arrival) .pearl{position:absolute;left:67%;top:60%;width:11.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff 9%,#fff6e7 22%,#eed9bd 43%,#b68d76 65%,#fff8dd 85%);box-shadow:0 1px 3px #4300088c}
+:is(#reserve,#arrival) .legend{position:absolute;inset:0}
+:is(#reserve,#arrival) text{font:520 15.1px body,Arial,sans-serif;letter-spacing:.095em}
+#arrival .signature{position:absolute;left:50%;top:54%;transform:translateX(-50%);font-size:min(9.4vw,8.8vh);font-weight:390;line-height:1.2;letter-spacing:-.038em;color:#fff6e9;text-align:center;white-space:nowrap}
+#arrival .signature div{overflow:hidden;padding:0 .09em .04em}
+#arrival .signature span{display:block;animation:unveil .74s .05s cubic-bezier(.18,.82,.18,1) both}
+#arrival small{display:block;color:#f6d6ae;font-size:clamp(10px,1.5vh,15px);letter-spacing:.27em;text-transform:uppercase;margin-top:1em;padding-left:.27em;animation:inkFlow .65s .29s both}
+#arrival .cameo{transform:translateY(15%);transition:transform .52s cubic-bezier(.45,0,.28,1)}
+#arrival .line{stroke-width:1.35;stroke-dasharray:1;animation:goldStroke .86s cubic-bezier(.27,.52,.32,1) both;transition:stroke-width .48s .1s}
+#arrival .lock{animation-delay:.09s}
+#arrival .neck{animation-duration:.56s;animation-delay:.37s}
+#arrival .lash{animation-duration:.38s;animation-delay:.44s}
+#arrival .brow,#arrival .pearl{animation:inkFlow .38s .35s both}
+#arrival .pearl{animation-delay:.61s}
+#arrival .orb:before,#arrival .orb:after,#arrival .legend{opacity:0;transition:opacity .31s .29s}
+#arrival .legend{transform:rotate(-25deg);transition:opacity .27s .38s,transform .39s .32s cubic-bezier(.2,.75,.3,1)}
+#arrival.leaving .signature{opacity:0;transition:opacity .18s}
+#arrival.leaving .orb:before,#arrival.leaving .orb:after,#arrival.leaving .legend{opacity:1}
+#arrival.leaving .cameo,#arrival.leaving .legend{transform:none}
+#arrival.leaving .line{stroke-width:2.6}
+#arrival.leaving .lash{stroke-width:1.6}
+#arrival.leaving{pointer-events:none;overflow:visible;box-shadow:0 0 0 100vmax #600008}
+@keyframes inkFlow{from{opacity:0}to{opacity:1}}
+@keyframes goldStroke{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes unveil{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
 #reserve:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  #reserve:hover{transform:translateY(-3px);box-shadow:0 8px 24px #57051145}
- #reserve .pearl{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
- #reserve:hover .pearl{transform:translate(-50%,-55%) rotate(24deg) scale(1.08)}
+ #reserve .cameo{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+ #reserve:hover .cameo{transform:rotate(-7deg) scale(1.05)}
+ #reserve:hover .pearl{box-shadow:0 0 9px 2px #ffe8b899}
 }
 @media(prefers-reduced-motion:no-preference){#reserve:active{transform:scale(.96)}}
-#arrival{position:fixed;inset:0;overflow:hidden;z-index:30;isolation:isolate;background:radial-gradient(ellipse at 72% 46%,#890b15,transparent 59%),linear-gradient(120deg,#500008,#68000b 60%,#480108)}
-#arrival .orb{--diameter:min(36vw,62vh);position:absolute;width:var(--diameter);aspect-ratio:1;left:72%;top:50%;transform:translate(-50%,-50%)}
-#arrival .pearl{top:50%;animation:nacreIn .95s cubic-bezier(.2,.72,.18,1) both;transition:top .55s ease-in-out}
-#arrival .thread{position:absolute;left:50%;top:50%;width:340%;height:auto;transform:translate(-50%,-50%) rotate(-12deg);stroke:url(#silk);fill:none}
-#arrival .thread path{stroke-dasharray:1;stroke-width:1.2;vector-effect:non-scaling-stroke;animation:drawSilk 1.32s cubic-bezier(.2,.55,.38,1) both}
-#arrival .signature{position:absolute;left:10%;top:45%;transform:translateY(-50%);font-size:min(8vw,14.5vh);font-weight:420;line-height:1.085;letter-spacing:-.049em;color:#fff6e9}
-#arrival .signature div{overflow:hidden;padding:.05em .1em .05em 0}
-#arrival .signature div+div{margin:-.14em 0 0 .54em}
-#arrival .signature span{display:block;animation:unveil .75s cubic-bezier(.18,.82,.18,1) both}
-#arrival .signature div+div span{animation-delay:.1s}
-#arrival.leaving .thread,#arrival.leaving .signature{opacity:0;transition:opacity .18s}
-#arrival.leaving .pearl{top:40%}
-#arrival.leaving{pointer-events:none;overflow:visible;box-shadow:0 0 0 100vmax #600008}
-@keyframes drawSilk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes unveil{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
-@keyframes nacreIn{from{opacity:0;transform:translate(-50%,-50%) scale(.68) rotate(-46deg)}to{opacity:1;transform:translate(-50%,-50%)}}
-@media(max-aspect-ratio:11/10){
- #arrival .orb{--diameter:min(72vw,44vh);left:50%;top:34%}
- #arrival .thread{width:290%;transform:translate(-50%,-50%) rotate(11deg)}
- #arrival .signature{top:62%;left:50%;transform:translate(-50%,-50%);font-size:min(15.2vw,10.7vh);text-align:center}
- #arrival .signature div+div{margin-left:0}
-}
 @media(prefers-reduced-motion:reduce),print{#arrival{display:none}}
+
 </style></head>
 <body>
 <div id="arrival" hidden aria-hidden="true">
- <div class="orb">
-  <svg class="thread" viewBox="0 0 1000 400" aria-hidden="true">
-   <defs><linearGradient id="silk" x1="0" x2="1"><stop stop-color="#ebbf89" stop-opacity=".25"/><stop offset=".48" stop-color="#fff1d0"/><stop offset="1" stop-color="#ebb573" stop-opacity=".5"/></linearGradient></defs>
-   <path pathLength="1" d="M-10 232C196 55 244 408 500 200S760 360 1010 32"/>
-  </svg>
-  <span class="pearl"></span>
- </div>
- <div class="signature"><div><span>Мария</span></div><div><span>Федорова</span></div></div>
+ <div class="orb"><span class="cameo" aria-hidden="true">
+ <svg class="portrait" viewBox="0 0 120 120">
+  <defs><linearGradient id="introGold" x2=".86" y2=".6"><stop stop-color="#e9be79"/><stop offset=".38" stop-color="#fff2d4"/><stop offset=".67" stop-color="#f6cf96"/><stop offset="1" stop-color="#ffedbd"/></linearGradient></defs>
+  <path class="line cheek" pathLength="1" d="M40 18Q31 25 32 38C33 45 26 53 20 59Q18 62 23 63L27 64Q30 65 26 69L24 72Q31 75 39 72C31 77 23 75 27 79Q32 81 30 87C27 100 40 99 55 90Q63 85 68 78"/>
+  <path class="line lock" pathLength="1" d="M76 46C70 27 40 32 43 19C46 6 77 1 93 17C105 28 103 45 95 50"/>
+  <path class="line neck" pathLength="1" d="M77 57C83 44 95 50 87 62Q85 66 82 67M79 78C78 95 91 102 108 107M50 93Q58 105 51 116"/>
+  <path class="brow" d="M35 39C40 31 57 34 63 43C52 36 45 36 37 41Q34 42 35 39M34 48Q46 52 58 45Q49 56 34 48M24 72Q30 67 39 72Q32 71 24 72"/>
+  <path class="line lash" pathLength="1" d="M40 50Q38 54 34 54M45 50Q42 55 38 56M51 49Q48 55 44 56M55 48Q54 52 51 53"/>
+ </svg>
+ <span class="pearl"></span>
+</span>
+<svg class="legend" viewBox="0 0 100 100" aria-hidden="true">
+ <defs><path id="introArc" d="M11 50a39 39 0 0 0 78 0"/></defs>
+ <text text-anchor="middle" fill="currentColor"><textPath href="#introArc" startOffset="50%">Записаться</textPath></text>
+</svg></div>
+ <div class="signature"><div><span>Мария Федорова</span></div><small>Перманентный макияж</small></div>
 </div>
 <script>
 (()=>{
  const intro=document.getElementById('arrival')
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  try{
-  const key='mf:arrival23'
+  const key='mf:arrival24'
   if(sessionStorage.getItem(key))return
   sessionStorage.setItem(key,'shown')
  }catch{}
@@ -435,6 +444,7 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
   const radius=Math.hypot(Math.max(innerWidth-x,x),Math.max(innerHeight-y,y))
   const crop=n=>'circle('+n+'px at '+x+'px '+y+'px)'
   intro.style.transformOrigin=x+'px '+y+'px'
+  intro.style.setProperty('--cameo-rim',1.5/scale+'px')
   intro.classList.add('leaving')
   const frames=[
    {clipPath:crop(radius),transform:'translate(0,0) scale(1)'},
@@ -537,11 +547,21 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
 <iframe class="map" src="https://yandex.ru/map-widget/v1/?text=Самара%2C%20Московское%20шоссе%2C%2055&amp;z=16" loading="lazy" title="Студия на карте Самары"></iframe></section></main>
 <footer class="frame">Демо-концепт · Неофициальный сайт. Имеются противопоказания, необходима консультация специалиста.</footer>
 <button type="button" id="reserve" aria-label="Записаться" aria-haspopup="dialog" aria-controls="booking">
- <span class="cameo"><span class="pearl"></span></span>
- <svg viewBox="0 0 100 100" aria-hidden="true">
-  <defs><path id="bookingArc" d="M11 50a39 39 0 0 0 78 0"/></defs>
-  <text text-anchor="middle" fill="currentColor"><textPath href="#bookingArc" startOffset="50%">Записаться</textPath></text>
+<span class="cameo" aria-hidden="true">
+ <svg class="portrait" viewBox="0 0 120 120">
+  <defs><linearGradient id="gold24" x2=".86" y2=".6"><stop stop-color="#e9be79"/><stop offset=".38" stop-color="#fff2d4"/><stop offset=".67" stop-color="#f6cf96"/><stop offset="1" stop-color="#ffedbd"/></linearGradient></defs>
+  <path class="line cheek" pathLength="1" d="M40 18Q31 25 32 38C33 45 26 53 20 59Q18 62 23 63L27 64Q30 65 26 69L24 72Q31 75 39 72C31 77 23 75 27 79Q32 81 30 87C27 100 40 99 55 90Q63 85 68 78"/>
+  <path class="line lock" pathLength="1" d="M76 46C70 27 40 32 43 19C46 6 77 1 93 17C105 28 103 45 95 50"/>
+  <path class="line neck" pathLength="1" d="M77 57C83 44 95 50 87 62Q85 66 82 67M79 78C78 95 91 102 108 107M50 93Q58 105 51 116"/>
+  <path class="brow" d="M35 39C40 31 57 34 63 43C52 36 45 36 37 41Q34 42 35 39M34 48Q46 52 58 45Q49 56 34 48M24 72Q30 67 39 72Q32 71 24 72"/>
+  <path class="line lash" pathLength="1" d="M40 50Q38 54 34 54M45 50Q42 55 38 56M51 49Q48 55 44 56M55 48Q54 52 51 53"/>
  </svg>
+ <span class="pearl"></span>
+</span>
+<svg class="legend" viewBox="0 0 100 100" aria-hidden="true">
+ <defs><path id="bookingArc" d="M11 50a39 39 0 0 0 78 0"/></defs>
+ <text text-anchor="middle" fill="currentColor"><textPath href="#bookingArc" startOffset="50%">Записаться</textPath></text>
+</svg>
 </button>
 <dialog id="booking" aria-labelledby="formTitle"><div id="cardSlot"></div><h2 id="formTitle" tabindex="-1" autofocus>Запись</h2><p id="intro"></p><form>
 <label id="programLabel" hidden>Выберите программу<select id="program"></select></label>
