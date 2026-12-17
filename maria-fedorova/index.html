@@ -308,15 +308,6 @@ header{background:rgba(245,244,242,.96)}
 .treatments a+a:before{background:#d9bd86}
 .treatments a:is(:hover,:focus-visible){background:#f1e4ce}
 @media(max-width:760px){.treatments{padding:2px}}
-/* 17.12.2026 — единая запись в студию и школу */
-#reserve{position:fixed;z-index:6;right:max(28px,env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:11px;min-height:57px;padding:0 25px 0 20px;color:#fff;font-size:17px;font-weight:530;letter-spacing:-.02em;line-height:1;border:1px solid transparent;border-radius:999px;background:linear-gradient(120deg,#9d1020,#800410 68%,#740510) padding-box,linear-gradient(118deg,#b38339,#f8e4b1 34%,#bc8d45 67%,#ebd49f) border-box;box-shadow:0 4px 16px #57051126,0 1px 4px #48050c22;transition:transform .24s,box-shadow .24s}
-#reserve svg{width:23px;height:23px;stroke:#ffe9ba;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#reserve:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-@media(hover:hover){#reserve:hover{transform:translateY(-3px);box-shadow:0 7px 23px #57051140}}
-#reserve:active{transform:scale(.97)}
-body:has(dialog[open]) #reserve{visibility:hidden}
-html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-footer.frame{padding-bottom:calc(102px + env(safe-area-inset-bottom,0px))}
 #studio .cover-text{align-self:center}
 #studio .cover{grid-template-rows:auto}
 #studio .main-photo{grid-row:1}
@@ -325,14 +316,10 @@ footer.frame{padding-bottom:calc(102px + env(safe-area-inset-bottom,0px))}
  #studio .cover h1{margin:24px 0}
 }
 @media(max-width:760px){
- #reserve{right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom,0px));gap:8px;min-height:48px;padding:0 17px 0 15px;font-size:15px}
- #reserve svg{width:20px;height:20px}
  #studio .main-photo{grid-row:auto}
  #studio .address-bar{margin-block:0}
  #studio .cover-text{align-self:stretch}
- #studio .main-photo{max-height:max(245px,calc(100svh - 490px))}
 }
-@media(prefers-reduced-motion:reduce){#reserve{transition:none;transform:none}}
 @media(max-width:760px) and (max-height:820px){
  #school .cover-text{order:-2}
  #school .cover-cta{order:-1;margin:0 0 12px}
@@ -340,11 +327,77 @@ footer.frame{padding-bottom:calc(102px + env(safe-area-inset-bottom,0px))}
 @media(max-width:760px) and (min-height:800px){
  #school #base{margin-top:clamp(var(--gap,68px),100svh - 732px,128px)}
 }
+/* 17.12.2026 — круглая кнопка и именная заставка */
+#reserve{
+ --diameter:96px;
+ position:fixed;z-index:6;right:max(26px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom,0px));
+ width:var(--diameter);height:var(--diameter);padding:0;border:1px solid transparent;border-radius:50%;color:#fffaf0;
+ background:radial-gradient(ellipse at 32% 12%,#ac1b26,#880411 55%,#65030e 100%) padding-box,linear-gradient(138deg,#bb8a41,#ffe4a9 31%,#b68a45 65%,#f5d294) border-box;
+ box-shadow:0 5px 18px #4d090d33,0 1px 3px #4d090d25;transition:transform .24s,box-shadow .24s;
+}
+#reserve svg{display:block;width:100%;height:100%;stroke:none;pointer-events:none}
+#reserve text{font:520 15.8px body,Arial,sans-serif;letter-spacing:.09em}
+#reserve .calendar{transform-origin:50px 40px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#reserve:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #reserve:hover{transform:translateY(-3px);box-shadow:0 8px 24px #57051145}
+ #reserve:hover .calendar{transform:rotate(-7deg) scale(1.08)}
+}
+#reserve:active{transform:scale(.96)}
+body:has(dialog[open]) #reserve{visibility:hidden}
+html{scroll-padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
+@media(max-width:760px){
+ #reserve{--diameter:clamp(78px,21vw,86px);right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ #studio .main-photo{max-height:max(238px,calc(100svh - 510px - env(safe-area-inset-bottom,0px)))}
+ .header .brand{font-size:clamp(15px,4.65vw,20px);line-height:1.02;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){#reserve{transition:none;transform:none}}
+#arrival{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fffcf7 20%,#f5eee6 100%);transition:opacity .24s ease .13s}
+#arrival.leaving{opacity:0;pointer-events:none}
+#arrival.leaving .signature{opacity:0;transition:opacity .13s ease}
+#arrival .signature{font-size:clamp(30px,8.6vw,66px);font-weight:450;letter-spacing:-.04em;word-spacing:.045em;line-height:1.25;color:var(--red);text-align:center;transform:translateY(-5%);white-space:nowrap}
+#arrival .signature span{display:inline-block;animation:arrivalName .6s cubic-bezier(.16,.75,.21,1) both}
+#arrival .signature span+span{animation-delay:.09s}
+#arrival .thread{height:1.5px;margin:clamp(12px,2vw,22px) auto 0;width:64%;background:#eadfcf;border-radius:3px;overflow:hidden}
+#arrival .thread:after{content:'';display:block;height:100%;background:linear-gradient(90deg,#b78639,#e5c07a 55%,#a16b26);transform-origin:left;animation:arrivalLine .98s cubic-bezier(.25,.66,.3,1) both}
+@keyframes arrivalName{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:translateY(0)}}
+@keyframes arrivalLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce),print{#arrival{display:none}}
+@media(max-width:760px) and (max-height:750px){#studio .film-titles>div{right:24%}#studio .film-titles span{font-size:11px}}
+
+@media(max-width:359px) and (min-height:790px){#about{padding-top:clamp(62px,100svh - 744px,126px)}}
 
 </style></head>
 <body>
+<div id="arrival" hidden aria-hidden="true"><div class="signature"><span>Мария</span> <span>Федорова</span><div class="thread"></div></div></div>
+<script>
+(()=>{
+ const intro=document.getElementById('arrival')
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ try{
+  const key='mf:arrival'
+  if(sessionStorage.getItem(key))return
+  sessionStorage.setItem(key,'shown')
+ }catch{}
+ intro.hidden=false
+ const events=['pointerdown','wheel','keydown','touchstart']
+ const skip=()=>{intro.remove();events.forEach(name=>window.removeEventListener(name,skip))}
+ events.forEach(name=>window.addEventListener(name,skip,{passive:true}))
+ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+ const ready=new Promise(resolve=>document.addEventListener('DOMContentLoaded',()=>{
+  const poster=document.querySelector(location.hash==='#school'?'#school .main-photo img':'#studio .main-photo img')
+  Promise.allSettled([document.fonts.ready,poster?.decode()]).then(resolve)
+ },{once:true}))
+ Promise.all([delay(1000),Promise.race([ready,delay(1900)])]).then(()=>{
+  if(!intro.isConnected)return
+  intro.classList.add('leaving')
+  setTimeout(skip,400)
+ })
+})()
+</script>
 <div class="demo">Демо-концепт · Неофициальный сайт</div>
-<header><div class="frame header"><a href="#studio" class="brand"><svg class="mark" viewBox="-24 -24 48 48" aria-hidden="true"><path transform="rotate(0)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(45)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(90)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(135)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(180)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(225)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(270)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(315)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><circle r="3.25" fill="#fff4df"/></svg>Мария Федорова</a><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav>
+<header><div class="frame header"><a href="#studio" class="brand">Мария Федорова</a><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav>
 <a href="https://t.me/Maria_Fedorova_15" class="social" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4q1-1 .9 1l-3 15q-.4 1.6-2 .7L11 16l-2.7 2.6q-.6.5-1 0L8 14 18 6.8q.6-.6-.3-.25L5.8 13.3 2 12q-1.6-.6-.1-1.3Z"/></svg></a>
 <button class="menu" aria-label="Меню" aria-controls="drawer"><i></i><i></i></button></div></header>
 <dialog id="drawer"><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav><div class="drawer-extra"><a href="#sketch">Примерка по фото</a><a href="#reels">Из наших рилс</a></div><a class="button primary" href="tel:+79379946363">+7 937 994-63-63</a></dialog>
@@ -428,7 +481,18 @@ footer.frame{padding-bottom:calc(102px + env(safe-area-inset-bottom,0px))}
 <a class="button primary" target="_blank" rel="noopener" href="https://yandex.ru/maps/51/samara/?rtext=~Самара%2C%20Московское%20шоссе%2C%2055&amp;rtt=auto">Построить маршрут <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
 <iframe class="map" src="https://yandex.ru/map-widget/v1/?text=Самара%2C%20Московское%20шоссе%2C%2055&amp;z=16" loading="lazy" title="Студия на карте Самары"></iframe></section></main>
 <footer class="frame">Демо-концепт · Неофициальный сайт. Имеются противопоказания, необходима консультация специалиста.</footer>
-<button type="button" id="reserve" aria-haspopup="dialog" aria-controls="booking"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7.5 3v4m9-4v4M3 10h18m-12.2 5.4 2.1 2.1 4.6-4.5"/></svg>Записаться</button>
+<button type="button" id="reserve" aria-label="Записаться" aria-haspopup="dialog" aria-controls="booking">
+ <svg viewBox="0 0 100 100" aria-hidden="true">
+  <defs><path id="bookingArc" d="M12 50a38 38 0 0 0 76 0"/></defs>
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#f8d99b" stroke-opacity=".65" stroke-width=".85"/>
+  <g class="calendar" fill="none" stroke="#ffebc3" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round">
+   <rect x="33" y="25" width="34" height="31" rx="7"/>
+   <path d="M42 21v8m16-8v8M33 35h34m-23 10 4.2 4.2L56 41.4"/>
+  </g>
+  <g fill="#ffda99"><circle cx="14.5" cy="46" r="1.8"/><circle cx="85.5" cy="46" r="1.8"/></g>
+  <text text-anchor="middle" fill="currentColor"><textPath href="#bookingArc" startOffset="50%">Записаться</textPath></text>
+ </svg>
+</button>
 <dialog id="booking" aria-labelledby="formTitle"><div id="cardSlot"></div><h2 id="formTitle" tabindex="-1" autofocus>Запись</h2><p id="intro"></p><form>
 <label id="programLabel" hidden>Выберите программу<select id="program"></select></label>
 <label id="topicLabel">Выберите услугу<select id="topic"></select></label>
