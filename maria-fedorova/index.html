@@ -152,7 +152,7 @@ header{background:rgba(245,244,242,.96)}
 #studio .tags a:after{inset:-5px -2px}
 #studio .tags a:hover{color:white}
 @media(max-width:760px){#studio .tags a:after{inset:-3px -2px}#studio .main-photo{aspect-ratio:1/1.035}#studio .cover-text{padding-bottom:13px}#studio .cover-cta{margin-top:11px}}
-@media(max-width:760px) and (max-height:820px){.address-bar{margin-block:-9px}.quick{color:var(--red);display:flex;gap:5px;align-items:center;min-height:44px;font-size:15px;font-weight:520}.quick svg{width:16px;height:16px}}
+@media(max-width:760px) and (max-height:940px){.address-bar{margin-block:-9px}.quick{color:var(--red);display:flex;gap:5px;align-items:center;min-height:44px;font-size:15px;font-weight:520}.quick svg{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){.film-titles>div{transform:none}}
 /* 16.12.2026 — карта в разделе и форме */
 .horse{padding:6.3% 5.6%;align-items:flex-start;justify-content:space-between;color:#fff7ec}
@@ -164,8 +164,6 @@ header{background:rgba(245,244,242,.96)}
 
 
 /* 17.12.2026 */
-#studio .tags.learn a:first-child{background:var(--red);color:white;border-color:var(--red)}
-#studio .tags.learn a:first-child:hover{background:var(--ink)}
 .header .tab-studio{gap:clamp(14px,1.55vw,26px)}
 .drawer-extra{display:grid}
 .drawer-extra a{display:flex;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}
@@ -179,7 +177,7 @@ header{background:rgba(245,244,242,.96)}
 .mentor h2{margin:20px 0}
 .mentor p{margin:auto;max-width:600px;font-size:19px}
 .sketch-link{display:flex;width:fit-content;margin-top:14px;gap:8px}
-.gallery-book,.zones{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.zones{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .diary{background:white;border-radius:32px;padding:clamp(28px,3.6vw,54px)}
 .diary>div:first-child,.care{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .diary>div:first-child p{max-width:510px}
@@ -211,9 +209,6 @@ header{background:rgba(245,244,242,.96)}
  .mentor p,.sketch p:not(.fine){font-size:17px}
  .sketch{display:block;padding:24px 20px}
  .sketch h2{margin:14px 0 18px}
- .gallery-book{gap:8px;margin-top:14px}
- .gallery-book .button{padding:9px 12px;gap:6px;font-size:14px;flex:auto}
- .gallery-book svg{width:15px;height:15px}
  .diary{border-radius:24px;padding:24px 16px}
  .moments{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin:24px auto;max-width:342px;justify-items:center}
  .moments button{width:100%;max-width:148px}
@@ -228,13 +223,9 @@ header{background:rgba(245,244,242,.96)}
  #school .main-photo{height:clamp(215px,62vw,340px)}
  .zones button{flex:1;padding:6px}
 }
-@media(max-width:370px){.gallery-book .button{padding-inline:9px}.gallery-book svg,.kit svg:last-child{display:none}.kit{font-size:15px}}
+@media(max-width:370px){.kit svg:last-child{display:none}.kit{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.moments button:hover span{transform:none}}
-.telegram-chip{display:inline-flex;align-items:center;gap:6px;position:absolute;right:12px;top:12px;padding:0 15px;min-height:44px;border-radius:50px;background:#fffc;backdrop-filter:blur(12px);font-size:14px;font-weight:490;color:var(--red)}
-.telegram-chip:hover,.telegram-chip:focus-visible{background:var(--red);color:white}
-.telegram-chip svg{width:18px;height:18px}
 @media(min-width:761px){#works .gallery button{flex-basis:calc((100% - 32px)/3);aspect-ratio:4/5}}
-@media(max-width:760px){.telegram-chip{right:9px;top:9px;font-size:13px;padding:0 12px}}
 
 /* 17.12.2026 • Закрытие окна записи и карты */
 #booking .close{top:0;right:8px;border:0;border-radius:0;background:transparent;color:var(--ink);font-size:25px}
@@ -257,7 +248,6 @@ header{background:rgba(245,244,242,.96)}
 #healing h2{font-size:clamp(32px,3.45vw,50px)}
 @media(max-width:760px){
  #gallery .head,#reels .head{margin-bottom:18px}
- .gallery-foot .button{font-size:14px;padding:9px 11px;gap:5px}
  .reel-stage{height:clamp(345px,104vw,480px)}
  .reel-stage button{border-radius:19px;transform:translateX(calc(var(--slot) * 79% + var(--shift,0px))) scale(calc(1 - var(--distance)*.12))}
  #reels .head{margin-bottom:12px}
@@ -274,8 +264,6 @@ header{background:rgba(245,244,242,.96)}
 #works .ribbon img{object-position:50% 42%;pointer-events:none}
 #works .ribbon.dragging,#works .ribbon.dragging button{cursor:grabbing}
 #works .ribbon.dragging img{transform:none}
-.gallery-foot{display:flex;justify-content:center;margin-top:26px}
-.gallery-book{margin:0}
 @media(max-width:1100px){#works .ribbon button{flex-basis:calc((100% + 12px)/4.1 - 12px);aspect-ratio:4/5}}
 @media(max-width:760px){
  #works .gallery,.ribbon{gap:8px;border-radius:13px}
@@ -285,27 +273,66 @@ header{background:rgba(245,244,242,.96)}
  #gallery .arrows,.gallery-controls{gap:4px}
  #gallery .gallery-controls{gap:4px}
  #gallery .arrows button{width:44px;height:44px}
- .gallery-foot{margin-top:18px}
- .gallery-book{width:100%}
 }
 @media(max-width:359px){#gallery .head h2{font-size:22px}}
 @media(hover:none){#works .gallery button:hover img{transform:none}}
+/* 17.12.2026 — навигация по услугам и обучению на обложке */
+.studio-shortcuts{margin-top:clamp(18px,1.7vw,26px);display:grid;gap:10px}
+.treatments,.study-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.treatments{background:#f8f2ec;border-radius:17px;padding:4px}
+.studio-shortcuts a{display:flex;align-items:center;justify-content:center;position:relative;font-size:15px;font-weight:490;line-height:1.2;min-height:48px;letter-spacing:-.015em;white-space:nowrap;transition:background .22s,color .22s,border-color .22s}
+.treatments a{flex-direction:column;gap:3px;padding:7px 0 9px;border-radius:13px}
+.treatments a+a:before{content:'';position:absolute;left:0;top:24%;height:52%;width:1px;background:#e5d6ca}
+.studio-shortcuts svg{color:var(--red);stroke:currentColor;stroke-width:1.55;fill:none;stroke-linejoin:round;stroke-linecap:round;transition:transform .25s}
+.treatments svg{width:36px;height:26px}
+.treatments a:last-child{color:var(--red)}
+.treatments a:is(:hover,:focus-visible){background:#efe1d6;color:var(--red)}
+.study-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.study-links a{gap:10px;border:1px solid #dfcec4;color:var(--red);border-radius:14px}
+.study-links svg{width:18px;height:18px;color:inherit}
+.study-links a:is(:hover,:focus-visible){background:var(--red);border-color:var(--red);color:white}
+@media(prefers-reduced-motion:no-preference){
+ .treatments a:is(:hover,:focus-visible) svg{transform:translateY(-2px)}
+ .treatments a:last-child:is(:hover,:focus-visible) svg{transform:translateY(3px)}
+ .study-links a:is(:hover,:focus-visible) svg{transform:translate(2px,-2px)}
+}
+@media(max-width:1000px){
+ .studio-shortcuts,.study-links{gap:8px}
+ .studio-shortcuts a{font-size:14px;min-height:44px}
+ .study-links a{gap:5px}
+ .study-links svg{width:16px;height:16px}
+ .treatments svg{width:32px;height:23px}
+ .treatments a{padding:5px 0 7px}
+}
+@media(max-width:760px){
+ .studio-shortcuts{margin-top:15px}
+ .treatments{padding:3px;border-radius:14px}
+ .studio-shortcuts a{font-size:clamp(12px,3.55vw,14px);border-radius:11px}
+}
+@media(max-width:350px){.study-links a{gap:2px}.study-links svg{width:14px;height:14px}}
 </style></head>
 <body>
 <div class="demo">Демо-концепт · Неофициальный сайт</div>
-<header><div class="frame header"><a href="#studio" class="brand"><svg class="mark" viewBox="-24 -24 48 48" aria-hidden="true"><path transform="rotate(0)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(45)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(90)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(135)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(180)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(225)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(270)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(315)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><circle r="3.25" fill="#fff4df"/></svg>Мария Федорова</a><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#healing">Заживление губ</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav>
+<header><div class="frame header"><a href="#studio" class="brand"><svg class="mark" viewBox="-24 -24 48 48" aria-hidden="true"><path transform="rotate(0)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(45)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(90)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(135)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(180)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(225)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(270)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><path transform="rotate(315)" d="M0 -2Q-10 -12 0 -22Q10 -12 0 -2Z"/><circle r="3.25" fill="#fff4df"/></svg>Мария Федорова</a><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav>
 <a href="https://t.me/Maria_Fedorova_15" class="social" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4q1-1 .9 1l-3 15q-.4 1.6-2 .7L11 16l-2.7 2.6q-.6.5-1 0L8 14 18 6.8q.6-.6-.3-.25L5.8 13.3 2 12q-1.6-.6-.1-1.3Z"/></svg></a>
 <button class="menu" aria-label="Меню" aria-controls="drawer"><i></i><i></i></button></div></header>
-<dialog id="drawer"><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#healing">Заживление губ</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav><div class="drawer-extra"><a href="#sketch">Примерка по фото</a><a href="#reels">Из наших рилс</a></div><a class="button primary" href="tel:+79379946363">+7 937 994-63-63</a></dialog>
+<dialog id="drawer"><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav><div class="drawer-extra"><a href="#sketch">Примерка по фото</a><a href="#reels">Из наших рилс</a></div><a class="button primary" href="tel:+79379946363">+7 937 994-63-63</a></dialog>
 <main>
 <div id="studio">
 <section class="frame cover">
 <div class="cover-text"><div class="address-bar"><a class="pin" href="#contacts"><svg viewBox="0 0 24 24"><path d="M12 22S4 14.2 4 10a8 8 0 0 1 16 0c0 4.2-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>Московское шоссе, 55</a><button data-book="s" class="quick">Запись <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
 <h1>Студия перманентного макияжа в Самаре</h1>
 <p>Подберём форму и цвет с учётом ваших черт и привычного макияжа.</p>
-<div class="tags"><a href="#prices" data-service="0">Брови</a><a href="#prices" data-service="1">Губы</a><a href="#prices" data-service="3">Веки</a><a href="#prices">Все цены ↓</a></div>
-<div class="tags learn"><a href="#school">Базовый курс <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#masters">Мастер-классы <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
-<div class="main-photo"><img src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Перманентный макияж. Работа студии" fetchpriority="high"><video id="leadFilm" data-film="assets/studio-film.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><div class="film-titles" aria-hidden="true"><div><b>Взгляд</b><span>Тонкая линия у ресниц<br>или мягкая стрелка?</span></div><div><b>Брови</b><span>Подбираем ширину<br>и изгиб под черты лица.</span></div><div><b>Губы</b><span>От лёгкого оттенка<br>до насыщенного цвета.</span></div></div><a class="telegram-chip" href="https://t.me/Maria_Fedorova_15" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21 4q1-1 .9 1l-3 15q-.4 1.6-2 .7L11 16l-2.7 2.6q-.6.5-1 0L8 14 18 6.8q.6-.6-.3-.25L5.8 13.3 2 12q-1.6-.6-.1-1.3Z"/></svg>Telegram</a></div>
+<div class="studio-shortcuts">
+ <div class="treatments" role="group" aria-label="Услуги и цены">
+  <a href="#prices" data-service="0"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 17C11 8 21 6 33 10Q37 11 36 15L35 17C24 13 17 11 3 17Z"/><path d="m32 11 1 5m-5-6 2 5m-6-6 2 5m-6-5 2 4"/></svg>Брови</a>
+  <a href="#prices" data-service="1"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 14C10 12 14 4 20 9C26 4 30 12 37 14C31 19 28 22 20 22S9 19 3 14Z"/><path d="M3 14Q10 15 15 13C19 12 19 15 24 13Q31 15 37 14M15 18Q18 19 21 18.5"/></svg>Губы</a>
+  <a href="#prices" data-service="3"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 15Q19 0 36 15Q20 28 4 15Z"/><circle cx="20" cy="14.5" r="6.2"/><circle cx="20" cy="14.5" r="2" fill="currentColor"/><path d="M28 9.5l2-3m2 5 3-2.5m-11-.5 1-3.5"/></svg>Веки</a>
+  <a href="#prices"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M20 4v19m-8-8 8 8 8-8"/></svg>Все цены</a>
+ </div>
+ <div class="study-links" role="group" aria-label="Обучение"><a href="#school">Базовый курс <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#masters">Мастер-классы <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+</div></div>
+<div class="main-photo"><img src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Перманентный макияж. Работа студии" fetchpriority="high"><video id="leadFilm" data-film="assets/studio-film.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><div class="film-titles" aria-hidden="true"><div><b>Взгляд</b><span>Тонкая линия у ресниц<br>или мягкая стрелка?</span></div><div><b>Брови</b><span>Подбираем ширину<br>и изгиб под черты лица.</span></div><div><b>Губы</b><span>От лёгкого оттенка<br>до насыщенного цвета.</span></div></div></div>
 <div class="cover-cta"><button class="button primary" data-book="s">Записаться на процедуру<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button class="button outline" data-book="consult">Записаться на консультацию<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
 </section>
 <section id="about" class="frame intro"><span class="label">О студии</span><h2>Мария Федорова — мастер и преподаватель перманентного макияжа.</h2><p>Студия работает в Самаре с 2018 года. За это время мы сделали более 5 000 работ. Мария основала конференцию «Дорогие продажи» для мастеров перманентного макияжа. Она работает тренером, выступает на конференциях и входит в состав жюри.</p><a class="text" href="#school">Перейти в школу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
@@ -315,8 +342,6 @@ header{background:rgba(245,244,242,.96)}
  <div class="frame head"><h2>Галерея работ</h2>
  <div class="gallery-controls"><div class="arrows"><button id="flowToggle" aria-label="Приостановить прокрутку" data-running="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" stroke-width="2.4" d="M8 5v14m8-14v14"/><path class="resume" d="M7 4v16l12-8Z" fill="currentColor"/></svg></button></div><div class="arrows"><button data-step="-1" aria-label="Назад · фотографии">←</button><button data-step="1" aria-label="Вперёд · фотографии">→</button></div></div></div>
  <div id="works" class="frame"><div class="gallery" role="group" aria-label="Фотографии клиенток"><div class="ribbon"><button data-photo="0" aria-label="Открыть фото · Портреты" ><img src="assets/m0744.webp" srcset="assets/m0744s.webp 405w, assets/m0744.webp 720w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="6" aria-label="Открыть фото · Губы" ><img src="assets/m9002.webp" srcset="assets/m9002s.webp 720w, assets/m9002.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="2" aria-label="Открыть фото · Портреты" ><img src="assets/m9009.webp" srcset="assets/m9009s.webp 540w, assets/m9009.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="4" aria-label="Открыть фото · Брови" ><img src="assets/m2394.webp" srcset="assets/m2394s.webp 483w, assets/m2394.webp 854w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="3" aria-label="Открыть фото · Портреты" ><img src="assets/m2560.webp" srcset="assets/m2560s.webp 540w, assets/m2560.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="12" aria-label="Открыть фото · Губы" ><img src="assets/m9005.webp" srcset="assets/m9005s.webp 540w, assets/m9005.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="14" aria-label="Открыть фото · Портреты" ><img src="assets/m0745.webp" srcset="assets/m0745s.webp 540w, assets/m0745.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button></div><div class="ribbon"><button data-photo="16" aria-label="Открыть фото · Губы" ><img src="assets/m2562.webp" srcset="assets/m2562s.webp 405w, assets/m2562.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="11" aria-label="Открыть фото · Брови" ><img src="assets/m2364.webp" srcset="assets/m2364s.webp 405w, assets/m2364.webp 657w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="7" aria-label="Открыть фото · Губы" ><img src="assets/m9004.webp" srcset="assets/m9004s.webp 720w, assets/m9004.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="15" aria-label="Открыть фото · Портреты" ><img src="assets/m2564.webp" srcset="assets/m2564s.webp 405w, assets/m2564.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="8" aria-label="Открыть фото · Брови" ><img src="assets/m2606.webp" srcset="assets/m2606s.webp 405w, assets/m2606.webp 417w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="10" aria-label="Открыть фото · Портреты" ><img src="assets/m2569.webp" srcset="assets/m2569s.webp 540w, assets/m2569.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button></div></div></div>
- <div class="frame gallery-foot">
- <div class="gallery-book"><button class="button primary" data-book="s">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a class="button outline" target="_blank" rel="noopener" href="https://t.me/Maria_Fedorova_15">Написать в Telegram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
  </section>
  <section class="section" id="reels" aria-label="Видео работ">
  <div class="frame head"><h2>Из наших рилс</h2><div class="arrows"><button data-step="-1" aria-label="Назад · рилс">←</button><button data-step="1" aria-label="Вперёд · рилс">→</button></div></div>
