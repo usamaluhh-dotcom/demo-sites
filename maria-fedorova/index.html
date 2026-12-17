@@ -243,24 +243,6 @@ header{background:rgba(245,244,242,.96)}
 /* 17.12.2026 — фотографии, рилс и дневник заживления */
 #gallery,#reels,#healing{scroll-margin-top:14px}
 #gallery .head,#reels .head{margin-bottom:30px}
-#gallery .filters{margin:0}
-/* 17.12.2026 — лента в ширину заголовка */
-#works{position:relative;--gutter:16px}
-#works .gallery{gap:var(--gutter);user-select:none;overscroll-behavior-x:contain}
-#works .gallery button{border-radius:20px;flex:0 0 calc((100% - 2 * var(--gutter)) / 3);aspect-ratio:4/5;cursor:grab;scroll-snap-align:start}
-#works .gallery img{pointer-events:none;object-position:50% 42%}
-#works .gallery.dragging{scroll-snap-type:none;cursor:grabbing}
-#works .dragging button,#works .dragging img{pointer-events:none}
-#works .arrows{position:absolute;inset:0 14px;justify-content:space-between;pointer-events:none}
-#works .arrows button{pointer-events:auto;background:#fffdf5ed;border:0;box-shadow:0 4px 20px #0002;color:var(--ink);width:52px;height:52px}
-#works .arrows button:hover{background:var(--red);color:white}
-.gallery-foot,.position{display:flex;align-items:center;gap:20px}
-.gallery-foot{justify-content:space-between;margin-top:24px}
-.gallery-book{margin:0}
-.position{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums;gap:14px}
-.position span:first-child{color:var(--red)}
-.position i{width:clamp(95px,14vw,230px);height:2px;background:#dfd5ce}
-.position i:before{content:"";display:block;height:100%;width:var(--amount);background:var(--red);transition:width .35s}
 .reel-stage{height:clamp(360px,39vw,560px);display:grid;place-items:center;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;isolation:isolate}
 .reel-stage button{position:absolute;height:96%;aspect-ratio:9/15;overflow:hidden;border-radius:24px;background:#e6dcd4;box-shadow:0 6px 20px #412d2114;z-index:calc(3 - var(--distance));transform:translateX(calc(var(--slot) * 85% + var(--shift,0px))) scale(calc(1 - var(--distance) * .105));transition:transform .48s cubic-bezier(.2,.75,.25,1),opacity .36s;opacity:calc(1 - var(--distance)*.16)}
 .reel-stage.dragging button{transition:none;cursor:grabbing}
@@ -272,27 +254,41 @@ header{background:rgba(245,244,242,.96)}
 .reel-stage button:hover{opacity:1}
 .reel-stage button:hover .play{background:var(--red);color:white}
 #healing h2{font-size:clamp(32px,3.45vw,50px)}
-@media(max-width:960px){.gallery-book{gap:8px}.gallery-foot .button{font-size:15px;padding:10px 15px;gap:10px}.position i{width:78px}}
 @media(max-width:760px){
- #gallery .head{align-items:flex-start;flex-direction:column;gap:17px}
  #gallery .head,#reels .head{margin-bottom:18px}
- #gallery .filters{gap:6px}
- #works{--gutter:10px}
- #works .gallery{padding-right:0}
- #works .gallery button{flex-basis:82%;aspect-ratio:3/4;border-radius:16px}
- #works .arrows{inset-inline:10px}
- #works .arrows button{width:44px;height:44px;font-size:20px}
- .gallery-foot{display:block;margin-top:14px}
- .position{font-size:13px;gap:10px;margin:0 7px 16px}
- .position i{flex:1}
  .gallery-foot .button{font-size:14px;padding:9px 11px;gap:5px}
  .reel-stage{height:clamp(345px,104vw,480px)}
  .reel-stage button{border-radius:19px;transform:translateX(calc(var(--slot) * 79% + var(--shift,0px))) scale(calc(1 - var(--distance)*.12))}
  #reels .head{margin-bottom:12px}
 }
-@media(hover:none){#works .gallery button:hover img{transform:none}}
-@media(prefers-reduced-motion:reduce){.reel-stage button,.position i:before,.reel-stage video{transition:none}}
 @media(max-width:760px){.reel-stage button:not([data-slot="0"]) .play{visibility:hidden}}
+/* 17.12.2026 — автоматическая галерея в два ряда */
+#gallery .head{align-items:center;flex-direction:row;gap:8px}
+#gallery .gallery-controls{display:flex;gap:8px;align-items:center}
+#flowToggle svg{width:18px;height:18px}
+#flowToggle[data-running=true] .resume,#flowToggle[data-running=false] .pause{display:none}
+#works .gallery{display:grid;gap:12px;overflow:clip;scroll-snap-type:none;user-select:none;touch-action:pan-y pinch-zoom;border-radius:18px}
+.ribbon{display:flex;gap:12px;min-width:0;overflow:clip;touch-action:pan-y pinch-zoom}
+#works .ribbon button{flex:0 0 calc((100% + 12px)/4.85 - 12px);aspect-ratio:10/11;border-radius:16px;scroll-snap-align:none;cursor:grab;transition:none}
+#works .ribbon img{object-position:50% 42%;pointer-events:none}
+#works .ribbon.dragging,#works .ribbon.dragging button{cursor:grabbing}
+#works .ribbon.dragging img{transform:none}
+.gallery-foot{display:flex;justify-content:center;margin-top:26px}
+.gallery-book{margin:0}
+@media(max-width:1100px){#works .ribbon button{flex-basis:calc((100% + 12px)/4.1 - 12px);aspect-ratio:4/5}}
+@media(max-width:760px){
+ #works .gallery,.ribbon{gap:8px;border-radius:13px}
+ #works .ribbon button{flex-basis:calc((100% + 8px)/2.25 - 8px);border-radius:12px}
+ #gallery .head{padding-inline:2px}
+ #gallery .head h2{font-size:clamp(25px,7.4vw,36px)}
+ #gallery .arrows,.gallery-controls{gap:4px}
+ #gallery .gallery-controls{gap:4px}
+ #gallery .arrows button{width:44px;height:44px}
+ .gallery-foot{margin-top:18px}
+ .gallery-book{width:100%}
+}
+@media(max-width:359px){#gallery .head h2{font-size:22px}}
+@media(hover:none){#works .gallery button:hover img{transform:none}}
 </style></head>
 <body>
 <div class="demo">Демо-концепт · Неофициальный сайт</div>
@@ -316,14 +312,14 @@ header{background:rgba(245,244,242,.96)}
 <div class="rows"><span class="label">Перманентный макияж</span><h2>Услуги и цены</h2><div class="lines"><details class="rate"><summary><span>Брови</span><b>13 000 ₽</b></summary><div><p>Обсудим изгиб, ширину и насыщенность цвета. Можно показать Марии, как вы обычно оформляете брови.</p><button class="button compact" data-book="s0">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Губы</span><b>13 000 ₽</b></summary><div><p>Для тех, кто хочет подчеркнуть контур и добавить цвета. Возьмите с собой любимую помаду, чтобы было проще объяснить пожелания.</p><button class="button compact" data-book="s1">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Губы 3D</span><b>15 000 ₽</b></summary><div><p>Обсудите с Марией, как с помощью переходов оттенков создать акцент на объёме губ.</p><button class="button compact" data-book="s2">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Межресничная линия</span><b>7 000 ₽</b></summary><div><p>Акцент вдоль линии роста ресниц. Подходит тем, кто в повседневном макияже обходится без стрелок.</p><button class="button compact" data-book="s3">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Стрелка с растушёвкой</span><b>13 000 ₽</b></summary><div><p>Для тех, кто любит мягкую подводку. На консультации обсудим форму хвостика, ширину линии и степень растушёвки.</p><button class="button compact" data-book="s4">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details></div><button class="button outline" data-book="consult">Подобрать процедуру<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a href="#sketch" class="text sketch-link">Примерить эскиз онлайн <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></section>
 <section class="section" id="gallery" aria-label="Галерея работ">
  <div class="frame head"><h2>Галерея работ</h2>
- <div class="filters"><button aria-pressed="true">Все</button><button aria-pressed="false">Брови</button><button aria-pressed="false">Губы</button><button aria-pressed="false">Портреты</button></div></div>
- <div id="works" class="frame"><div class="gallery" role="group" aria-label="Фотографии клиенток"><button data-photo="0" data-category="Портреты" aria-label="Открыть фото · Портреты · 1" ><img src="assets/m0744.webp" srcset="assets/m0744s.webp 405w, assets/m0744.webp 720w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="2" data-category="Портреты" aria-label="Открыть фото · Портреты · 3" ><img src="assets/m9009.webp" srcset="assets/m9009s.webp 540w, assets/m9009.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="3" data-category="Портреты" aria-label="Открыть фото · Портреты · 4" ><img src="assets/m2560.webp" srcset="assets/m2560s.webp 540w, assets/m2560.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="4" data-category="Брови" aria-label="Открыть фото · Брови · 5" ><img src="assets/m2394.webp" srcset="assets/m2394s.webp 483w, assets/m2394.webp 854w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="6" data-category="Губы" aria-label="Открыть фото · Губы · 7" ><img src="assets/m9002.webp" srcset="assets/m9002s.webp 720w, assets/m9002.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="7" data-category="Губы" aria-label="Открыть фото · Губы · 8" ><img src="assets/m9004.webp" srcset="assets/m9004s.webp 720w, assets/m9004.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="8" data-category="Брови" aria-label="Открыть фото · Брови · 9" ><img src="assets/m2606.webp" srcset="assets/m2606s.webp 405w, assets/m2606.webp 417w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="10" data-category="Портреты" aria-label="Открыть фото · Портреты · 11" ><img src="assets/m2569.webp" srcset="assets/m2569s.webp 540w, assets/m2569.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="11" data-category="Брови" aria-label="Открыть фото · Брови · 12" ><img src="assets/m2364.webp" srcset="assets/m2364s.webp 405w, assets/m2364.webp 657w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="12" data-category="Губы" aria-label="Открыть фото · Губы · 13" ><img src="assets/m9005.webp" srcset="assets/m9005s.webp 540w, assets/m9005.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="14" data-category="Портреты" aria-label="Открыть фото · Портреты · 15" ><img src="assets/m0745.webp" srcset="assets/m0745s.webp 540w, assets/m0745.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="15" data-category="Портреты" aria-label="Открыть фото · Портреты · 16" ><img src="assets/m2564.webp" srcset="assets/m2564s.webp 405w, assets/m2564.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="16" data-category="Губы" aria-label="Открыть фото · Губы · 17" ><img src="assets/m2562.webp" srcset="assets/m2562s.webp 405w, assets/m2562.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button></div><div class="arrows"><button data-step="-1" aria-label="Назад · фотографии">←</button><button data-step="1" aria-label="Вперёд · фотографии">→</button></div></div>
- <div class="frame gallery-foot"><div class="position" aria-hidden="true"><span></span><i></i><span></span></div>
+ <div class="gallery-controls"><div class="arrows"><button id="flowToggle" aria-label="Приостановить прокрутку" data-running="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" stroke-width="2.4" d="M8 5v14m8-14v14"/><path class="resume" d="M7 4v16l12-8Z" fill="currentColor"/></svg></button></div><div class="arrows"><button data-step="-1" aria-label="Назад · фотографии">←</button><button data-step="1" aria-label="Вперёд · фотографии">→</button></div></div></div>
+ <div id="works" class="frame"><div class="gallery" role="group" aria-label="Фотографии клиенток"><div class="ribbon"><button data-photo="0" aria-label="Открыть фото · Портреты" ><img src="assets/m0744.webp" srcset="assets/m0744s.webp 405w, assets/m0744.webp 720w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="6" aria-label="Открыть фото · Губы" ><img src="assets/m9002.webp" srcset="assets/m9002s.webp 720w, assets/m9002.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="2" aria-label="Открыть фото · Портреты" ><img src="assets/m9009.webp" srcset="assets/m9009s.webp 540w, assets/m9009.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="4" aria-label="Открыть фото · Брови" ><img src="assets/m2394.webp" srcset="assets/m2394s.webp 483w, assets/m2394.webp 854w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="3" aria-label="Открыть фото · Портреты" ><img src="assets/m2560.webp" srcset="assets/m2560s.webp 540w, assets/m2560.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="12" aria-label="Открыть фото · Губы" ><img src="assets/m9005.webp" srcset="assets/m9005s.webp 540w, assets/m9005.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="14" aria-label="Открыть фото · Портреты" ><img src="assets/m0745.webp" srcset="assets/m0745s.webp 540w, assets/m0745.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button></div><div class="ribbon"><button data-photo="16" aria-label="Открыть фото · Губы" ><img src="assets/m2562.webp" srcset="assets/m2562s.webp 405w, assets/m2562.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="11" aria-label="Открыть фото · Брови" ><img src="assets/m2364.webp" srcset="assets/m2364s.webp 405w, assets/m2364.webp 657w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="7" aria-label="Открыть фото · Губы" ><img src="assets/m9004.webp" srcset="assets/m9004s.webp 720w, assets/m9004.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="15" aria-label="Открыть фото · Портреты" ><img src="assets/m2564.webp" srcset="assets/m2564s.webp 405w, assets/m2564.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="8" aria-label="Открыть фото · Брови" ><img src="assets/m2606.webp" srcset="assets/m2606s.webp 405w, assets/m2606.webp 417w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="10" aria-label="Открыть фото · Портреты" ><img src="assets/m2569.webp" srcset="assets/m2569s.webp 540w, assets/m2569.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button></div></div></div>
+ <div class="frame gallery-foot">
  <div class="gallery-book"><button class="button primary" data-book="s">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a class="button outline" target="_blank" rel="noopener" href="https://t.me/Maria_Fedorova_15">Написать в Telegram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
  </section>
  <section class="section" id="reels" aria-label="Видео работ">
  <div class="frame head"><h2>Из наших рилс</h2><div class="arrows"><button data-step="-1" aria-label="Назад · рилс">←</button><button data-step="1" aria-label="Вперёд · рилс">→</button></div></div>
- <div class="reel-stage"><button data-photo="1" data-category="Брови" aria-label="Включить видео · Брови · 2" data-clip="v2600" data-video="assets/v2600.mp4"><img loading="lazy" src="assets/v2600.webp" alt=""><span class="play">▶</span></button><button data-photo="5" data-category="Губы" aria-label="Включить видео · Губы · 6" data-clip="v2559" data-video="assets/v2559.mp4"><img loading="lazy" src="assets/v2559.webp" alt=""><span class="play">▶</span></button><button data-photo="9" data-category="Губы" aria-label="Включить видео · Губы · 10" data-clip="v2599" data-video="assets/v2599.mp4"><img loading="lazy" src="assets/v2599.webp" alt=""><span class="play">▶</span></button><button data-photo="13" data-category="Брови" aria-label="Включить видео · Брови · 14" data-clip="v2602" data-video="assets/v2602.mp4"><img loading="lazy" src="assets/v2602.webp" alt=""><span class="play">▶</span></button><button data-photo="17" data-category="Губы" aria-label="Включить видео · Губы · 18" data-clip="v2607" data-video="assets/v2607.mp4"><img loading="lazy" src="assets/v2607.webp" alt=""><span class="play">▶</span></button><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
+ <div class="reel-stage"><button data-photo="1" aria-label="Включить видео · Брови" data-clip="v2600" data-video="assets/v2600.mp4"><img loading="lazy" src="assets/v2600.webp" alt=""><span class="play">▶</span></button><button data-photo="5" aria-label="Включить видео · Губы" data-clip="v2559" data-video="assets/v2559.mp4"><img loading="lazy" src="assets/v2559.webp" alt=""><span class="play">▶</span></button><button data-photo="9" aria-label="Включить видео · Губы" data-clip="v2599" data-video="assets/v2599.mp4"><img loading="lazy" src="assets/v2599.webp" alt=""><span class="play">▶</span></button><button data-photo="13" aria-label="Включить видео · Брови" data-clip="v2602" data-video="assets/v2602.mp4"><img loading="lazy" src="assets/v2602.webp" alt=""><span class="play">▶</span></button><button data-photo="17" aria-label="Включить видео · Губы" data-clip="v2607" data-video="assets/v2607.mp4"><img loading="lazy" src="assets/v2607.webp" alt=""><span class="play">▶</span></button><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
  </section>
  <section class="frame section" id="healing">
  <div class="diary">
@@ -429,49 +425,114 @@ all('.rate').forEach(d=>d.ontoggle=()=>{if(d.open)for(let item of d.parentElemen
 // 17.12.2026 — отдельные ленты фото и видео
 const gallery=$('.gallery'),photos=all('#gallery [data-photo]'),reels=all('#reels [data-photo]')
 const movie=$('#viewer video'),large=$('#viewer img'),stage=$('.reel-stage'),preview=$('.reel-stage video')
-let current,active,visiblePhotos,reelIndex=2,reelInView=false
-const twoDigits=n=>String(n).padStart(2,'0')
-const photoGap=()=>parseFloat(getComputedStyle(gallery).columnGap)||0
-const photoStep=()=>parseFloat(getComputedStyle(visiblePhotos[0]).width)+photoGap()
-function updatePosition(){
+let current,active,reelIndex=2,reelInView=false
+// 17.12.2026 — единая галерея. Каждая фотография присутствует в ленте один раз.
+const ribbons=all('#works .ribbon').map((el,i)=>({
+ el,items:Array.from(el.children),phase:i?-.52:0,velocity:i?1:-1,advance:0
+}))
+const flowButton=$('#flowToggle')
+let flowOn=!reduced.matches,inView=false,frameId=0,lastTick=0,holdUntil=0,step=0,drag=null,focusHold=false
+function paintRow(row){
+ const count=row.items.length
+ row.phase=(row.phase%count+count)%count
+ row.items.forEach((item,i)=>{
+  const slot=(i+row.phase+1)%count-1
+  item.style.transform='translate3d('+((slot-i)*step).toFixed(2)+'px,0,0)'
+ })
+}
+function measureRows(){
  if(!gallery.clientWidth)return
- const max=gallery.scrollWidth-gallery.clientWidth
- const step=photoStep()
- const index=max>1&&gallery.scrollLeft>=max-2?Math.ceil(max/step-.01):Math.round(gallery.scrollLeft/step)
- const total=visiblePhotos.length
- const last=Math.min(total,index+Math.floor((gallery.clientWidth+photoGap())/step+.01))
- $('#works .arrows').hidden=max<2
- $('.position span').textContent=twoDigits(index+1)+(last>index+1?' – '+twoDigits(last):'')
- $('.position span:last-child').textContent=twoDigits(total)
- $('.position i').style.setProperty('--amount',(last/total*100)+'%')
+ step=parseFloat(getComputedStyle(ribbons[0].items[0]).width)+parseFloat(getComputedStyle(ribbons[0].el).columnGap)
+ ribbons.forEach(paintRow)
 }
-function filter(i){
- press('.filters',i)
- const kind=all('.filters button')[i].textContent
- photos.forEach(p=>p.hidden=i!==0&&p.dataset.category!==kind)
- visiblePhotos=photos.filter(p=>!p.hidden)
- gallery.scrollLeft=0
- updatePosition()
- anim(gallery)
+measureRows()
+new ResizeObserver(measureRows).observe(gallery)
+function animateRows(now){
+ frameId=0
+ const dt=lastTick?Math.min(60,now-lastTick):0
+ lastTick=now
+ for(const row of ribbons){
+  if(row.advance){
+   const distance=Math.abs(row.advance)<.002?row.advance:row.advance*(1-Math.exp(-dt/90))
+   row.phase+=distance
+   row.advance-=distance
+  }else if(flowOn&&!drag&&!focusHold&&now>holdUntil){
+   row.phase+=row.velocity*dt/9500
+  }else continue
+  paintRow(row)
+ }
+ if(flowOn||ribbons.some(r=>r.advance))frameId=requestAnimationFrame(animateRows)
 }
-all('.filters button').forEach((b,i)=>b.onclick=()=>filter(i))
-filter(0)
-new ResizeObserver(updatePosition).observe(gallery)
-gallery.addEventListener('scroll',updatePosition,{passive:true})
-function scrollPhoto(d){
- const step=photoStep(),max=gallery.scrollWidth-gallery.clientWidth
- const x=gallery.scrollLeft
- const dest=d>0&&x>=max-2?0:d<0&&x<2?max:d>0?(Math.floor((x+2)/step)+1)*step:(Math.ceil((x-2)/step)-1)*step
- gallery.scrollTo({left:dest,behavior:reduced.matches?'instant':'smooth'})
+function syncFlow(){
+ cancelAnimationFrame(frameId);frameId=0;lastTick=0
+ if(inView&&!document.hidden&&!$('dialog[open]')&&(flowOn||ribbons.some(r=>r.advance)))frameId=requestAnimationFrame(animateRows)
 }
-all('#gallery [data-step]').forEach(b=>b.onclick=()=>scrollPhoto(+b.dataset.step))
-function dragStrip(el,isPhoto){
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncFlow()}).observe(gallery)
+const watchFlow=new MutationObserver(syncFlow)
+all('dialog').forEach(d=>watchFlow.observe(d,{attributes:true,attributeFilter:['open']}))
+document.addEventListener('visibilitychange',syncFlow)
+function setFlow(on){
+ flowOn=on
+ flowButton.setAttribute('aria-label',on?'Приостановить прокрутку':'Включить прокрутку')
+ flowButton.dataset.running=String(on)
+ syncFlow()
+}
+flowButton.onclick=()=>setFlow(!flowOn)
+reduced.addEventListener('change',()=>setFlow(!reduced.matches))
+setFlow(flowOn)
+function movePhoto(row,d){
+ if(reduced.matches){row.phase+=d;paintRow(row)}
+ else row.advance+=d
+ holdUntil=performance.now()+2000
+ syncFlow()
+}
+all('#gallery [data-step]').forEach(b=>b.onclick=()=>ribbons.forEach(row=>movePhoto(row,-Number(b.dataset.step))))
+for(const row of ribbons){
+ const el=row.el
+ let dragged=false
+ el.ondragstart=()=>false
+ el.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary||drag)return
+  e.target.setPointerCapture(e.pointerId)
+  dragged=false;row.advance=0
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,phase:row.phase,row}
+ }
+ el.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId||drag.row!==row)return
+  const dx=e.clientX-drag.x
+  if(!dragged){
+   if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(e.clientY-drag.y))return
+   dragged=true;el.setPointerCapture(e.pointerId);el.classList.add('dragging')
+  }
+  row.phase=drag.phase+dx/step
+  paintRow(row)
+ }
+ function release(e){
+  if(!drag||drag.id!==e.pointerId||drag.row!==row)return
+  drag=null;el.classList.remove('dragging')
+  holdUntil=performance.now()+1600
+ }
+ el.onpointerup=el.onpointercancel=release
+ el.onlostpointercapture=e=>{if(e.target===el)release(e)}
+ el.addEventListener('click',e=>{if(dragged&&e.detail){e.preventDefault();e.stopPropagation();dragged=false}},true)
+ el.addEventListener('focusin',e=>{
+  if(!e.target.matches(':focus-visible'))return
+  focusHold=true
+  const rect=e.target.getBoundingClientRect(),bounds=el.getBoundingClientRect()
+  if(rect.left<bounds.left-1||rect.right>bounds.right+1){
+   row.advance=0;row.phase=-row.items.indexOf(e.target)
+   paintRow(row)
+  }
+ })
+ el.addEventListener('focusout',()=>{focusHold=false})
+}
+function dragStrip(el){
  let start,blockClick=false
  el.ondragstart=e=>e.preventDefault()
  el.onpointerdown=e=>{
   blockClick=false
-  if(e.button!==0||!e.isPrimary||(isPhoto&&e.pointerType!=='mouse'))return
-  start={x:e.clientX,y:e.clientY,offset:el.scrollLeft,id:e.pointerId}
+  if(e.button!==0||!e.isPrimary)return
+  start={x:e.clientX,y:e.clientY,id:e.pointerId}
  }
  el.onpointermove=e=>{
   if(!start||start.id!==e.pointerId)return
@@ -480,27 +541,22 @@ function dragStrip(el,isPhoto){
    if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(e.clientY-start.y))return
    blockClick=true;el.setPointerCapture(e.pointerId);el.classList.add('dragging')
   }
-  if(isPhoto)el.scrollLeft=start.offset-dx
-  else el.style.setProperty('--shift',Math.max(-100,Math.min(100,dx*.45))+'px')
+  el.style.setProperty('--shift',Math.max(-100,Math.min(100,dx*.45))+'px')
  }
  function end(e){
   if(!start||start.id!==e.pointerId)return
-  const dx=e.clientX-start.x,offset=start.offset
+  const dx=e.clientX-start.x
   start=null
   el.classList.remove('dragging')
   el.style.removeProperty('--shift')
   if(!blockClick||e.type!=='pointerup')return
-  if(isPhoto){
-   const step=photoStep()
-   const moves=Math.round(dx/step)||(Math.abs(dx)>35?Math.sign(dx):0)
-   el.scrollTo({left:offset-moves*step,behavior:reduced.matches?'instant':'smooth'})
-  }else if(Math.abs(dx)>30)turnReel(-Math.sign(dx))
+  if(Math.abs(dx)>30)turnReel(-Math.sign(dx))
  }
  el.onpointerup=el.onpointercancel=end
  el.onlostpointercapture=e=>{if(e.target===el)end(e)}
  el.addEventListener('click',e=>{if(blockClick&&e.detail){e.preventDefault();e.stopPropagation();blockClick=false}},true)
 }
-dragStrip(gallery,true);dragStrip(stage,false)
+dragStrip(stage)
 function syncPreview(){
  if(!reelInView||document.hidden||reduced.matches||navigator.connection?.saveData||$('dialog[open]')){preview.pause();return}
  const item=reels[reelIndex]
@@ -534,7 +590,7 @@ all('dialog').forEach(d=>reelWatch.observe(d,{attributes:true,attributeFilter:['
 document.addEventListener('visibilitychange',syncPreview)
 reduced.addEventListener('change',syncPreview)
 function openWork(b){
- active=b.dataset.video?reels:visiblePhotos
+ active=b.dataset.video?reels:photos
  view(active.indexOf(b))
 }
 function stopMovie(){movie.pause();movie.removeAttribute('src');movie.load()}
