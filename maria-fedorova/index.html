@@ -244,13 +244,14 @@ header{background:rgba(245,244,242,.96)}
 #gallery,#reels,#healing{scroll-margin-top:14px}
 #gallery .head,#reels .head{margin-bottom:30px}
 #gallery .filters{margin:0}
-#works{position:relative;max-width:1840px;margin-inline:auto}
-#works .gallery{gap:0;user-select:none;overscroll-behavior-x:contain}
-#works .gallery button{border-radius:0;flex:0 0 calc(100% / 3);aspect-ratio:4/5;cursor:grab;scroll-snap-align:start}
+/* 17.12.2026 — лента в ширину заголовка */
+#works{position:relative;--gutter:16px}
+#works .gallery{gap:var(--gutter);user-select:none;overscroll-behavior-x:contain}
+#works .gallery button{border-radius:20px;flex:0 0 calc((100% - 2 * var(--gutter)) / 3);aspect-ratio:4/5;cursor:grab;scroll-snap-align:start}
 #works .gallery img{pointer-events:none;object-position:50% 42%}
 #works .gallery.dragging{scroll-snap-type:none;cursor:grabbing}
 #works .dragging button,#works .dragging img{pointer-events:none}
-#works .arrows{position:absolute;inset:0 clamp(12px,2vw,36px);justify-content:space-between;pointer-events:none}
+#works .arrows{position:absolute;inset:0 14px;justify-content:space-between;pointer-events:none}
 #works .arrows button{pointer-events:auto;background:#fffdf5ed;border:0;box-shadow:0 4px 20px #0002;color:var(--ink);width:52px;height:52px}
 #works .arrows button:hover{background:var(--red);color:white}
 .gallery-foot,.position{display:flex;align-items:center;gap:20px}
@@ -276,8 +277,9 @@ header{background:rgba(245,244,242,.96)}
  #gallery .head{align-items:flex-start;flex-direction:column;gap:17px}
  #gallery .head,#reels .head{margin-bottom:18px}
  #gallery .filters{gap:6px}
+ #works{--gutter:10px}
  #works .gallery{padding-right:0}
- #works .gallery button{flex-basis:84%;aspect-ratio:3/4}
+ #works .gallery button{flex-basis:82%;aspect-ratio:3/4;border-radius:16px}
  #works .arrows{inset-inline:10px}
  #works .arrows button{width:44px;height:44px;font-size:20px}
  .gallery-foot{display:block;margin-top:14px}
@@ -315,7 +317,7 @@ header{background:rgba(245,244,242,.96)}
 <section class="section" id="gallery" aria-label="Галерея работ">
  <div class="frame head"><h2>Галерея работ</h2>
  <div class="filters"><button aria-pressed="true">Все</button><button aria-pressed="false">Брови</button><button aria-pressed="false">Губы</button><button aria-pressed="false">Портреты</button></div></div>
- <div id="works"><div class="gallery" role="group" aria-label="Фотографии клиенток"><button data-photo="0" data-category="Портреты" aria-label="Открыть фото · Портреты · 1" ><img src="assets/m0744.webp" srcset="assets/m0744s.webp 405w, assets/m0744.webp 720w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="2" data-category="Портреты" aria-label="Открыть фото · Портреты · 3" ><img src="assets/m9009.webp" srcset="assets/m9009s.webp 540w, assets/m9009.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="3" data-category="Портреты" aria-label="Открыть фото · Портреты · 4" ><img src="assets/m2560.webp" srcset="assets/m2560s.webp 540w, assets/m2560.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="4" data-category="Брови" aria-label="Открыть фото · Брови · 5" ><img src="assets/m2394.webp" srcset="assets/m2394s.webp 483w, assets/m2394.webp 854w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="6" data-category="Губы" aria-label="Открыть фото · Губы · 7" ><img src="assets/m9002.webp" srcset="assets/m9002s.webp 720w, assets/m9002.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="7" data-category="Губы" aria-label="Открыть фото · Губы · 8" ><img src="assets/m9004.webp" srcset="assets/m9004s.webp 720w, assets/m9004.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="8" data-category="Брови" aria-label="Открыть фото · Брови · 9" ><img src="assets/m2606.webp" srcset="assets/m2606s.webp 405w, assets/m2606.webp 417w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="10" data-category="Портреты" aria-label="Открыть фото · Портреты · 11" ><img src="assets/m2569.webp" srcset="assets/m2569s.webp 540w, assets/m2569.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="11" data-category="Брови" aria-label="Открыть фото · Брови · 12" ><img src="assets/m2364.webp" srcset="assets/m2364s.webp 405w, assets/m2364.webp 657w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="12" data-category="Губы" aria-label="Открыть фото · Губы · 13" ><img src="assets/m9005.webp" srcset="assets/m9005s.webp 540w, assets/m9005.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="14" data-category="Портреты" aria-label="Открыть фото · Портреты · 15" ><img src="assets/m0745.webp" srcset="assets/m0745s.webp 540w, assets/m0745.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="15" data-category="Портреты" aria-label="Открыть фото · Портреты · 16" ><img src="assets/m2564.webp" srcset="assets/m2564s.webp 405w, assets/m2564.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="16" data-category="Губы" aria-label="Открыть фото · Губы · 17" ><img src="assets/m2562.webp" srcset="assets/m2562s.webp 405w, assets/m2562.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button></div><div class="arrows"><button data-step="-1" aria-label="Назад · фотографии">←</button><button data-step="1" aria-label="Вперёд · фотографии">→</button></div></div>
+ <div id="works" class="frame"><div class="gallery" role="group" aria-label="Фотографии клиенток"><button data-photo="0" data-category="Портреты" aria-label="Открыть фото · Портреты · 1" ><img src="assets/m0744.webp" srcset="assets/m0744s.webp 405w, assets/m0744.webp 720w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="2" data-category="Портреты" aria-label="Открыть фото · Портреты · 3" ><img src="assets/m9009.webp" srcset="assets/m9009s.webp 540w, assets/m9009.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="3" data-category="Портреты" aria-label="Открыть фото · Портреты · 4" ><img src="assets/m2560.webp" srcset="assets/m2560s.webp 540w, assets/m2560.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="4" data-category="Брови" aria-label="Открыть фото · Брови · 5" ><img src="assets/m2394.webp" srcset="assets/m2394s.webp 483w, assets/m2394.webp 854w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="6" data-category="Губы" aria-label="Открыть фото · Губы · 7" ><img src="assets/m9002.webp" srcset="assets/m9002s.webp 720w, assets/m9002.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="7" data-category="Губы" aria-label="Открыть фото · Губы · 8" ><img src="assets/m9004.webp" srcset="assets/m9004s.webp 720w, assets/m9004.webp 1280w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="8" data-category="Брови" aria-label="Открыть фото · Брови · 9" ><img src="assets/m2606.webp" srcset="assets/m2606s.webp 405w, assets/m2606.webp 417w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="10" data-category="Портреты" aria-label="Открыть фото · Портреты · 11" ><img src="assets/m2569.webp" srcset="assets/m2569s.webp 540w, assets/m2569.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="11" data-category="Брови" aria-label="Открыть фото · Брови · 12" ><img src="assets/m2364.webp" srcset="assets/m2364s.webp 405w, assets/m2364.webp 657w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Брови" loading="lazy"></button><button data-photo="12" data-category="Губы" aria-label="Открыть фото · Губы · 13" ><img src="assets/m9005.webp" srcset="assets/m9005s.webp 540w, assets/m9005.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button><button data-photo="14" data-category="Портреты" aria-label="Открыть фото · Портреты · 15" ><img src="assets/m0745.webp" srcset="assets/m0745s.webp 540w, assets/m0745.webp 960w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="15" data-category="Портреты" aria-label="Открыть фото · Портреты · 16" ><img src="assets/m2564.webp" srcset="assets/m2564s.webp 405w, assets/m2564.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Портреты" loading="lazy"></button><button data-photo="16" data-category="Губы" aria-label="Открыть фото · Губы · 17" ><img src="assets/m2562.webp" srcset="assets/m2562s.webp 405w, assets/m2562.webp 900w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Губы" loading="lazy"></button></div><div class="arrows"><button data-step="-1" aria-label="Назад · фотографии">←</button><button data-step="1" aria-label="Вперёд · фотографии">→</button></div></div>
  <div class="frame gallery-foot"><div class="position" aria-hidden="true"><span></span><i></i><span></span></div>
  <div class="gallery-book"><button class="button primary" data-book="s">Записаться<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a class="button outline" target="_blank" rel="noopener" href="https://t.me/Maria_Fedorova_15">Написать в Telegram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
  </section>
@@ -429,13 +431,15 @@ const gallery=$('.gallery'),photos=all('#gallery [data-photo]'),reels=all('#reel
 const movie=$('#viewer video'),large=$('#viewer img'),stage=$('.reel-stage'),preview=$('.reel-stage video')
 let current,active,visiblePhotos,reelIndex=2,reelInView=false
 const twoDigits=n=>String(n).padStart(2,'0')
+const photoGap=()=>parseFloat(getComputedStyle(gallery).columnGap)||0
+const photoStep=()=>parseFloat(getComputedStyle(visiblePhotos[0]).width)+photoGap()
 function updatePosition(){
  if(!gallery.clientWidth)return
  const max=gallery.scrollWidth-gallery.clientWidth
- const step=visiblePhotos[0].getBoundingClientRect().width
+ const step=photoStep()
  const index=max>1&&gallery.scrollLeft>=max-2?Math.ceil(max/step-.01):Math.round(gallery.scrollLeft/step)
  const total=visiblePhotos.length
- const last=Math.min(total,index+Math.floor(gallery.clientWidth/step+.01))
+ const last=Math.min(total,index+Math.floor((gallery.clientWidth+photoGap())/step+.01))
  $('#works .arrows').hidden=max<2
  $('.position span').textContent=twoDigits(index+1)+(last>index+1?' – '+twoDigits(last):'')
  $('.position span:last-child').textContent=twoDigits(total)
@@ -455,7 +459,7 @@ filter(0)
 new ResizeObserver(updatePosition).observe(gallery)
 gallery.addEventListener('scroll',updatePosition,{passive:true})
 function scrollPhoto(d){
- const step=visiblePhotos[0].getBoundingClientRect().width,max=gallery.scrollWidth-gallery.clientWidth
+ const step=photoStep(),max=gallery.scrollWidth-gallery.clientWidth
  const x=gallery.scrollLeft
  const dest=d>0&&x>=max-2?0:d<0&&x<2?max:d>0?(Math.floor((x+2)/step)+1)*step:(Math.ceil((x-2)/step)-1)*step
  gallery.scrollTo({left:dest,behavior:reduced.matches?'instant':'smooth'})
@@ -487,7 +491,7 @@ function dragStrip(el,isPhoto){
   el.style.removeProperty('--shift')
   if(!blockClick||e.type!=='pointerup')return
   if(isPhoto){
-   const step=visiblePhotos[0].getBoundingClientRect().width
+   const step=photoStep()
    const moves=Math.round(dx/step)||(Math.abs(dx)>35?Math.sign(dx):0)
    el.scrollTo({left:offset-moves*step,behavior:reduced.matches?'instant':'smooth'})
   }else if(Math.abs(dx)>30)turnReel(-Math.sign(dx))
@@ -629,6 +633,7 @@ all('.lip-switch button').forEach((b,i)=>b.onclick=()=>{
  press('.lip-switch',i)
  $('.lip-views').classList.toggle('pink',!!i)
 })
+
 
 const moments=all('.moments button'),player=$('#diaryPlayer'),clip=$('#diaryPlayer video')
 let dayIndex=0
