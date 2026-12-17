@@ -310,6 +310,15 @@ header{background:rgba(245,244,242,.96)}
  .studio-shortcuts a{font-size:clamp(12px,3.55vw,14px);border-radius:11px}
 }
 @media(max-width:350px){.study-links a{gap:2px}.study-links svg{width:14px;height:14px}}
+
+/* 17.12.2026 — тонкий золотой кант на обложке студии */
+.studio-shortcuts{--gold-rim:linear-gradient(115deg,#ac803c 0%,#d3b170 19%,#efdaa1 31%,#bf9144 54%,#e7cc8d 78%,#b48840 100%)}
+.treatments{border:1px solid transparent;padding:3px;background:linear-gradient(#f8f2ec 0 0) padding-box,var(--gold-rim) border-box}
+.treatments a+a:before{background:#d9bd86}
+.treatments a:is(:hover,:focus-visible){background:#f1e4ce}
+.study-links a{border-color:transparent;background:linear-gradient(white 0 0) padding-box,var(--gold-rim) border-box}
+.study-links a:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(var(--red) 0 0) padding-box,var(--gold-rim) border-box}
+@media(max-width:760px){.treatments{padding:2px}}
 </style></head>
 <body>
 <div class="demo">Демо-концепт · Неофициальный сайт</div>
