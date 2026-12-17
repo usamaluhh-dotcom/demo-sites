@@ -183,7 +183,8 @@ header{background:rgba(245,244,242,.96)}
 .diary{background:white;border-radius:32px;padding:clamp(28px,3.6vw,54px)}
 .diary>div:first-child,.care{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .diary>div:first-child p{max-width:510px}
-.moments{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin:38px auto;max-width:1040px}
+/* 17.12.2026 — четыре дня, по одному видео на день */
+.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin:38px auto;max-width:920px}
 .moments button span{position:relative;display:block;border-radius:50%;padding:5px;border:1px solid #cfaba1;transition:transform .3s,border-color .3s}
 .moments button:hover span{border-color:var(--red);transform:translateY(-4px)}
 .moments img{border-radius:50%;aspect-ratio:1}
@@ -214,8 +215,8 @@ header{background:rgba(245,244,242,.96)}
  .gallery-book .button{padding:9px 12px;gap:6px;font-size:14px;flex:auto}
  .gallery-book svg{width:15px;height:15px}
  .diary{border-radius:24px;padding:24px 16px}
- .moments{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 8px;margin:21px 0}
- .moments button{width:calc((100% - 16px)/3);max-width:140px}
+ .moments{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin:24px auto;max-width:342px;justify-items:center}
+ .moments button{width:100%;max-width:148px}
  .moments button span{padding:3px}.moments b{font-size:16px;margin-top:7px}
  .moments i{font-size:11px;right:0;bottom:0}
  .diary p{font-size:16px}
@@ -324,7 +325,7 @@ header{background:rgba(245,244,242,.96)}
  <section class="frame section" id="healing">
  <div class="diary">
  <div><h2>Заживление губ</h2><p>Четыре дня из жизни одной клиентки. Она снимает себя дома и в дороге, показывает оттенок при разном освещении и рассказывает о своих ощущениях.</p></div>
- <div class="moments"><button data-src="assets/heal1.mp4" data-note="На первом видео клиентка показывает губы после процедуры." aria-label="День 1, видео 1 из 5, 0:07"><span><img loading="lazy" alt="" src="assets/heal1.webp"><i aria-hidden="true">▶</i></span><b>День 1</b><small>0:07</small></button><button data-src="assets/heal2.mp4" data-note="По дороге клиентка рассказывает, что чувствует себя отлично." aria-label="День 2, видео 2 из 5, 0:11"><span><img loading="lazy" alt="" src="assets/heal2.webp"><i aria-hidden="true">▶</i></span><b>День 2</b><small>0:11</small></button><button data-src="assets/heal3.mp4" data-note="Прошло меньше суток. Клиентка отмечает, что отёк уже спал." aria-label="День 2, видео 3 из 5, 0:21"><span><img loading="lazy" alt="" src="assets/heal3.webp"><i aria-hidden="true">▶</i></span><b>День 2</b><small>0:21</small></button><button data-src="assets/heal4.mp4" data-note="Клиентка показывает, как выглядит оттенок на третий день." aria-label="День 3, видео 4 из 5, 0:07"><span><img loading="lazy" alt="" src="assets/heal4.webp"><i aria-hidden="true">▶</i></span><b>День 3</b><small>0:07</small></button><button data-src="assets/heal5.mp4" data-note="Свежий оттенок сменился более мягким. Так выглядят губы на четвёртый день." aria-label="День 4, видео 5 из 5, 0:07"><span><img loading="lazy" alt="" src="assets/heal5.webp"><i aria-hidden="true">▶</i></span><b>День 4</b><small>0:07</small></button></div>
+ <div class="moments"><button data-src="assets/heal1.mp4" data-note="На первом видео клиентка показывает губы после процедуры." aria-label="День 1, видео 1 из 4, 0:07"><span><img loading="lazy" alt="" src="assets/heal1.webp"><i aria-hidden="true">▶</i></span><b>День 1</b><small>0:07</small></button><button data-src="assets/heal-day2.mp4" data-note="Клиентка показывает губы в дороге и дома. Она рассказывает о самочувствии и о том, как изменился отёк." aria-label="День 2, видео 2 из 4, 0:32"><span><img loading="lazy" alt="" src="assets/heal3.webp"><i aria-hidden="true">▶</i></span><b>День 2</b><small>0:32</small></button><button data-src="assets/heal4.mp4" data-note="Клиентка показывает, как выглядит оттенок на третий день." aria-label="День 3, видео 3 из 4, 0:07"><span><img loading="lazy" alt="" src="assets/heal4.webp"><i aria-hidden="true">▶</i></span><b>День 3</b><small>0:07</small></button><button data-src="assets/heal5.mp4" data-note="Свежий оттенок сменился более мягким. Так выглядят губы на четвёртый день." aria-label="День 4, видео 4 из 4, 0:07"><span><img loading="lazy" alt="" src="assets/heal5.webp"><i aria-hidden="true">▶</i></span><b>День 4</b><small>0:07</small></button></div>
  <div class="care"><p><b>Можно ли идти по делам?</b> Клиентка чувствовала себя комфортно уже на второй день. У каждого заживление проходит по‑своему. Учитывайте своё самочувствие и рекомендации по уходу.</p><button class="button outline" data-book="s1">Обсудить с Марией<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
  </div></section>
  <dialog id="diaryPlayer" aria-labelledby="dayTitle"><h3 id="dayTitle"></h3><video controls playsinline preload="none"></video><p id="dayNote" aria-live="polite"></p><div class="head"><button class="text" data-day="-1">← Назад</button><span></span><button class="text" data-day="1">Далее →</button></div></dialog>
