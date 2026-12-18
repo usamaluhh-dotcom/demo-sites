@@ -339,21 +339,20 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
 @media(max-width:359px) and (min-height:790px){#about{padding-top:clamp(62px,100svh - 744px,126px)}}
 
 
-#arrival{position:fixed;inset:0;overflow:hidden;z-index:30;isolation:isolate;background:radial-gradient(ellipse at 49% 39%,#8d0914,transparent 62%),linear-gradient(133deg,#490107,#6e000c 55%,#450009)}
+#arrival{position:fixed;inset:0;overflow:hidden;z-index:30;isolation:isolate;background:#fff}
 #arrival .orb{position:absolute;left:50%;top:39%;width:min(68vw,36vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;color:#fff9ed}
 #arrival .cameo{position:absolute;left:20%;top:9%;width:60%;aspect-ratio:1}
 #arrival svg{display:block;width:100%;height:100%;fill:none;stroke:none;overflow:visible}
-#arrival .portrait{--metal:url(#introGold)}
-#arrival .line{stroke:var(--metal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#arrival .signature{position:absolute;left:50%;top:54%;transform:translateX(-50%);font-size:min(9.4vw,8.8vh);font-weight:390;line-height:1.2;letter-spacing:-.038em;color:#fff6e9;text-align:center;white-space:nowrap}
+#arrival .line{stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#arrival .signature{position:absolute;left:50%;top:54%;transform:translateX(-50%);font-size:min(9.4vw,8.8vh);font-weight:390;line-height:1.2;letter-spacing:-.038em;color:var(--ink);text-align:center;white-space:nowrap}
 #arrival .signature div{overflow:hidden;padding:0 .09em .04em}
 #arrival .signature span{display:block;animation:unveil .74s .05s cubic-bezier(.18,.82,.18,1) both}
-#arrival small{display:block;color:#f6d6ae;font-size:clamp(10px,1.5vh,15px);letter-spacing:.27em;text-transform:uppercase;margin-top:1em;padding-left:.27em;animation:inkFlow .65s .29s both}
+#arrival small{display:block;color:var(--muted);font-size:clamp(10px,1.5vh,15px);letter-spacing:.27em;text-transform:uppercase;margin-top:1em;padding-left:.27em;animation:inkFlow .65s .29s both}
 #arrival .line{stroke-width:1.35;stroke-dasharray:1;animation:goldStroke .86s cubic-bezier(.27,.52,.32,1) both;transition:stroke-width .48s .1s}
 #arrival .lock{animation-delay:.09s}
 #arrival .neck{animation-duration:.56s;animation-delay:.37s}
 #arrival.leaving .signature{opacity:0;transition:opacity .18s}
-#arrival.leaving{pointer-events:none;overflow:visible;box-shadow:0 0 0 100vmax #600008}
+#arrival.leaving{pointer-events:none;overflow:visible;box-shadow:0 0 0 100vmax #fff}
 @keyframes inkFlow{from{opacity:0}to{opacity:1}}
 @keyframes goldStroke{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes unveil{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
@@ -520,7 +519,6 @@ body:not(.school):not(:has(#arrival:not([hidden]))) #reserve.expanded{width:var(
 <div id="arrival" hidden aria-hidden="true">
  <div class="orb"><span class="cameo" aria-hidden="true">
  <svg class="portrait" viewBox="510 395 128 120">
-  <defs><linearGradient id="introGold" x2=".86" y2=".6"><stop stop-color="#e9be79"/><stop offset=".38" stop-color="#fff2d4"/><stop offset=".67" stop-color="#f6cf96"/><stop offset="1" stop-color="#ffedbd"/></linearGradient></defs>
   <path class="line ring" pathLength="1" d="M527 475 A55 55 0 1 1 532 485"/>
   <path class="line lock" pathLength="1" d="M514 483 C546 484 551 451 571 410 Q578 397 576 413 L566 477 Q565 485 570 475 L588 425 L584 477"/>
   <path class="line neck" pathLength="1" d="M630 457 C607 457 575 456 575 475 C575 487 599 481 598 472 M623 457 C603 462 602 501 580 501 C570 501 566 493 571 492 M596 480 L613 478 M616 474 L609 484"/>
@@ -536,7 +534,7 @@ body:not(.school):not(:has(#arrival:not([hidden]))) #reserve.expanded{width:var(
  const intro=document.getElementById('arrival')
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  try{
-  const key='mf:arrival26'
+  const key='mf:arrival28'
   if(sessionStorage.getItem(key))return
   sessionStorage.setItem(key,'shown')
  }catch{}
