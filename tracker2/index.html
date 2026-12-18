@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Трекер² — трекер привычек для трекера привычек</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8fd;color:#201d37;font:16px "Segoe UI",Arial,sans-serif}main{width:min(1050px,92%);margin:auto;padding-bottom:30px}button{font:inherit;font-weight:600;cursor:pointer;border:0;color:inherit;background:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.17s}button:hover:enabled{transform:translateY(-2px);filter:brightness(.96)}button:active:enabled{transform:scale(.96)}button:disabled{cursor:default;opacity:.48}svg{width:23px;height:23px;flex:none}header,nav,.stat,.logo,.date{display:flex;align-items:center}header,nav{justify-content:space-between}header{height:94px}.logo{font-size:27px;font-weight:800;letter-spacing:-1.2px;gap:12px}.logo svg{width:44px;height:44px}header button,nav button{background:white;border:1px solid #e7e6f1;border-radius:14px;height:44px;min-width:44px}header button{padding:0 16px;font-size:15px}
+section{position:relative;isolation:isolate;background:linear-gradient(109deg,#eeeaff,#e7dfff 54%,#c3b1ff);border-radius:32px;padding:44px 5%;overflow:hidden}.date{font-weight:600;color:#63587e;gap:9px}.date svg{width:20px;color:#704de7}h1{font-size:clamp(34px,4.15vw,53px);line-height:1.08;letter-spacing:-.055em;margin:20px 0 32px}h1 span{color:#7047e8}.cta{font-size:18px;background:#7045eb;color:white;box-shadow:0 5px 0 #502ac1,0 12px 24px #5e31dc32;border-radius:16px;padding:0 25px;min-height:57px}.art{position:absolute;right:0;bottom:0;width:46%;height:100%;z-index:-1}.jump{animation:jump .43s ease}@keyframes jump{45%{transform:translateY(-16px) rotate(3deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0}.stat,article,dialog{border:1px solid #eae9f3;background:white;border-radius:23px;box-shadow:0 4px 12px #473d7e04}.stat{gap:18px;padding:22px 7%;font-size:15px;color:#6f6b84;font-weight:500}.stat svg{width:58px;height:58px;padding:12px;border-radius:18px}.stat b{display:block;color:#242039;font-size:28px;line-height:1.25;margin-top:3px}article{padding:22px 30px 28px}h2{font-size:22px;letter-spacing:-.6px;margin:0}nav div{display:flex;align-items:center;gap:6px}#range{font-size:15px;min-width:136px}#week{display:grid;grid-template-columns:repeat(7,1fr);gap:11px;margin-top:18px}#week button{border-radius:17px;background:#f7f7fc;flex-direction:column;min-width:0;padding:14px 0;color:#68657b;font-size:15px;border:2px solid transparent}#week .today{background:#f0ebff;color:#7045eb;border-color:#885ffc}#week .done{background:#eeeaff;color:#7045eb}i{display:grid;place-items:center;width:32px;height:32px;border:2px dashed #d4d1e4;border-radius:50%;font-style:normal;font-size:13px}.today i{border-color:#956afa}.done i{background:#734cea;color:white;border:none}dialog{width:min(390px,90%);padding:26px;color:inherit}dialog::backdrop{background:#19102d66;backdrop-filter:blur(5px)}dialog p{line-height:1.6;color:#655f7b}dialog button{border-radius:12px;padding:12px;background:#efeaff;color:#6032cf}#close{float:right;padding:0;width:36px;height:36px;font-size:22px}#undo{margin-left:8px;color:#5837b8;min-height:44px}[hidden]{display:none!important}#warning{color:#b03232}
+@media(max-width:850px){.stat{gap:10px;font-size:13px}.stat svg{width:43px;height:43px;padding:8px;border-radius:14px}.stats{gap:9px}section{padding:34px 4%}h1{font-size:4.2vw}.cta{font-size:16px;padding:0 15px}}
+@media(max-width:680px){main{width:94%}header{height:74px;padding:0 5px}.logo{font-size:22px;gap:7px}.logo svg{width:36px;height:36px}header button{font-size:13px;padding:0 10px;gap:6px}section{text-align:center;padding:22px 0 25px;border-radius:24px}.date{justify-content:center;font-size:14px}h1{font-size:min(7.95vw,36px);margin:12px 0 0}.art{position:static;display:block;width:100%;height:180px;margin:2px auto 6px}.cta{min-height:50px}#undo{font-size:13px;margin-left:2px}.stat{padding:12px 0;flex-direction:column;text-align:center;gap:5px;font-size:clamp(10px,2.85vw,13px);border-radius:16px}.stat b{font-size:21px}.stat svg{width:37px;height:37px}.stats{margin:12px 0;gap:6px}article{padding:10px 7px 15px;border-radius:18px}h2{font-size:18px}nav h2{margin-left:6px}nav div{gap:0}#range{min-width:95px;font-size:12px}nav button{border:none;padding:0 4px}#week{gap:1px;margin-top:8px}#week button{font-size:12px;gap:6px;border-radius:11px;padding:9px 0}i{width:26px;height:26px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<header><div class="logo"><svg viewBox="0 0 44 44"><rect x="1" y="4" width="37" height="37" rx="11" fill="#b6a1ff" transform="rotate(-10 20 20)"/><rect x="6" y="1" width="37" height="37" rx="11" fill="#7045eb"/><path d="m15 20 6 6 12-13" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Трекер²</div><button id="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 9q0-3 3-3c4 0 4 4 1 5q-1 0-1 3m0 2v2"/></svg>Как это работает?</button></header>
+<p id="warning" hidden>Браузер заблокировал сохранение. Отметки останутся только до перезагрузки.</p>
+<section><div class="date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><span id="date"></span></div>
+<h1>Трекер привычек<br><span>для трекера привычек</span></h1>
+<svg class="art" viewBox="0 0 460 340" aria-hidden="true">
+<defs>
+<linearGradient id="body" x2=".4" y2="1"><stop stop-color="#a78aff"/><stop offset="1" stop-color="#7950ef"/></linearGradient>
+<g id="buddy" stroke="#30204f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M98 199l-9 48m81-48 13 48" stroke-width="14"/>
+<path d="M101 235q-12-6-24 1-28-2-29 21 1 7 58 2zm70 0q12-6 24 1 28-2 29 21-1 7-58 2z" fill="white"/>
+<rect x="38" y="15" width="201" height="202" rx="53" fill="#5230bb"/>
+<rect x="26" y="7" width="201" height="202" rx="53" fill="url(#body)"/>
+<path d="M42 62q2-39 42-40h26m15 0h5" fill="none" stroke="#cdbaff" stroke-width="8"/>
+<g fill="#30204f" stroke="none"><ellipse cx="85" cy="89" rx="10" ry="17"/><ellipse cx="164" cy="89" rx="10" ry="17"/></g>
+<path d="M106 107q19 25 37 0" fill="none"/>
+<path d="M58 112h17m100 0h17" stroke="#ffa7ca" stroke-width="12"/>
+<path d="M36 145Q-4 153 5 100m223 44q39 19 31 45" fill="none" stroke-width="14"/>
+<path d="M-7 109q-27-23-14-30-14-22 3-20-3-18 12-11 10-12 16 14 19-16 17 4l-8 36z" fill="white"/>
+<rect x="-12" y="96" width="36" height="17" rx="8" fill="white" transform="rotate(-10 6 104)"/>
+</g>
+<g id="star"><path d="M0-23Q4-3 20 0 4 4 0 23-4 4-20 0-4-3 0-23" fill="#ffdc62" stroke="#372556" stroke-width="3.3" stroke-linejoin="round"/></g>
+<g id="tile"><rect x="-24" y="-24" width="48" height="48" rx="14" fill="white"/><path d="m-11 0 8 8L12-9" fill="none" stroke="#8559ed" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<ellipse cx="234" cy="302" rx="156" ry="15" fill="#7351ca" opacity=".2"/>
+<use href="#tile" transform="translate(58 158) rotate(-17)"/><use href="#tile" transform="translate(383 78) rotate(17) scale(1.17)"/>
+<use href="#star" transform="translate(104 54)"/><use href="#star" transform="translate(393 211) scale(.85)"/><use href="#star" transform="translate(61 254) scale(.65)"/>
+<path d="m335 40 8-17m4 27 18-10M85 222l-15-7" stroke="#8462d9" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(98 41)"><use href="#buddy"/>
+<g transform="translate(133 116) rotate(9 60 65) scale(.48)"><use href="#buddy" style="stroke-width:9"/>
+<g transform="translate(133 116) scale(.48)"><use href="#buddy"/><use href="#tile" transform="translate(182 170) scale(1.6)"/></g></g>
+<path d="M256 169c-23-16-27 0-19 9-20 2-12 16-6 17-7 18 20 20 32 0q8-17-7-26" fill="white" stroke="#30204f" stroke-width="5"/>
+</g></svg>
+<button class="cta" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span id="action">Я заполнил трекер</span></button><button hidden id="undo">Отменить</button></section>
+<div class="stats" aria-live="polite">
+<div class="stat"><svg style="background:#fff0de" viewBox="0 0 32 32"><path fill="#ff8337" d="M14 1Q30 12 27 23C23 35 4 32 4 19q0-5 5-10 0 6 3 6 5-7 2-14"/><path fill="#ffd667" d="M17 15Q5 27 16 30q11-2 1-15"/></svg><div>Текущая серия<b id="streak"></b></div></div>
+<div class="stat"><svg style="background:#efe9ff" viewBox="0 0 32 32"><path d="M16 16C-1-9-1 41 16 16S33 41 16 16" stroke="#8054f4" stroke-width="4" fill="none"/></svg><div>Глубина сегодня<b id="depth"></b></div></div>
+<div class="stat"><svg style="background:#dcf8f0" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#24bb92"/><path d="m9 16 5 5 9-10" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Всего отметок<b id="total"></b></div></div></div>
+<article><nav><h2>История</h2><div><button id="prev" aria-label="Прошлая неделя">❮</button><button id="range" title="Вернуться к текущей неделе"></button><button id="next" aria-label="Следующая неделя">❯</button></div></nav><div id="week"></div></article>
+</main>
+<dialog id="modal"><button id="close" aria-label="Закрыть">×</button><h2 id="title"></h2><p id="info"></p><div id="edit"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),key='habitSquared-v1',fmt=(d,opt)=>d.toLocaleDateString('ru-RU',opt),id=d=>fmt(d,{year:'numeric',month:'2-digit',day:'2-digit'}),shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),cap=s=>s[0].toUpperCase()+s.slice(1)
+let logs={},offset=0,today
+function load(){try{logs=JSON.parse(localStorage.getItem(key)||'{}')}catch{$('warning').hidden=false}}
+function change(day,delta){
+ load();const k=id(day);logs[k]=Math.max(0,(logs[k]||0)+delta)
+ if(!logs[k])delete logs[k]
+ try{localStorage.setItem(key,JSON.stringify(logs))}catch{$('warning').hidden=false}
+ render()
+}
+function render(){
+ today=new Date()
+ const n=logs[id(today)]||0
+ $('date').textContent=cap(fmt(today,{weekday:'long',day:'numeric',month:'long'}))
+ $('action').textContent=['Я заполнил трекер','Отметить, что отметил','Да, я отметил отметку'][n]||'Ещё глубже!'
+ $('undo').hidden=!n
+ $('depth').textContent=n
+ $('total').textContent=Object.values(logs).reduce((a,b)=>a+b,0)
+ let s=0
+ while(logs[id(shift(today,-s-(n?0:1)))])s++
+ $('streak').textContent=s+' '+new Intl.PluralRules('ru').select(s).replace('many','дней').replace('one','день').replace('few','дня')
+ const start=shift(today,offset*7-(today.getDay()+6)%7),end=shift(start,6),short=d=>fmt(d,{day:'numeric',month:'short'}).replace('.','')
+ $('range').textContent=(start.getMonth()==end.getMonth()?start.getDate():short(start))+' – '+short(end)+(offset?' '+end.getFullYear():'')
+ $('next').disabled=!offset
+ $('week').replaceChildren()
+ for(let j=0;j<7;j++){
+ const d=shift(start,j),cur=id(d)==id(today),v=logs[id(d)]||0,b=document.createElement('button')
+ b.disabled=!cur&&d>today;b.className=(cur?'today ':'')+(v?'done':'')
+ b.innerHTML='<span>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][j]+' '+d.getDate()+'</span><i>'+(v===1?'✓':v||'')+'</i>'
+ b.onclick=()=>details(d);$('week').append(b)
+ }
+}
+function show(t,p){$('title').textContent=t;$('info').textContent=p;$('edit').replaceChildren();$('modal').showModal()}
+function details(d){
+ show(fmt(d,{day:'numeric',month:'long',year:'numeric'}),'Глубина рекурсии — '+(logs[id(d)]||0))
+ for(const z of [1,-1]){
+ const b=document.createElement('button');b.textContent=z>0?'Отметить':'Убрать отметку';b.disabled=z<0&&!logs[id(d)]
+ b.onclick=()=>{change(d,z);$('modal').close()};$('edit').append(b)
+ }
+}
+$('go').onclick=()=>{change(new Date(),1);const a=document.querySelector('.art');a.classList.remove('jump');void a.getBoundingClientRect();a.classList.add('jump')}
+$('undo').onclick=()=>change(new Date(),-1)
+$('help').onclick=()=>show('Трекер²','Заполнил трекер привычек? Поставь галочку здесь. Теперь ты заполнил ещё один трекер. Это тоже можно отметить. И так до бесконечности. Первая отметка засчитывает день, остальные увеличивают глубину рекурсии. Нажми на день в истории, чтобы изменить отметки. Всё хранится в этом браузере.')
+$('close').onclick=()=>$('modal').close()
+$('prev').onclick=()=>{offset--;render()};$('next').onclick=()=>{offset=Math.min(0,offset+1);render()};$('range').onclick=()=>{offset=0;render()}
+window.onstorage=()=>{load();render()};window.onfocus=render;setInterval(()=>{if(id(today)!=id(new Date()))render()},10000);load();render()
+</script>
+</html>
