@@ -493,6 +493,28 @@ body:not(.school):not(:has(#arrival:not([hidden]))) #reserve.expanded{width:var(
  .rate summary span{text-wrap:balance}
  #about.intro{padding-top:clamp(104px,100svh - 700px,148px)}
 }
+/* 18.12.2026 — монограмма Марии в шапке */
+.header .brand{min-height:44px;gap:10px;flex:none;white-space:nowrap}
+.header .brand-mf{width:48px;height:auto;color:var(--red);stroke-width:3.8}
+.brand-mf .mf-ring{stroke-width:2.25}
+@media(min-width:1111px) and (max-width:1240px){
+ .header{gap:18px}
+ .header .tab-school{gap:15px;font-size:14px}
+}
+@media(max-width:760px){
+ .header .brand{gap:7px}
+ .header .brand-mf{width:41px;stroke-width:4.25}
+ .brand-mf .mf-ring{stroke-width:2.65}
+}
+@media(max-width:459px){
+ .header .brand{font-size:clamp(15px,4.32vw,18px);line-height:1.04}
+ .header .brand-mf{width:clamp(34px,10.4vw,41px)}
+ .header .brand span{white-space:normal;max-width:min-content}
+}
+@media(max-width:350px){
+ .header .brand{font-size:14px;gap:4px}
+ .header .tabs a{padding-inline:6px;font-size:13px}
+}
 </style></head>
 <body>
 <div id="arrival" hidden aria-hidden="true">
@@ -556,7 +578,14 @@ body:not(.school):not(:has(#arrival:not([hidden]))) #reserve.expanded{width:var(
 })()
 </script>
 <div class="demo">Демо-концепт · Неофициальный сайт</div>
-<header><div class="frame header"><a href="#studio" class="brand">Мария Федорова</a><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#graduates">Выпускницы</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav>
+<header><div class="frame header"><a href="#studio" class="brand">
+ <svg class="brand-mf" viewBox="510 395 128 120" aria-hidden="true">
+  <path class="mf-ring" d="M527 475 A55 55 0 1 1 532 485"/>
+  <path d="M514 483 C546 484 551 451 571 410 Q578 397 576 413 L566 477 Q565 485 570 475 L588 425 L584 477"/>
+  <path d="M630 457 C607 457 575 456 575 475 C575 487 599 481 598 472 M623 457 C603 462 602 501 580 501 C570 501 566 493 571 492 M596 480 L613 478 M616 474 L609 484"/>
+ </svg>
+ <span>Мария Федорова</span>
+</a><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#graduates">Выпускницы</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav>
 <a href="https://t.me/Maria_Fedorova_15" class="social" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4q1-1 .9 1l-3 15q-.4 1.6-2 .7L11 16l-2.7 2.6q-.6.5-1 0L8 14 18 6.8q.6-.6-.3-.25L5.8 13.3 2 12q-1.6-.6-.1-1.3Z"/></svg></a>
 <button class="menu" aria-label="Меню" aria-controls="drawer"><i></i><i></i></button></div></header>
 <dialog id="drawer"><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#graduates">Выпускницы</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav><div class="drawer-extra"><a href="#sketch">Примерка по фото</a><a href="#reels">Из наших рилс</a></div><a class="button primary" href="tel:+79379946363">+7 937 994-63-63</a></dialog>
