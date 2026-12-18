@@ -11,9 +11,55 @@ section{position:relative;isolation:isolate;background:linear-gradient(109deg,#e
 @media(max-width:850px){.stat{gap:10px;font-size:13px}.stat svg{width:43px;height:43px;padding:8px;border-radius:14px}.stats{gap:9px}section{padding:34px 4%}h1{font-size:4.2vw}.cta{font-size:16px;padding:0 15px}}
 @media(max-width:680px){main{width:94%}header{height:74px;padding:0 5px}.logo{font-size:22px;gap:7px}.logo svg{width:36px;height:36px}header button{font-size:13px;padding:0 10px;gap:6px}section{text-align:center;padding:22px 0 25px;border-radius:24px}.date{justify-content:center;font-size:14px}h1{font-size:min(7.95vw,36px);margin:12px 0 0}.art{position:static;display:block;width:100%;height:180px;margin:2px auto 6px}.cta{min-height:50px}#undo{font-size:13px;margin-left:2px}.stat{padding:12px 0;flex-direction:column;text-align:center;gap:5px;font-size:clamp(10px,2.85vw,13px);border-radius:16px}.stat b{font-size:21px}.stat svg{width:37px;height:37px}.stats{margin:12px 0;gap:6px}article{padding:10px 7px 15px;border-radius:18px}h2{font-size:18px}nav h2{margin-left:6px}nav div{gap:0}#range{min-width:95px;font-size:12px}nav button{border:none;padding:0 4px}#week{gap:1px;margin-top:8px}#week button{font-size:12px;gap:6px;border-radius:11px;padding:9px 0}i{width:26px;height:26px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 19.12.2026 — Радар закладок */
+.tools{display:flex;gap:10px}
+#radarOpen{background:#302551;color:white;border-color:transparent}
+#radarOpen svg{color:#75f4ce}
+#radar{width:min(460px,95%);padding:22px;max-height:94dvh;overflow:auto;background:radial-gradient(ellipse at 50% 31%,#243956,transparent 60%),#19182f;color:#fff;border:1px solid #585272;box-shadow:0 20px 80px #21124355;text-align:center;scrollbar-width:thin}
+#radar::backdrop{background:#1c153f80;backdrop-filter:blur(6px)}
+#radar{max-width:96vw}
+.scope{overflow:clip}
+#radar button{color:inherit;background:#ffffff0e;padding:0;min-width:44px;height:44px}
+#radar button:hover{background-color:#ffffff1c}
+#radar :focus-visible{outline:2px solid #8bfad6;outline-offset:2px}
+.radarHead,.signal,.addUrl{display:flex;align-items:center;gap:8px}
+.radarHead h2{flex:1;text-align:left}
+#radarClose{font-size:24px}
+.scope{position:relative;margin:10px auto;width:min(94%,42dvh,326px);min-width:min(260px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1b3441 0%,#17263d 65%,#20253e 66%,#10172a 71%);box-shadow:0 0 35px #56f1cf13,inset 0 0 1px 1px #80ffe146}
+.scope>svg,.sweep,#signals{position:absolute;inset:0;width:100%;height:100%}
+.sweep{inset:4%;width:92%;height:92%;border-radius:50%;background:conic-gradient(from 32deg,transparent 283deg,#45ffd015 313deg,#5efbd34f 350deg,#77ffda80 359deg,#96ffe4 359.3deg);animation:scan 5s linear infinite}
+@keyframes scan{to{transform:rotate(360deg)}}
+#signals .blip{position:absolute;translate:-50% -50%;border-radius:50%;background:transparent;color:#c4b6ff}
+.blip svg{width:26px;height:26px;filter:drop-shadow(0 0 6px #ae8bff99)}
+#signals .blip[aria-pressed=true]{color:#7affd5;border:1px solid currentColor;background:#153a40;box-shadow:0 0 15px #45ffc85c}
+.blip[aria-pressed=true] svg{filter:drop-shadow(0 0 4px #4affcb77)}
+.blip[aria-pressed=true]::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid;animation:ping 2s ease-out infinite}
+@keyframes ping{to{transform:scale(1.65);opacity:0}}
+#radar p{font-size:14px;color:#c0c4db;margin:6px 0 14px;line-height:1.4}
+.signal{padding:8px;background:#0f102776;border-radius:16px}
+.signal>div{flex:1;min-width:0}
+#signalCount{color:#83f8d6;display:block;font:12px Consolas,monospace;letter-spacing:.08em}
+#bookmarkLink{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:white;font-weight:600;text-underline-offset:4px;line-height:30px}
+#radar #bookmarkRemove{background:transparent;color:#e5bdd0}
+.addUrl{margin-top:12px}
+#bookmarkUrl{flex:1;min-width:0;background:#ffffff08;border:1px solid #ffffff38;border-radius:12px;height:46px;padding:0 12px;color:white;font:inherit}
+#bookmarkUrl::placeholder{color:#bab8d0}
+#radar #bookmarkAdd{background:#7af5d2;color:#102d32;padding:0 14px;height:46px}
+#radar #radarError{color:#ffbdcc;margin:8px 0 0}
+#radar #radarError:empty{display:none}
+@media(max-width:680px){
+ .tools{gap:6px}#help{width:44px}#help span{display:none}
+ #radar{padding:14px}#radar h2{font-size:21px}
+ .signal{gap:4px;padding:6px}#radar #bookmarkAdd{padding:0 10px}
+ #bookmarkLink{font-size:14px}#bookmarkLink[href^="#"]{white-space:normal;line-height:18px;margin-top:4px}
+}
+@media(max-width:365px){#radarOpen{font-size:12px;padding:0 6px}#radarOpen svg{display:none}}
 </style>
 <main>
-<header><div class="logo"><svg viewBox="0 0 44 44"><rect x="1" y="4" width="37" height="37" rx="11" fill="#b6a1ff" transform="rotate(-10 20 20)"/><rect x="6" y="1" width="37" height="37" rx="11" fill="#7045eb"/><path d="m15 20 6 6 12-13" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Трекер²</div><button id="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 9q0-3 3-3c4 0 4 4 1 5q-1 0-1 3m0 2v2"/></svg>Как это работает?</button></header>
+<header><div class="logo"><svg viewBox="0 0 44 44"><rect x="1" y="4" width="37" height="37" rx="11" fill="#b6a1ff" transform="rotate(-10 20 20)"/><rect x="6" y="1" width="37" height="37" rx="11" fill="#7045eb"/><path d="m15 20 6 6 12-13" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Трекер²</div>
+<div class="tools">
+<button id="radarOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M18 12a6 6 0 1 1-6-6m0 6 7-7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Радар закладок</button>
+<button id="help" aria-label="Как это работает?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 9q0-3 3-3c4 0 4 4 1 5q-1 0-1 3m0 2v2"/></svg><span>Как это работает?</span></button></div></header>
 <p id="warning" hidden>Браузер заблокировал сохранение. Отметки останутся только до перезагрузки.</p>
 <section><div class="date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><span id="date"></span></div>
 <h1>Трекер привычек<br><span>для трекера привычек</span></h1>
@@ -53,6 +99,32 @@ section{position:relative;isolation:isolate;background:linear-gradient(109deg,#e
 <article><nav><h2>История</h2><div><button id="prev" aria-label="Прошлая неделя">❮</button><button id="range" title="Вернуться к текущей неделе"></button><button id="next" aria-label="Следующая неделя">❯</button></div></nav><div id="week"></div></article>
 </main>
 <dialog id="modal"><button id="close" aria-label="Закрыть">×</button><h2 id="title"></h2><p id="info"></p><div id="edit"></div></dialog>
+<dialog id="radar" aria-labelledby="radarTitle">
+ <div class="radarHead"><h2 id="radarTitle">Радар закладок</h2><button id="radarClose" aria-label="Закрыть радар">×</button></div>
+ <div class="scope">
+  <svg viewBox="0 0 320 320" fill="none" stroke="#86f9df" aria-hidden="true">
+   <circle cx="160" cy="160" r="152" stroke-width="6" stroke-dasharray="1 6.96" opacity=".5"/>
+   <circle cx="160" cy="160" r="147" opacity=".46"/>
+   <g opacity=".27"><circle cx="160" cy="160" r="110"/><circle cx="160" cy="160" r="74"/><circle cx="160" cy="160" r="37"/>
+   <path d="M160 13v294M13 160h294M56 56l208 208M56 264 264 56" stroke-dasharray="4 4"/></g>
+   <path d="M160 2v14m0 288v14M2 160h14m288 0h14" stroke-width="2"/>
+   <circle cx="160" cy="160" r="5" fill="#82ffda"/>
+  </svg>
+  <div class="sweep"></div><div id="signals"></div>
+ </div>
+ <p id="radarHint">Выбери метку и нажми на ссылку</p>
+ <div class="signal" id="signalBar">
+  <button id="signalPrev" aria-label="Предыдущая закладка">❮</button>
+  <div aria-live="polite"><span id="signalCount"></span><a id="bookmarkLink" target="_blank" rel="noopener noreferrer"></a></div>
+  <button id="signalNext" aria-label="Следующая закладка">❯</button>
+  <button id="bookmarkRemove" aria-label="Удалить закладку" title="Удалить закладку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-12 0V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+ </div>
+ <form class="addUrl" id="bookmarkForm">
+  <input id="bookmarkUrl" type="text" inputmode="url" aria-label="Ссылка для закладки" placeholder="Вставь ссылку" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" required>
+  <button id="bookmarkAdd">+ Добавить</button>
+ </form>
+ <p id="radarError" role="alert"></p>
+</dialog>
 <script>
 const $=id=>document.getElementById(id),key='habitSquared-v1',fmt=(d,opt)=>d.toLocaleDateString('ru-RU',opt),id=d=>fmt(d,{year:'numeric',month:'2-digit',day:'2-digit'}),shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),cap=s=>s[0].toUpperCase()+s.slice(1)
 let logs={},offset=0,today
@@ -99,5 +171,106 @@ $('help').onclick=()=>show('Трекер²','Заполнил трекер пр�
 $('close').onclick=()=>$('modal').close()
 $('prev').onclick=()=>{offset--;render()};$('next').onclick=()=>{offset=Math.min(0,offset+1);render()};$('range').onclick=()=>{offset=0;render()}
 window.onstorage=()=>{load();render()};window.onfocus=render;setInterval(()=>{if(id(today)!=id(new Date()))render()},10000);load();render()
+const bookmarkKey='habitSquared-bookmarks-v1'
+const presets=new Map([['#radar','Закладка на сам радар'],['#go','Та самая галочка'],['#week','История галочек']])
+let bookmarks=[...presets.keys()],selected=0
+function safeLink(input){
+ const value=input.trim()
+ if(!value||/[\s\\]/.test(value))return
+ try{
+  const explicit=/^https?:\/\//i.test(value)
+  const url=new URL(explicit?value:'https://'+value)
+  if(!['http:','https:'].includes(url.protocol)||url.username||url.password)return
+  if(!explicit&&!url.hostname.includes('.'))return
+  return url.href
+ }catch{}
+}
+function loadBookmarks(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(bookmarkKey))
+  if(Array.isArray(saved))bookmarks=saved.filter(s=>typeof s==='string'&&(presets.has(s)||safeLink(s)===s))
+ }catch{}
+}
+function saveBookmarks(){
+ try{localStorage.setItem(bookmarkKey,JSON.stringify(bookmarks))}
+ catch{$('radarError').textContent='Не удалось сохранить закладки в этом браузере.'}
+}
+// Four inner and eight outer positions, interleaved to keep the first few signals apart.
+const slots=[[315,21],[202.5,36],[112.5,36],[225,21],[22.5,36],[157.5,36],[45,21],[247.5,36],[337.5,36],[135,21],[67.5,36],[292.5,36]]
+function tune(index){
+ const count=bookmarks.length
+ selected=count?(index+count)%count:0
+ const link=$('bookmarkLink'),value=bookmarks[selected]
+ $('signalBar').hidden=!count
+ $('signalPrev').disabled=$('signalNext').disabled=count<2
+ $('radarHint').textContent=count?'Выбери метку и нажми на ссылку':'На радаре пусто. Добавь первую ссылку!'
+ $('signalCount').textContent='СИГНАЛ '+(selected+1)+' / '+count
+ if(value){
+  link.href=value
+  link.target=presets.has(value)&&value!=='#radar'?'_self':'_blank'
+  link.textContent=(presets.get(value)||value.replace(/^https?:\/\//,'').replace(/\/$/,''))+(link.target==='_blank'?' ↗':' →')
+  link.title=link.href
+ }else{link.removeAttribute('href');link.textContent=''}
+ const start=Math.floor(selected/slots.length)*slots.length
+ const signals=$('signals')
+ if(signals.dataset.start!==String(start)){
+  signals.replaceChildren()
+  signals.dataset.start=start
+  bookmarks.slice(start,start+slots.length).forEach((url,i)=>{
+   const [degrees,r]=slots[i],a=degrees*Math.PI/180
+   const b=document.createElement('button')
+   b.className='blip'
+   b.style.left=50+Math.cos(a)*r+'%'
+   b.style.top=50+Math.sin(a)*r+'%'
+   b.title=presets.get(url)||url
+   b.setAttribute('aria-label',b.title)
+   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-5-7 5Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 7h6" stroke="#203248" stroke-width="2" stroke-linecap="round"/></svg>'
+   b.onclick=()=>tune(start+i)
+   signals.append(b)
+  })
+ }
+ Array.from(signals.children).forEach((b,i)=>b.setAttribute('aria-pressed',start+i===selected))
+}
+function refreshSignals(index){
+ delete $('signals').dataset.start
+ tune(index)
+}
+function openRadar(){
+ loadBookmarks()
+ $('radarError').textContent=''
+ refreshSignals(Math.min(selected,bookmarks.length-1))
+ $('radar').showModal()
+}
+$('radarOpen').onclick=openRadar
+$('radarClose').onclick=()=>$('radar').close()
+$('bookmarkLink').onclick=()=>{if($('bookmarkLink').target==='_self')$('radar').close()}
+$('signalPrev').onclick=()=>tune(selected-1)
+$('signalNext').onclick=()=>tune(selected+1)
+$('bookmarkUrl').oninput=()=>{$('radarError').textContent=''}
+$('bookmarkForm').onsubmit=e=>{
+ e.preventDefault()
+ const field=$('bookmarkUrl'),url=safeLink(field.value)
+ if(!url){$('radarError').textContent='Введи адрес сайта, например https://example.com';field.focus();return}
+ $('radarError').textContent=''
+ const existing=bookmarks.indexOf(url)
+ if(existing>=0)tune(existing)
+ else{bookmarks.unshift(url);saveBookmarks();refreshSignals(0)}
+ field.value=''
+ field.blur()
+}
+$('bookmarkRemove').onclick=()=>{
+ $('radarError').textContent=''
+ bookmarks.splice(selected,1)
+ saveBookmarks()
+ refreshSignals(Math.min(selected,bookmarks.length-1))
+}
+window.addEventListener('storage',e=>{
+ if(e.key===bookmarkKey&&$('radar').open){
+  const current=bookmarks[selected]
+  loadBookmarks()
+  refreshSignals(Math.max(0,bookmarks.indexOf(current)))
+ }
+})
+if(location.hash==='#radar')openRadar()
 </script>
 </html>
