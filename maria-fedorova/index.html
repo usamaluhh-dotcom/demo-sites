@@ -327,85 +327,45 @@ header{background:rgba(245,244,242,.96)}
 @media(max-width:760px) and (min-height:800px){
  #school #base{margin-top:clamp(var(--gap,68px),100svh - 732px,128px)}
 }
-/* 17.12.2026 — заставка и кнопка записи */
-#reserve{
- --diameter:102px;position:fixed;z-index:6;right:max(26px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom,0px));
- width:var(--diameter);height:var(--diameter);padding:0;isolation:isolate;border-radius:50%;color:#fff9ed;
- background:linear-gradient(130deg,#b77b41,#ffe9b9 21%,#bf8952 45%,#f2d7a8 71%,#a26d3c);
- box-shadow:0 7px 20px #45000c38,0 2px 5px #48050c24;transition:transform .32s,box-shadow .32s
-}
-#reserve>*{position:absolute;pointer-events:none}
-body:has(dialog[open],#arrival:not([hidden])) #reserve{visibility:hidden}
+/* 18.12.2026 — заставка */
 html{scroll-padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
 @media(max-width:760px){
- #reserve{--diameter:clamp(78px,21vw,86px);right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
  #studio .main-photo{max-height:max(238px,calc(100svh - 510px - env(safe-area-inset-bottom,0px)))}
  .header .brand{font-size:clamp(15px,4.65vw,20px);line-height:1.02;max-width:none}
 }
-@media(prefers-reduced-motion:reduce){#reserve{transition:none;transform:none}}
 @media(max-width:760px) and (max-height:750px){#studio .film-titles>div{right:24%}#studio .film-titles span{font-size:11px}}
 
 @media(max-width:359px) and (min-height:790px){#about{padding-top:clamp(62px,100svh - 744px,126px)}}
 
 
-/* 17.12.2026 — контур и жемчужная серьга */
 #arrival{position:fixed;inset:0;overflow:hidden;z-index:30;isolation:isolate;background:radial-gradient(ellipse at 49% 39%,#8d0914,transparent 62%),linear-gradient(133deg,#490107,#6e000c 55%,#450009)}
 #arrival .orb{position:absolute;left:50%;top:39%;width:min(68vw,36vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;color:#fff9ed}
-#arrival .orb:before,#reserve:before{content:'';position:absolute;inset:var(--cameo-rim,1.5px);border-radius:50%;background:radial-gradient(ellipse at 32% 17%,#940d19,transparent 65%),linear-gradient(145deg,#78000b,#500008 78%,#72010b)}
-#arrival .orb:after{content:'';position:absolute;inset:0;border-radius:50%;padding:var(--cameo-rim,1.5px);background:linear-gradient(130deg,#b77b41,#ffe9b9 21%,#bf8952 45%,#f2d7a8 71%,#a26d3c);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
-:is(#reserve,#arrival) .cameo{position:absolute;left:20%;top:9%;width:60%;aspect-ratio:1}
-:is(#reserve,#arrival) svg{display:block;width:100%;height:100%;fill:none;stroke:none;overflow:visible}
-:is(#reserve,#arrival) .portrait{--metal:url(#gold24)}
+#arrival .cameo{position:absolute;left:20%;top:9%;width:60%;aspect-ratio:1}
+#arrival svg{display:block;width:100%;height:100%;fill:none;stroke:none;overflow:visible}
 #arrival .portrait{--metal:url(#introGold)}
-:is(#reserve,#arrival) .line{stroke:var(--metal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-:is(#reserve,#arrival) .brow{fill:var(--metal)}
-:is(#reserve,#arrival) .lash{stroke-width:1.6}
-:is(#reserve,#arrival) .pearl{position:absolute;left:67%;top:60%;width:11.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff 9%,#fff6e7 22%,#eed9bd 43%,#b68d76 65%,#fff8dd 85%);box-shadow:0 1px 3px #4300088c}
-:is(#reserve,#arrival) .legend{position:absolute;inset:0}
-:is(#reserve,#arrival) text{font:520 15.1px body,Arial,sans-serif;letter-spacing:.095em}
+#arrival .line{stroke:var(--metal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #arrival .signature{position:absolute;left:50%;top:54%;transform:translateX(-50%);font-size:min(9.4vw,8.8vh);font-weight:390;line-height:1.2;letter-spacing:-.038em;color:#fff6e9;text-align:center;white-space:nowrap}
 #arrival .signature div{overflow:hidden;padding:0 .09em .04em}
 #arrival .signature span{display:block;animation:unveil .74s .05s cubic-bezier(.18,.82,.18,1) both}
 #arrival small{display:block;color:#f6d6ae;font-size:clamp(10px,1.5vh,15px);letter-spacing:.27em;text-transform:uppercase;margin-top:1em;padding-left:.27em;animation:inkFlow .65s .29s both}
-#arrival .cameo{transform:translateY(15%);transition:transform .52s cubic-bezier(.45,0,.28,1)}
 #arrival .line{stroke-width:1.35;stroke-dasharray:1;animation:goldStroke .86s cubic-bezier(.27,.52,.32,1) both;transition:stroke-width .48s .1s}
 #arrival .lock{animation-delay:.09s}
 #arrival .neck{animation-duration:.56s;animation-delay:.37s}
-#arrival .lash{animation-duration:.38s;animation-delay:.44s}
-#arrival .brow,#arrival .pearl{animation:inkFlow .38s .35s both}
-#arrival .pearl{animation-delay:.61s}
-#arrival .orb:before,#arrival .orb:after,#arrival .legend{opacity:0;transition:opacity .31s .29s}
-#arrival .legend{transform:rotate(-25deg);transition:opacity .27s .38s,transform .39s .32s cubic-bezier(.2,.75,.3,1)}
 #arrival.leaving .signature{opacity:0;transition:opacity .18s}
-#arrival.leaving .orb:before,#arrival.leaving .orb:after,#arrival.leaving .legend{opacity:1}
-#arrival.leaving .cameo,#arrival.leaving .legend{transform:none}
-#arrival.leaving .line{stroke-width:2.6}
-#arrival.leaving .lash{stroke-width:1.6}
 #arrival.leaving{pointer-events:none;overflow:visible;box-shadow:0 0 0 100vmax #600008}
 @keyframes inkFlow{from{opacity:0}to{opacity:1}}
 @keyframes goldStroke{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes unveil{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
-#reserve:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- #reserve:hover{transform:translateY(-3px);box-shadow:0 8px 24px #57051145}
- #reserve .cameo{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
- #reserve:hover .cameo{transform:rotate(-7deg) scale(1.05)}
- #reserve:hover .pearl{box-shadow:0 0 9px 2px #ffe8b899}
-}
-@media(prefers-reduced-motion:no-preference){#reserve:active{transform:scale(.96)}}
 @media(prefers-reduced-motion:reduce),print{#arrival{display:none}}
 
 /* 18.12.2026 — монограмма Марии */
 #arrival .signature{font-size:min(7.6vw,5.3vh);font-weight:420;letter-spacing:.07em}
 #arrival .signature small{text-transform:none;letter-spacing:.1em;font-size:.45em;margin-top:.52em}
 #arrival .portrait .line{stroke-width:2}
-#reserve .portrait .line,#arrival.leaving .portrait .line{stroke-width:3.6}
-#reserve .portrait .ring,#arrival.leaving .portrait .ring{stroke-width:1.9}
 #arrival .portrait .ring{stroke-width:1.1}
 #arrival .portrait .neck{animation-delay:.26s;animation-duration:.68s}
 #arrival .portrait .lock{animation-delay:.04s}
-#about a.text+a.text{margin-inline-start:22px}
 #credit{margin-top:18px;min-height:44px}
 #graduates .head{margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px}
 #graduates h2{margin:0}
@@ -422,14 +382,6 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
 [data-album] button:focus-visible{outline-offset:-5px}
 .grad-row button span{position:absolute;top:16px;left:16px;background:#fffefaf2;padding:10px 14px;border-radius:30px;display:flex;align-items:center;gap:9px;font-size:14px}
 .grad-row svg{fill:var(--red);width:16px;height:16px;stroke:none}
-#conference{border-top:1px solid #ddd4cb;padding-top:clamp(32px,5vw,72px)}
-.conf-copy{display:grid;grid-template-columns:1.1fr 1fr;gap:12px 32px;margin-bottom:30px;align-items:center}
-.conf-copy .label{grid-column:1/-1;justify-self:start}
-.conf-copy h2,.conf-copy p{margin:0}
-.conf-copy p{max-width:490px}
-.conf-photos{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:16px;align-items:center}
-.conf-photos button{aspect-ratio:4/5}
-.conf-photos button:nth-child(2){aspect-ratio:3/4}
 .more-healing{display:grid;grid-template-columns:1fr 1fr;margin:0 auto 38px;gap:16px;max-width:920px}
 .more-healing button{background:#f7f4f0;border-radius:18px;display:flex;align-items:center;text-align:left;padding:12px 18px;gap:16px;transition:background .3s}
 .more-healing img{border-radius:50%;width:76px;aspect-ratio:1}
@@ -443,10 +395,8 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:950px){
  .grad-row button{flex-basis:calc(33.333% - 11px)}
- .conf-copy{display:block}.conf-copy h2{margin:14px 0}
 }
 @media(max-width:760px){
- #about a.text+a.text{margin:12px auto 0}
  #about a.text{display:flex;width:fit-content;margin-inline:auto}
  #graduates .arrows{gap:5px}
  #graduates .arrows button{width:44px;height:44px}
@@ -457,10 +407,6 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
  .grad-row button{flex-basis:54%}
  [data-album] button{border-radius:15px}
  .grad-row button span{top:10px;left:10px;padding:8px 11px;font-size:13px}
- .conf-photos{gap:10px;grid-template-columns:1.35fr 1fr}
- .conf-photos button:first-child{grid-row:1/3;aspect-ratio:auto;height:100%}
- .conf-photos button:nth-child(n+2){aspect-ratio:1}
- .conf-copy{margin-bottom:18px}
  .more-healing{grid-template-columns:1fr;gap:8px;margin-bottom:24px}
  .more-healing img{width:56px}
  .more-healing b{font-size:16px}
@@ -475,7 +421,78 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
  #school .main-photo img{object-position:50% 28%}
  #lesson .side-pic img{object-position:50% 33%}
 }
-@media(min-width:1350px) and (max-width:1530px){#reserve{right:12px;--diameter:88px}}
+/* 18.12.2026 — кнопка записи и переход от монограммы */
+#reserve{
+ --side:78px;--wide:178px;--offset:24px;
+ position:fixed;z-index:6;right:max(var(--offset),env(safe-area-inset-right));bottom:calc(var(--offset) + env(safe-area-inset-bottom,0px));
+ width:var(--side);height:var(--side);border-radius:999px;isolation:isolate;
+ color:#fffaf5;background:var(--red);overflow:hidden;
+ box-shadow:0 4px 14px #37060924,0 1px 4px #3501071a;
+ transition:width .42s cubic-bezier(.25,.8,.22,1),height .42s cubic-bezier(.25,.8,.22,1),transform .25s,box-shadow .25s
+}
+#reserve>*{pointer-events:none}
+#reserve:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+body:has(dialog[open],#arrival:not([hidden])) #reserve{visibility:hidden}
+#reserve:before,#arrival .orb:before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,#97091a,#79020f 75%);box-shadow:inset 0 1px 1px #fff3}
+#reserve:after,#arrival .orb:after{content:'';position:absolute;inset:var(--rim-space,3px);border:var(--rim,1px) solid #f3d39775;border-radius:inherit;pointer-events:none}
+#reserve .calendar,#arrival .calendar{position:absolute;inset:0;display:block;container-type:inline-size;color:#fffaf5}
+#reserve .calendar{width:var(--side);height:var(--side)}
+#reserve .calendar svg,#arrival .calendar svg{
+ position:absolute;top:19%;left:31%;width:38%;height:38%;stroke:currentColor;stroke-width:1.65;fill:none;overflow:visible;
+ transition:transform .42s cubic-bezier(.25,.8,.22,1)
+}
+.calendar .tick{stroke:#ffda95;stroke-width:2.45;stroke-dasharray:1}
+.calendar .brief{position:absolute;top:61%;display:block;width:100%;text-align:center;font-size:18.3cqw;font-weight:510;line-height:1.15;letter-spacing:-.025em;transition:opacity .12s .2s}
+#reserve .full{position:absolute;top:50%;left:57px;font-size:16px;color:inherit;line-height:1;font-weight:520;letter-spacing:-.018em;opacity:0;transform:translate(-8px,-50%);transition:opacity .13s,transform .22s}
+body:not(.school):not(:has(#arrival:not([hidden]))) #reserve.expanded{width:var(--wide);height:58px}
+#reserve.expanded .brief{opacity:0;transition-delay:0s}
+#reserve.expanded .full{opacity:1;transform:translate(0,-50%);transition-delay:.13s}
+#reserve.expanded .calendar svg{transform:translate(calc(32px - var(--side)*.5),calc(29px - var(--side)*.38)) scale(.85)}
+@media(max-width:760px){
+ #reserve{--side:66px;--wide:157px;--offset:12px}
+ body:not(.school):not(:has(#arrival:not([hidden]))) #reserve.expanded{height:52px}
+ #reserve.expanded .calendar svg{transform:translate(calc(28px - var(--side)*.5),calc(26px - var(--side)*.38)) scale(.87)}
+ #reserve .full{left:49px;font-size:15px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #reserve:hover{transform:translateY(-3px);box-shadow:0 7px 18px #5705113b}
+ #reserve:hover .tick{animation:goldStroke .48s ease both}
+}
+#reserve:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){
+ #reserve,#reserve .calendar svg,#reserve .brief,#reserve .full{transition:none;animation:none}
+ #reserve:active{transform:none}
+}
+#arrival .orb:before,#arrival .orb:after,#arrival .calendar{opacity:0;transition:opacity .26s .34s}
+#arrival .calendar{transition:opacity .23s .48s}
+#arrival .cameo{transform:translateY(15%);transition:opacity .2s .34s,transform .48s .15s}
+#arrival.leaving .cameo{opacity:0;transform:translateY(15%) scale(.83)}
+#arrival.leaving .orb:before,#arrival.leaving .orb:after,#arrival.leaving .calendar{opacity:1}
+#arrival.leaving .tick{animation:goldStroke .25s .5s both}
+
+/* Место для записи у правого края прайса */
+@media(max-width:1470px){
+ #reserve{--offset:13px}
+ #tuition .rate summary{padding-right:clamp(0px,calc(106px - (100vw - min(1240px,94vw)) * .5),76px)}
+ #prices .rate summary{padding-right:clamp(0px,calc(106px - (100vw - min(1240px,94vw)) * .5 - var(--pad)),50px)}
+}
+@media(max-width:760px){
+ #reserve{--offset:12px}
+ #about.intro{padding-top:clamp(86px,100svh - 710px,140px)}
+ #tuition .rate summary{padding-right:max(0px,79px - 3vw)}
+ #prices .rate summary{padding-right:max(0px,58px - 3vw)}
+ #studio .film-titles>div{left:5%;right:78px}
+ #studio .film-titles span{font-size:clamp(11px,3.1vw,13px)}
+}
+@media(max-width:379px){
+ .rate summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;column-gap:4px;row-gap:2px;padding-block:12px}
+ .rate summary b{grid-area:2/1;margin:0;color:var(--muted);font-size:14px}
+ .rate summary:after{grid-area:1/2/3}
+}
+@media(max-width:760px){
+ .rate summary span{text-wrap:balance}
+ #about.intro{padding-top:clamp(104px,100svh - 700px,148px)}
+}
 </style></head>
 <body>
 <div id="arrival" hidden aria-hidden="true">
@@ -486,10 +503,10 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
   <path class="line lock" pathLength="1" d="M514 483 C546 484 551 451 571 410 Q578 397 576 413 L566 477 Q565 485 570 475 L588 425 L584 477"/>
   <path class="line neck" pathLength="1" d="M630 457 C607 457 575 456 575 475 C575 487 599 481 598 472 M623 457 C603 462 602 501 580 501 C570 501 566 493 571 492 M596 480 L613 478 M616 474 L609 484"/>
  </svg></span>
-<svg class="legend" viewBox="0 0 100 100" aria-hidden="true">
- <defs><path id="introArc" d="M11 50a39 39 0 0 0 78 0"/></defs>
- <text text-anchor="middle" fill="currentColor"><textPath href="#introArc" startOffset="50%">Записаться</textPath></text>
-</svg></div>
+<span class="calendar" aria-hidden="true"><svg viewBox="0 0 32 32">
+ <path d="M28 17v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v2M4 12h24M10 3v6m12-6v6"/>
+ <path class="tick" pathLength="1" d="m11 20 4 4c3.5-4.8 9-9.5 15-12.5"/>
+</svg><span class="brief">Запись</span></span></div>
  <div class="signature"><div><span>MARIA FEDOROVA</span></div><small>permanent make up</small></div>
 </div>
 <script>
@@ -497,7 +514,7 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
  const intro=document.getElementById('arrival')
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  try{
-  const key='mf:arrival25'
+  const key='mf:arrival26'
   if(sessionStorage.getItem(key))return
   sessionStorage.setItem(key,'shown')
  }catch{}
@@ -520,7 +537,8 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
   const radius=Math.hypot(Math.max(innerWidth-x,x),Math.max(innerHeight-y,y))
   const crop=n=>'circle('+n+'px at '+x+'px '+y+'px)'
   intro.style.transformOrigin=x+'px '+y+'px'
-  intro.style.setProperty('--cameo-rim',1.5/scale+'px')
+  intro.style.setProperty('--rim',1/scale+'px')
+  intro.style.setProperty('--rim-space',3/scale+'px')
   intro.classList.add('leaving')
   const frames=[
    {clipPath:crop(radius),transform:'translate(0,0) scale(1)'},
@@ -558,7 +576,7 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
 </div></div>
 <div class="main-photo"><img src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Перманентный макияж. Работа студии" fetchpriority="high"><video id="leadFilm" data-film="assets/studio-film.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><div class="film-titles" aria-hidden="true"><div><b>Взгляд</b><span>Тонкая линия у ресниц<br>или мягкая стрелка?</span></div><div><b>Брови</b><span>Подбираем ширину<br>и изгиб под черты лица.</span></div><div><b>Губы</b><span>От лёгкого оттенка<br>до насыщенного цвета.</span></div></div></div>
 </section>
-<section id="about" class="frame intro"><span class="label">О студии</span><h2>Мария Федорова — мастер и преподаватель перманентного макияжа.</h2><p>Студия работает в Самаре с 2018 года. За это время сделано более 5 000 работ. Мария — тренер, судья и спикер профессиональных конференций, основательница «Дорогих продаж».</p><a class="text" href="#conference">Фото с конференции <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a> <a class="text" href="#school">Перейти в школу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
+<section id="about" class="frame intro"><span class="label">О студии</span><h2>Мария Федорова — мастер и преподаватель перманентного макияжа.</h2><p>Студия работает в Самаре с 2018 года. За это время сделано более 5 000 работ. Мария — тренер, судья и спикер профессиональных конференций.</p><a class="text" href="#school">Перейти в школу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
 <section id="prices" class="frame card two"><div class="side-pic"><img src="assets/m2561.webp" srcset="assets/m2561s.webp 540w, assets/m2561.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Макияж губ крупным планом" loading="lazy"></div>
 <div class="rows"><span class="label">Перманентный макияж</span><h2>Услуги и цены</h2><div class="lines"><details class="rate"><summary><span>Брови</span><b>13 000 ₽</b></summary><div><p>Обсудим изгиб, ширину и насыщенность цвета. Можно показать Марии, как вы обычно оформляете брови.</p><button class="button compact" data-book="s0">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Губы</span><b>13 000 ₽</b></summary><div><p>Для тех, кто хочет подчеркнуть контур и добавить цвета. Возьмите с собой любимую помаду, чтобы было проще объяснить пожелания.</p><button class="button compact" data-book="s1">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Губы 3D</span><b>15 000 ₽</b></summary><div><p>Обсудите с Марией, как с помощью переходов оттенков создать акцент на объёме губ.</p><button class="button compact" data-book="s2">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Межресничная линия</span><b>7 000 ₽</b></summary><div><p>Акцент вдоль линии роста ресниц. Подходит тем, кто в повседневном макияже обходится без стрелок.</p><button class="button compact" data-book="s3">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Стрелка с растушёвкой</span><b>13 000 ₽</b></summary><div><p>Для тех, кто любит мягкую подводку. На консультации обсудим форму хвостика, ширину линии и степень растушёвки.</p><button class="button compact" data-book="s4">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details></div><button class="button outline" data-book="consult">Подобрать процедуру<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a href="#sketch" class="text sketch-link">Примерить эскиз онлайн <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></section>
 <section class="section" id="gallery" aria-label="Галерея работ">
@@ -615,35 +633,25 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
 <div class="cover-cta"><button class="button primary" data-book="c6">Бесплатный урок<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a class="button outline" href="#base">Программа курса<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></section>
 <section id="base" class="frame section"><div class="head"><h2>Программа на месяц</h2><button class="button compact" data-book="c0">Получить программу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
 <div class="curriculum"><article><small>01</small><h3>Подготовка</h3><p>Начнёте с онлайн-подготовки. На очных занятиях разберёте технику и вопросы, которые возникли дома.</p></article><article><small>02</small><h3>Практика</h3><p>Поработаете на моделях, пройдёте стажировку в студии и сможете обратиться за поддержкой после курса.</p></article><article><small>03</small><h3>Первые клиенты</h3><p>Разберёте, как оформить портфолио, назначить цену, найти клиентов в соцсетях и ответить на вопросы о стоимости.</p></article></div></section>
-<section class="frame card two" id="lesson"><div class="side-pic"><img loading="lazy" src="assets/mf-lesson.webp" srcset="assets/mf-lessons.webp 500w, assets/mf-lesson.webp 960w" sizes="(max-width:760px) 92vw, 580px" alt="Построение формы бровей на занятии"></div><div class="rows"><span class="label">Участие бесплатно</span><h2>Открытый урок</h2><p>Познакомьтесь с Марией и попробуйте поработать машинкой до записи на курс.</p><ol><li>Посмотрите, как работает мастер.</li><li>Попробуйте сделать первые штрихи.</li><li>Обсудите практику, расписание и обучение.</li></ol><button class="button primary" data-book="c6">Узнать дату урока<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></section>
+<section class="frame card two" id="lesson"><div class="side-pic"><img loading="lazy" src="assets/mf-lesson.webp" srcset="assets/mf-lessons.webp 500w, assets/mf-lesson.webp 960w" sizes="(max-width:760px) 92vw, 580px" alt="Построение формы бровей на занятии"></div><div class="rows"><span class="label">Участие бесплатно</span><h2>Открытый урок</h2><p>Попробуйте себя в роли мастера перманентного макияжа до записи на базовый курс.</p><ol><li>Посмотрите, как работает мастер.</li><li>Сделайте первые штрихи машинкой под руководством Марии.</li><li>Обсудите практику, расписание и обучение.</li></ol><button class="button primary" data-book="c6">Узнать дату урока<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></section>
 <section class="frame section" id="graduates"><div class="head"><h2>Выпускницы школы</h2>
 <div class="arrows"><button data-move="-1" aria-label="Листать назад">←</button><button data-move="1" aria-label="Листать вперёд">→</button></div></div>
 <div class="grad-tabs" role="group" aria-label="Материалы школы"><button aria-pressed="true">Видеоотзывы</button><button aria-pressed="false">Фото с выпуска</button></div>
 <div class="grad-row" data-album><button type="button" data-enlarge data-video="assets/grad2773.mp4" aria-label="Смотреть отзыв 1, 59 секунд"><img src="assets/grad2773.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:59</span></button><button type="button" data-enlarge data-video="assets/grad2776.mp4" aria-label="Смотреть отзыв 2, 44 секунд"><img src="assets/grad2776.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:44</span></button><button type="button" data-enlarge data-video="assets/grad2780.mp4" aria-label="Смотреть отзыв 3, 42 секунд"><img src="assets/grad2780.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:42</span></button><button type="button" data-enlarge data-video="assets/grad2775.mp4" aria-label="Смотреть отзыв 4, 39 секунд"><img src="assets/grad2775.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:39</span></button><button type="button" data-enlarge data-video="assets/grad2779.mp4" aria-label="Смотреть отзыв 5, 44 секунд"><img src="assets/grad2779.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:44</span></button><button type="button" data-enlarge data-video="assets/grad2778.mp4" aria-label="Смотреть отзыв 6, 13 секунд"><img src="assets/grad2778.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:13</span></button></div>
 <div class="grad-row" data-album hidden><button type="button" data-enlarge aria-label="Увеличить фото · Выпускницы с дипломами и кубками"><img loading="lazy" src="assets/mf-group.webp" srcset="assets/mf-groups.webp 500w, assets/mf-group.webp 941w" sizes="(max-width:760px) 56vw, 400px" alt="Выпускницы с дипломами и кубками"></button><button type="button" data-enlarge aria-label="Увеличить фото · Мария с выпускницей школы"><img loading="lazy" src="assets/mf-finish.webp" srcset="assets/mf-finishs.webp 500w, assets/mf-finish.webp 941w" sizes="(max-width:760px) 56vw, 400px" alt="Мария с выпускницей школы"></button><button type="button" data-enlarge aria-label="Увеличить фото · Ученицы с Марией в студии"><img loading="lazy" src="assets/mf-class.webp" srcset="assets/mf-classs.webp 500w, assets/mf-class.webp 941w" sizes="(max-width:760px) 56vw, 400px" alt="Ученицы с Марией в студии"></button><button type="button" data-enlarge aria-label="Увеличить фото · Вручение диплома"><img loading="lazy" src="assets/mf-graduate.webp" srcset="assets/mf-graduates.webp 500w, assets/mf-graduate.webp 941w" sizes="(max-width:760px) 56vw, 400px" alt="Вручение диплома"></button></div></section>
-<section id="tuition" class="frame section faq"><div><h2>Стоимость обучения</h2><p>Базовые программы для новичков и отдельные занятия для мастеров.</p><button class="text" id="credit">Узнать условия рассрочки <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><div class="lines"><details class="rate"><summary><span>Открытый урок</span><b>Бесплатно</b></summary><div><p>Знакомство с профессией и первые штрихи под руководством Марии.</p><button class="button compact" data-book="c6">Узнать дату урока<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>База по бровям</span><b>60 000 ₽</b></summary><div><p>Первый пакет для тех, кто хочет начать с одной зоны.</p><button class="button compact" data-book="c1">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Базовый курс с нуля</span><b>180 000 ₽</b></summary><div><p>1 месяц. Онлайн-подготовка, очные занятия, практика и продвижение. Стартовый набор в подарок.</p><button class="button compact" data-book="c0">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate" id="masters"><summary><span>Мастер-класс по губам 3D</span><b>35 000 ₽</b></summary><div><p>Для практикующих мастеров, которые хотят отработать технику губ 3D.</p><button class="button compact" data-book="c3">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Мастер-класс «Стрелка с растушёвкой»</span><b>35 000 ₽</b></summary><div><p>Мастер-класс для тех, кто уже работает в перманентном макияже.</p><button class="button compact" data-book="c4">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Бизнес-клуб по маркетингу</span><b>3 000 ₽</b></summary><div><p>Продвижение услуг мастера. Спросите Марию о темах и ближайших встречах.</p><button class="button compact" data-book="c5">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>VIP</span><b>300 000 ₽</b></summary><div><p>2 месяца. Уточните у Марии расписание и формат занятий.</p><button class="button compact" data-book="c2">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details></div></section>
+<section id="tuition" class="frame section faq"><div><h2>Стоимость обучения</h2><p>Базовые программы для новичков и отдельные занятия для мастеров.</p><button class="text" id="credit">Узнать условия рассрочки <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><div class="lines"><details class="rate"><summary><span>Открытый урок</span><b>Бесплатно</b></summary><div><p>Знакомство с профессией и первые штрихи под руководством Марии.</p><button class="button compact" data-book="c6">Узнать дату урока<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>База по бровям</span><b>60 000 ₽</b></summary><div><p>Первый пакет для тех, кто хочет начать с одной зоны.</p><button class="button compact" data-book="c1">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Базовый курс с нуля</span><b>180 000 ₽</b></summary><div><p>1 месяц. Онлайн-подготовка, очные занятия, практика и продвижение. Стартовый набор в подарок.</p><button class="button compact" data-book="c0">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate" id="masters"><summary><span>Мастер-класс по губам 3D</span><b>35 000 ₽</b></summary><div><p>Для практикующих мастеров, которые хотят отработать технику губ 3D.</p><button class="button compact" data-book="c3">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Мастер-класс «Стрелка с растушёвкой»</span><b>35 000 ₽</b></summary><div><p>Мастер-класс для тех, кто уже работает в перманентном макияже.</p><button class="button compact" data-book="c4">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Бизнес-клуб по маркетингу</span><b>3 000 ₽</b></summary><div><p>Продвижение услуг мастера. Спросите Марию о темах и ближайших встречах.</p><button class="button compact" data-book="c5">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>VIP</span><b>300 000 ₽</b></summary><div><p>2 месяца. Уточните у Марии расписание и формат занятий.</p><button class="button compact" data-book="c2">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details></div></section>
 <section id="answers" class="frame card faq"><h2>Вопросы об обучении</h2><div class="lines"><details><summary>Можно ли начать без опыта?</summary><p>Да, базовая программа рассчитана на обучение с нуля. На бесплатном уроке можно попробовать работу с машинкой и задать вопросы до оплаты курса.</p></details><details><summary>Есть ли рассрочка?</summary><p>Да. Срок, график платежей и доступность для конкретной программы уточните у Марии.</p></details><details><summary>Можно изучить только одну зону?</summary><p>Да. Для старта есть отдельная программа по бровям за 60 000 ₽. Для мастеров — занятия по губам 3D и стрелке с растушёвкой.</p></details></div></section>
 </div>
-<section class="frame section" id="conference">
-<div class="conf-copy"><span class="label">Конференция</span><h2>«Дорогие продажи»</h2><p>Мария Федорова основала конференцию для мастеров перманентного макияжа.</p></div>
-<div class="conf-photos" data-album><button type="button" data-enlarge aria-label="Увеличить фото · Мария на красной дорожке"><img loading="lazy" src="assets/mf-carpet.webp" srcset="assets/mf-carpets.webp 500w, assets/mf-carpet.webp 960w" sizes="(max-width:760px) 56vw, 400px" alt="Мария на красной дорожке"></button><button type="button" data-enlarge aria-label="Увеличить фото · Выступление Марии Федоровой"><img loading="lazy" src="assets/mf-talk.webp" srcset="assets/mf-talks.webp 550w, assets/mf-talk.webp 1120w" sizes="(max-width:760px) 56vw, 400px" alt="Выступление Марии Федоровой"></button><button type="button" data-enlarge aria-label="Увеличить фото · Мария на конференции «Дорогие продажи»"><img loading="lazy" src="assets/mf-event.webp" srcset="assets/mf-events.webp 500w, assets/mf-event.webp 960w" sizes="(max-width:760px) 56vw, 400px" alt="Мария на конференции «Дорогие продажи»"></button></div></section>
 <section id="contacts" class="frame section two"><div><h2>Контакты</h2><p>Самара, Московское шоссе, 55<br>ЖК «Город Мира»</p><a class="phone" href="tel:+79379946363">+7 937 994-63-63</a>
 <div class="links"><a href="https://t.me/Maria_Fedorova_15" target="_blank" rel="noopener">Telegram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://vk.ru/pm_maria_lopez" target="_blank" rel="noopener">ВКонтакте <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
 <a class="button primary" target="_blank" rel="noopener" href="https://yandex.ru/maps/51/samara/?rtext=~Самара%2C%20Московское%20шоссе%2C%2055&amp;rtt=auto">Построить маршрут <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
 <iframe class="map" src="https://yandex.ru/map-widget/v1/?text=Самара%2C%20Московское%20шоссе%2C%2055&amp;z=16" loading="lazy" title="Студия на карте Самары"></iframe></section></main>
 <footer class="frame">Демо-концепт · Неофициальный сайт. Имеются противопоказания, необходима консультация специалиста.</footer>
 <button type="button" id="reserve" aria-label="Записаться" aria-haspopup="dialog" aria-controls="booking">
-<span class="cameo" aria-hidden="true">
- <svg class="portrait" viewBox="510 395 128 120">
-  <defs><linearGradient id="gold24" x2=".86" y2=".6"><stop stop-color="#e9be79"/><stop offset=".38" stop-color="#fff2d4"/><stop offset=".67" stop-color="#f6cf96"/><stop offset="1" stop-color="#ffedbd"/></linearGradient></defs>
-  <path class="line ring" pathLength="1" d="M527 475 A55 55 0 1 1 532 485"/>
-  <path class="line lock" pathLength="1" d="M514 483 C546 484 551 451 571 410 Q578 397 576 413 L566 477 Q565 485 570 475 L588 425 L584 477"/>
-  <path class="line neck" pathLength="1" d="M630 457 C607 457 575 456 575 475 C575 487 599 481 598 472 M623 457 C603 462 602 501 580 501 C570 501 566 493 571 492 M596 480 L613 478 M616 474 L609 484"/>
- </svg></span>
-<svg class="legend" viewBox="0 0 100 100" aria-hidden="true">
- <defs><path id="bookingArc" d="M11 50a39 39 0 0 0 78 0"/></defs>
- <text text-anchor="middle" fill="currentColor"><textPath href="#bookingArc" startOffset="50%">Записаться</textPath></text>
-</svg>
+<span class="calendar" aria-hidden="true"><svg viewBox="0 0 32 32">
+ <path d="M28 17v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v2M4 12h24M10 3v6m12-6v6"/>
+ <path class="tick" pathLength="1" d="m11 20 4 4c3.5-4.8 9-9.5 15-12.5"/>
+</svg><span class="brief">Запись</span></span><span class="full" aria-hidden="true">Записаться</span>
 </button>
 <dialog id="booking" aria-labelledby="formTitle"><div id="cardSlot"></div><h2 id="formTitle" tabindex="-1" autofocus>Запись</h2><p id="intro"></p><form>
 <label id="programLabel" hidden>Выберите программу<select id="program"></select></label>
@@ -670,11 +678,20 @@ all('dialog').forEach(d=>{
  d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})
 })
 $('.menu').onclick=()=>drawer.showModal()
+const reserve=document.getElementById('reserve')
+const compactScreen=matchMedia('(max-width:760px) and (max-height:735px), (max-height:540px)')
+compactScreen.addEventListener('change',fitReserve)
+function fitReserve(){
+ const open=scrollY<35&&!document.body.classList.contains('school')&&!compactScreen.matches
+ reserve.classList.toggle('expanded',open)
+}
+addEventListener('scroll',fitReserve,{passive:true})
 function route(){
  let target=document.getElementById(location.hash.slice(1))||$('#studio')
- let school=target.closest('#school')!==null||(['contacts','conference'].includes(target.id)&&history.state?.school)
+ let school=target.closest('#school')!==null||(target.id==='contacts'&&history.state?.school)
  $('#school').hidden=!school;$('#studio').hidden=!!school
  document.body.classList.toggle('school',!!school)
+ fitReserve()
  all('.tabs a').forEach(a=>{if(a.hash===(school?'#school':'#studio'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  closeAll()
  if(target.id==='masters'){
@@ -901,7 +918,7 @@ for(const i of [6,1,0,3,4,5,2]){
  program.add(new Option(name+' · '+(price?rub(price):'Бесплатно'),'c'+i))
 }
 program.onchange=()=>setBookingTopic(program.value,true)
-$('#reserve').onclick=()=>{
+reserve.onclick=()=>{
  const school=!$('#school').hidden
  const selected=$(school?'#tuition .rate[open]':'#prices .rate[open]')
  const rect=selected?.getBoundingClientRect()
@@ -944,7 +961,7 @@ function requestText(t){preventPopup();closeAll();draft.value=t;draft.oninput();
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(draft.value);$('#copy').textContent='Скопировано'}catch{draft.select();$('#copy').textContent='Выделено для копирования'}}
 let timer=setTimeout(()=>{
  try{if(sessionStorage.getItem('mf16v6'))return}catch{}
- if(document.hidden||$('dialog[open]')||document.activeElement.matches('input,textarea,select')||location.hash==='#contacts'||['#graduates','#conference','#gallery','#cert','#healing','#sketch','#reels'].includes(location.hash))return
+ if(document.hidden||$('dialog[open]')||document.activeElement.matches('input,textarea,select')||location.hash==='#contacts'||['#graduates','#gallery','#cert','#healing','#sketch','#reels'].includes(location.hash))return
  book($('#school').hidden?'gift':'c6')
 },15000)
 $('#cert').addEventListener('pointerdown',preventPopup)
@@ -1016,7 +1033,7 @@ $('#sketch').addEventListener('pointerdown',preventPopup)
 $('#sketch').addEventListener('focusin',preventPopup)
 route()
 
-if(['#graduates','#conference','#gallery','#healing','#reels','#sketch'].includes(location.hash)){
+if(['#graduates','#gallery','#healing','#reels','#sketch'].includes(location.hash)){
  const initial=location.hash
  addEventListener('load',()=>document.fonts.ready.then(()=>{
   if(location.hash===initial)requestAnimationFrame(()=>$(initial).scrollIntoView({block:'start',behavior:'instant'}))
