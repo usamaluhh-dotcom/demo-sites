@@ -555,14 +555,10 @@ header{position:sticky;top:0;background:rgb(252 250 246/.93);backdrop-filter:blu
 #masthead em{display:block;font:400 1.53em/.86 script,Georgia,serif;letter-spacing:-.023em;width:fit-content;position:relative;margin:.04em 0 .06em .32em;padding-right:.2em}
 .pen-line{position:absolute;width:92%;height:42%;right:4%;bottom:-14%;stroke:#b48b49;opacity:.84;stroke-width:1.3;overflow:visible;pointer-events:none}
 .front-type p{font-size:clamp(17px,1.36cqw,23px);line-height:1.45;color:#51433c;max-width:21.5em;margin-top:2.8cqw;text-wrap:balance}
-.actions{display:flex;align-items:center;gap:clamp(25px,2.3cqw,44px);margin-top:clamp(24px,2.2cqw,44px)}
+.actions{display:flex;align-items:center;margin-top:clamp(24px,2.2cqw,44px)}
 .cover-book.button{padding-inline:clamp(26px,2.3cqw,46px);min-height:clamp(56px,4.35cqw,74px);gap:clamp(36px,3.1cqw,60px);font-size:clamp(16px,1.18cqw,21px)}
 .cover-book svg{width:19px;height:19px}
-.watch{display:inline-flex;align-items:center;gap:13px;font-weight:480;font-size:clamp(15px,1.08cqw,19px);min-height:54px}
-.watch span{position:relative;width:clamp(48px,3.8cqw,64px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#3e170a;outline:1px solid #bf9b67;outline-offset:3px;display:grid;place-items:center;transition:transform .5s var(--ease)}
-.watch img{position:absolute;height:100%;opacity:.76}
-.watch svg{color:white;width:19px;height:19px;z-index:1;margin-left:2px}
-.watch:hover{color:var(--wine)}.watch:hover span{transform:scale(1.09)}
+
 .front .studio-shortcuts{position:relative;margin:4.35cqw 0 0 7%;width:36%;padding:clamp(22px,1.8vw,36px) 0 clamp(26px,2.5vw,48px);border-top:1px solid #c8ad876b}
 .treatments{margin-inline:-3% 0;font-size:clamp(14px,3.1cqw,18px);font-weight:450}
 .treatments .engrave{width:clamp(49px,14cqw,84px)}
@@ -580,16 +576,13 @@ header{position:sticky;top:0;background:rgb(252 250 246/.93);backdrop-filter:blu
 #arrival.leaving #orbit{opacity:0;transition:opacity .23s}
 #reserve{--side:68px;--offset:20px;transition:opacity .32s,visibility .32s,transform .5s var(--ease);z-index:7}
 body.in-cover #reserve{opacity:0;visibility:hidden;transform:translateY(30px)}
-#shortfilm{width:min(90vw,76vh);padding:0;background:#180e0a}
-#shortfilm video{width:100%;max-height:84dvh;object-fit:contain}
-#shortfilm .close{color:white;text-shadow:0 0 6px black}
-#shortfilm::backdrop{background:#180e0ac4}
+
 @media(min-width:1721px){.portrait{mask-image:linear-gradient(90deg,transparent,#000 14%,#000 90%,transparent)}}
 @media(max-width:1180px){.header{gap:16px}.header nav>div{gap:16px;font-size:14px}.header .brand{gap:8px}.tabs a{padding-inline:14px}.front .studio-shortcuts{width:39%}.header .tab-school{gap:12px}}
 @media(max-width:1110px){.header{justify-content:flex-start}.header nav{display:none}.header .tabs{margin-left:auto}.header .menu,.header .social{display:grid}.frame{width:90%}
-.front .studio-shortcuts{width:41%}.portrait{width:57%;right:-4%}.front-type{margin-left:5%;padding-top:6.2cqw}.front .studio-shortcuts{margin-left:5%}.front-type p{max-width:21em}.actions{gap:22px}.front-type p{margin-top:3.3cqw}.cover-book.button{gap:24px}.portrait img{top:-10%}}
+.front .studio-shortcuts{width:41%}.portrait{width:57%;right:-4%}.front-type{margin-left:5%;padding-top:6.2cqw}.front .studio-shortcuts{margin-left:5%}.front-type p{max-width:21em}.front-type p{margin-top:3.3cqw}.cover-book.button{gap:24px}.portrait img{top:-10%}}
 @media(min-width:761px) and (max-width:930px){
-.front-inner{min-height:540px}.front-type{margin-left:4%}.portrait{width:60%;right:-8%}.portrait img{top:-7%}.header{height:72px}.front-type p{font-size:16px}.watch{font-size:14px;gap:10px}.cover-book.button{font-size:15px;gap:18px;padding-inline:22px;min-height:52px}.eyeline{font-size:10px;gap:11px}.front .studio-shortcuts{margin:5cqw 0 0 4%;width:43%}.treatments .more{font-size:13px}.watch span{width:42px}}
+.front-inner{min-height:540px}.front-type{margin-left:4%}.portrait{width:60%;right:-8%}.portrait img{top:-7%}.header{height:72px}.front-type p{font-size:16px}.cover-book.button{font-size:15px;gap:18px;padding-inline:22px;min-height:52px}.eyeline{font-size:10px;gap:11px}.front .studio-shortcuts{margin:5cqw 0 0 4%;width:43%}.treatments .more{font-size:13px}}
 @media(max-width:760px){
 html{scroll-padding-top:82px;--gap:80px;--pad:26px}
 body{font-size:16px}
@@ -616,12 +609,10 @@ h2{font-size:clamp(36px,9.3vw,52px);line-height:1.16}
 #masthead em{font-size:1.65em;margin:.02em auto 0;padding:0}
 .pen-line{right:0;bottom:-15%}
 .front-type p{font-size:clamp(15px,4cqw,19px);max-width:21em;margin:5.4cqw auto 0;line-height:1.37}
-.actions{justify-content:center;margin-top:5.2cqw;gap:clamp(20px,6.5cqw,40px)}
+.actions{justify-content:center;margin-top:5.2cqw}
 .cover-book.button{min-height:49px;gap:19px;padding-inline:23px;font-size:15px}
 .cover-book svg{width:16px}
-.watch{font-size:14px;gap:10px;min-height:46px}
-.watch span{width:37px}
-.watch svg{width:16px}
+
 .hero-art{position:relative;width:100%;height:98cqw;margin-top:0;order:2;overflow:hidden}
 .portrait{width:100%;right:0;mask-image:linear-gradient(0deg,transparent 0%,#000 14%);height:100%}
 .portrait img{top:-8%;width:100%;left:0}
@@ -632,9 +623,9 @@ h2{font-size:clamp(36px,9.3vw,52px);line-height:1.16}
 }
 @media(max-width:385px){
 .header{gap:6px}.header .tabs a{padding-inline:11px;font-size:13px}.header .brand{gap:5px}
-.watch{font-size:13px}.watch span{width:34px}.cover-book.button{gap:15px;font-size:14px;padding-inline:20px;min-height:46px}
-.front-type p{font-size:14px}.actions{gap:18px}.treatments .more{font-size:12px}}
-@media(max-width:345px){.header .brand-mf{width:31px}.header .brand{font-size:12px}.header .tabs a{padding-inline:9px}.header{gap:3px}.watch{gap:7px}.actions{gap:15px}.cover-book.button{padding-inline:16px}}
+.cover-book.button{gap:15px;font-size:14px;padding-inline:20px;min-height:46px}
+.front-type p{font-size:14px}.treatments .more{font-size:12px}}
+@media(max-width:345px){.header .brand-mf{width:31px}.header .brand{font-size:12px}.header .tabs a{padding-inline:9px}.header{gap:3px}.cover-book.button{padding-inline:16px}}
 @media(prefers-reduced-motion:no-preference){
 @keyframes typeset{from{opacity:0;transform:translateY(.42em)}to{opacity:1;transform:translateY(0)}}
 @keyframes signature{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -1003,7 +994,7 @@ dialog h2{font-size:29px}dialog{padding-inline:22px}
 .note-pick svg{width:16px;height:16px;vertical-align:-3px;color:var(--wine)}
 .note-pick:has(+.shortlist:not([hidden])){display:none}
 @media(max-width:760px){.note-pick{margin-block:-10px 19px;font-size:14px}}
-#shortfilm .close,#viewer .close{background:none}
+#viewer .close{background:none}
 #reserve .full{pointer-events:none}
 @supports (animation-timeline:scroll()) {
  @media(prefers-reduced-motion:no-preference){
@@ -1167,8 +1158,7 @@ body:not(.in-cover) #reserve{width:80px;right:calc(4% + 40px)}
    <a class="eyeline" href="#contacts"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.4 9 15 10.6 24 12 15 13.4 13.4 15 12 24 10.6 15 9 13.4 0 12 9 10.6 10.6 9 12 0Z"/></svg>Студия в Самаре<span></span>с 2018 года</a>
    <h1 id="masthead"><span>Перманентный</span> <em>макияж<svg class="pen-line" viewBox="0 0 330 82" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 62C80 32 190 14 276 13Q357 12 294 35Q254 50 197 59"/></svg></em></h1>
    <p>Подберём форму и цвет с учётом ваших черт и привычного макияжа.</p>
-   <div class="actions"><button class="button primary cover-book" data-book="s" aria-haspopup="dialog">Записаться <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button>
-    <button class="watch" aria-haspopup="dialog"><span><img src="assets/m2426s.webp" width="540" height="720" alt=""><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6 3.6 18 11 6 18.4Z" fill="currentColor" stroke-linejoin="round"/></svg></span>Смотреть видео</button></div>
+   <div class="actions"><button class="button primary cover-book" data-book="s" aria-haspopup="dialog">Записаться <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button></div>
   </div>
   <div class="studio-shortcuts">
  <div class="treatments" role="group" aria-label="Услуги и цены">
@@ -1190,7 +1180,7 @@ body:not(.in-cover) #reserve{width:80px;right:calc(4% + 40px)}
  </div>
  <div class="film-shell"><div class="main-photo"><img src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Перманентный макияж. Работа студии" loading="lazy"><video id="leadFilm" data-film="assets/studio-film.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><div class="film-titles" aria-hidden="true"><div><b>Взгляд</b><span>Тонкая линия у ресниц<br>или мягкая стрелка?</span></div><div><b>Брови</b><span>Подбираем ширину<br>и изгиб под черты лица.</span></div><div><b>Губы</b><span>От лёгкого оттенка<br>до насыщенного цвета.</span></div></div></div><div class="progress"><i></i></div></div>
 </section>
-<dialog id="selection" aria-labelledby="selectionTitle"><h2 id="selectionTitle">Подборка <em>работ</em></h2><p>Обсудите с Марией, какие детали этих работ вы хотели бы повторить.</p><div id="pickGrid"></div><button id="askAbout" class="button primary">Обсудить с Марией <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><p class="fine">Ссылка на выбранные фото появится в тексте заявки.</p></dialog><dialog id="shortfilm" aria-label="Работы студии на видео"><video controls playsinline preload="none" poster="assets/m2426s.webp"></video></dialog>
+<dialog id="selection" aria-labelledby="selectionTitle"><h2 id="selectionTitle">Подборка <em>работ</em></h2><p>Обсудите с Марией, какие детали этих работ вы хотели бы повторить.</p><div id="pickGrid"></div><button id="askAbout" class="button primary">Обсудить с Марией <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><p class="fine">Ссылка на выбранные фото появится в тексте заявки.</p></dialog>
 <section id="prices" class="frame card two"><div class="side-pic" id="workshot"><img src="assets/m2561.webp" srcset="assets/m2561s.webp 540w, assets/m2561.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Макияж губ крупным планом" loading="lazy"><div class="stamp"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.4 9 15 10.6 24 12 15 13.4 13.4 15 12 24 10.6 15 9 13.4 0 12 9 10.6 10.6 9 12 0Z"/></svg><span>Работы студии</span></div></div>
 <div class="rows"><span class="label">Перманентный макияж</span><h2>Услуги <em>и цены</em></h2><div class="lines"><details class="rate"><summary><span>Брови</span><b>13 000 ₽</b></summary><div><p>Обсудим изгиб, ширину и насыщенность цвета. Можно показать Марии, как вы обычно оформляете брови.</p><button class="button compact" data-book="s0">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Губы</span><b>13 000 ₽</b></summary><div><p>Для тех, кто хочет подчеркнуть контур и добавить цвета. Возьмите с собой любимую помаду, чтобы было проще объяснить пожелания.</p><button class="button compact" data-book="s1">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Губы 3D</span><b>15 000 ₽</b></summary><div><p>Обсудите с Марией, как с помощью переходов оттенков создать акцент на объёме губ.</p><button class="button compact" data-book="s2">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Межресничная линия</span><b>7 000 ₽</b></summary><div><p>Акцент вдоль линии роста ресниц. Подходит тем, кто в повседневном макияже обходится без стрелок.</p><button class="button compact" data-book="s3">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Стрелка с растушёвкой</span><b>13 000 ₽</b></summary><div><p>Для тех, кто любит мягкую подводку. На консультации обсудим форму хвостика, ширину линии и степень растушёвки.</p><button class="button compact" data-book="s4">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details></div><button class="button outline" data-book="consult">Подобрать процедуру<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a href="#sketch" class="text sketch-link">Примерить эскиз онлайн <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></section>
 <section class="section" id="gallery" aria-label="Галерея работ">
@@ -2000,12 +1990,6 @@ document.fonts.ready.then(()=>{paintCard();fitReserve()})
 
 // 19.12.2026 · Обложка и фильм, просмотр выбранного направления, эскиз
 ;(()=>{
- const short=$('#shortfilm'), video=short.querySelector('video')
- $('.watch').onclick=()=>{
-  preventPopup();short.showModal()
-  video.src=film.dataset.film;video.play().catch(()=>{})
- }
- short.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load()})
  film.addEventListener('timeupdate',()=>{$('.progress i').style.transform='scaleX('+(film.currentTime/film.duration||0)+')'})
  addEventListener('resize',fitReserve,{passive:true})
  const work=$('#workshot'),img=work.querySelector('img')
