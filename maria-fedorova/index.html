@@ -545,11 +545,8 @@ body:not(.school):not(:has(#arrival:not([hidden]))) #reserve.expanded{width:var(
 @media(max-width:760px){
  #studio .cover{display:block}
  #studio .main-photo{width:100%;height:auto;aspect-ratio:auto}
- /* Высота кадра зависит от доступного места, ширину задаёт карточка. */
- #studio .main-photo::before{
-  content:"";display:block;padding-top:103.5%;
-  padding-top:clamp(238px,calc(100svh - 425px - env(safe-area-inset-bottom,0px)),103.5%)
- }
+ /* 19.12.2026 · Кадр зависит только от ширины, даже когда панель браузера скрыта. */
+ #studio .main-photo::before{content:"";display:block;padding-top:103.5%}
  #studio .main-photo>img,#studio #leadFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
  #studio .film-titles>div{gap:8px}
 }
