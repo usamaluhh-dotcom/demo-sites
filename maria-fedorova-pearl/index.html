@@ -653,10 +653,10 @@ body.reading header{box-shadow:0 6px 30px -12px #4f261c22}
 #about:before,#gift:before,#conference:before{background:radial-gradient(ellipse at 95% 85%,#951a24,transparent 62%),linear-gradient(124deg,#42040e,#730211);color:white}
 #about:after,#gift:after,#conference:after{content:"";position:absolute;inset:0 calc((100% - 100vw) / 2);z-index:-1;background:url("embroidery.svg") right -6vw bottom -6vw/55% auto no-repeat;opacity:.62}
 #about{color:#fff8ef;display:grid;grid-template-columns:.94fr 1fr;align-items:center;gap:clamp(45px,7.2vw,125px);padding-block:clamp(76px,8.2vw,154px)}
-#about .film-shell{grid-column:1;grid-row:1;position:relative}
-#studio .profile .main-photo{min-height:0;border-radius:3px;width:100%;aspect-ratio:1/1.035;height:auto;isolation:isolate;position:relative}
-#about .main-photo>img,#about .main-photo>video{inset:0;object-fit:cover;height:100%}
-.film-shell:before{content:"";position:absolute;inset:-15px 16px 16px -15px;border:1px solid #dcc69985;border-radius:3px}
+#about .bio-picture{grid-column:1;grid-row:1;position:relative}
+.bio-frame{overflow:hidden;border-radius:3px;position:relative}
+#prices .film-crop>img,#prices .film-crop>video{position:absolute;inset:0;object-fit:cover;height:100%;width:100%}
+.bio-picture:before{content:"";position:absolute;inset:-15px 16px 16px -15px;border:1px solid #dcc69985;border-radius:3px}
 .progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:#fffcf569}
 .progress i{display:block;height:100%;background:#fff3d2;transform:scaleX(0);transform-origin:0;transition:transform .27s linear}
 .film-titles b{font:400 clamp(22px,6.5cqw,42px) title,serif}
@@ -838,18 +838,17 @@ dialog .button{font-size:16px}
 @media(max-width:760px){
 #about,#prices,#lesson,#lips,#gift,#sketch,#school .cover,#contacts,#tuition,#answers,#faq,.gift-grid,.curriculum{grid-template-columns:minmax(0,1fr);gap:28px}
 #about{padding-block:56px;gap:34px}
-#about .bio,#about .film-shell,#prices .side-pic,#prices .rows,#lesson .side-pic,#lesson .rows{grid-column:1;grid-row:auto}
-#studio .profile .main-photo{aspect-ratio:1/1.035}
+#about .bio,#about .bio-picture,#prices .side-pic,#prices .rows,#lesson .side-pic,#lesson .rows{grid-column:1;grid-row:auto}
 #about .role,#gift p{font-size:17px}
 #about .numbers{margin:24px 0 14px;padding-top:22px;gap:40px}
 .numbers>div{max-width:9.5em}
 #about a.text{margin:0}
-.film-shell:before{inset:-8px 8px 8px -8px}
+.bio-picture:before{inset:-8px 8px 8px -8px}
 #about:after,#gift:after,#conference:after{background-size:100%;background-position:bottom right;opacity:.34}
 #about h2,#gift h2{margin-block:16px}
 #about h2 em{white-space:nowrap}
-#about .film-titles>div{left:5%;right:20%}
-#about .film-titles span{font-size:12px}
+#studio #prices .film-titles>div{left:5%;right:5%}
+#studio #prices .film-titles span{font-size:12px}
 #prices{margin-block:62px 70px}
 #prices .side-pic{aspect-ratio:1.42;order:2;max-width:100%}
 #prices .side-pic img{object-position:50% 36%}
@@ -950,7 +949,7 @@ dialog h2{font-size:29px}dialog{padding-inline:22px}
 @keyframes pageRise{from{opacity:.15;transform:translateY(23px)}to{opacity:1;transform:translateY(0)}}
 @keyframes filmWipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-15%)}}
 @keyframes drift{from{opacity:.1;translate:0 28px}to{opacity:1;translate:0 0}}
-.film-shell.seen .main-photo,#workshot.seen>img,#lesson .side-pic.seen img{animation:filmWipe 1.22s var(--ease) both}
+.bio-picture.seen .bio-frame,#workshot.seen .film-crop,#lesson .side-pic.seen img{animation:filmWipe 1.22s var(--ease) both}
 .curriculum article.seen,#about .bio.seen,.sketch-art.seen{animation:drift 1s var(--ease) both}
 .curriculum article:nth-child(2){animation-delay:.1s}.curriculum article:nth-child(3){animation-delay:.2s}
 #school .cover .study-print{animation:drift 1s .18s var(--ease) both}
@@ -1073,6 +1072,24 @@ body:not(.in-cover) #reserve{width:80px;right:calc(4% + 40px)}
 }
 @media(min-width:761px){#gift .horse{border-radius:clamp(15px,1.6vw,32px)}}
 
+/* 19.12.2026 · Портрет Марии и видео в прайсе */
+#about .bio-picture{width:100%;max-width:452px;justify-self:center}
+.bio-frame{aspect-ratio: .84;background:#cbb6a0}
+.bio-frame img{position:absolute;width:208%;max-width:none;height:auto;top:-46%;left:0}
+#prices .film-shell{position:absolute;inset:0;z-index:1;transition:opacity .35s ease}
+#prices .film-crop{position:absolute;inset:0;overflow:hidden;border-radius:3px;background:#efe2da}
+#prices .film-crop>img{object-position:50% 30%}
+#prices .film-titles{background:linear-gradient(0deg,#190605bd,transparent 36%)}
+#prices .stamp{z-index:2;transition:opacity .32s}
+#workshot.has-choice .film-shell,#workshot:not(.has-choice) .stamp{opacity:0;pointer-events:none}
+@media(max-width:760px){
+ #about .bio-picture{max-width:410px}
+ .bio-frame{aspect-ratio:.95}
+ .bio-frame img{top:-53%}
+ #prices .side-pic{aspect-ratio:1/1.035}
+ #prices .side-pic.has-choice>img{object-position:50% 36%}
+}
+
 </style></head>
 <body>
 <div id="arrival" hidden aria-hidden="true"><canvas id="orbit" aria-hidden="true"></canvas>
@@ -1178,10 +1195,10 @@ body:not(.in-cover) #reserve{width:80px;right:calc(4% + 40px)}
   <div class="numbers"><div><strong>2018</strong>год открытия студии в Самаре</div><div><strong>5 000<sup>+</sup></strong>работ сделано за это время</div></div>
   <a class="text" href="#school">Перейти в школу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
  </div>
- <div class="film-shell"><div class="main-photo"><img src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Перманентный макияж. Работа студии" loading="lazy"><video id="leadFilm" data-film="assets/studio-film.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><div class="film-titles" aria-hidden="true"><div><b>Взгляд</b><span>Тонкая линия у ресниц<br>или мягкая стрелка?</span></div><div><b>Брови</b><span>Подбираем ширину<br>и изгиб под черты лица.</span></div><div><b>Губы</b><span>От лёгкого оттенка<br>до насыщенного цвета.</span></div></div></div><div class="progress"><i></i></div></div>
+ <div class="bio-picture"><div class="bio-frame"><img src="assets/mf-event.webp" alt="Мария Федорова в белом костюме с букетом цветов" width="960" height="1280" loading="lazy"></div></div>
 </section>
 <dialog id="selection" aria-labelledby="selectionTitle"><h2 id="selectionTitle">Подборка <em>работ</em></h2><p>Обсудите с Марией, какие детали этих работ вы хотели бы повторить.</p><div id="pickGrid"></div><button id="askAbout" class="button primary">Обсудить с Марией <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><p class="fine">Ссылка на выбранные фото появится в тексте заявки.</p></dialog>
-<section id="prices" class="frame card two"><div class="side-pic" id="workshot"><img src="assets/m2561.webp" srcset="assets/m2561s.webp 540w, assets/m2561.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Макияж губ крупным планом" loading="lazy"><div class="stamp"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.4 9 15 10.6 24 12 15 13.4 13.4 15 12 24 10.6 15 9 13.4 0 12 9 10.6 10.6 9 12 0Z"/></svg><span>Работы студии</span></div></div>
+<section id="prices" class="frame card two"><div class="side-pic" id="workshot"><img src="assets/m2561.webp" srcset="assets/m2561s.webp 540w, assets/m2561.webp 1086w" sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 620px" alt="Макияж губ крупным планом" loading="lazy"><div class="film-shell"><div class="film-crop"><img src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 94vw, (max-width:1400px) 40vw, 610px" alt="Перманентный макияж. Работа студии" loading="lazy"><video id="leadFilm" data-film="assets/studio-film.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><div class="film-titles" aria-hidden="true"><div><b>Взгляд</b><span>Тонкая линия у ресниц<br>или мягкая стрелка?</span></div><div><b>Брови</b><span>Подбираем ширину<br>и изгиб под черты лица.</span></div><div><b>Губы</b><span>От лёгкого оттенка<br>до насыщенного цвета.</span></div></div></div><div class="progress"><i></i></div></div><div class="stamp"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.4 9 15 10.6 24 12 15 13.4 13.4 15 12 24 10.6 15 9 13.4 0 12 9 10.6 10.6 9 12 0Z"/></svg><span>Работы студии</span></div></div>
 <div class="rows"><span class="label">Перманентный макияж</span><h2>Услуги <em>и цены</em></h2><div class="lines"><details class="rate"><summary><span>Брови</span><b>13 000 ₽</b></summary><div><p>Обсудим изгиб, ширину и насыщенность цвета. Можно показать Марии, как вы обычно оформляете брови.</p><button class="button compact" data-book="s0">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Губы</span><b>13 000 ₽</b></summary><div><p>Для тех, кто хочет подчеркнуть контур и добавить цвета. Возьмите с собой любимую помаду, чтобы было проще объяснить пожелания.</p><button class="button compact" data-book="s1">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Губы 3D</span><b>15 000 ₽</b></summary><div><p>Обсудите с Марией, как с помощью переходов оттенков создать акцент на объёме губ.</p><button class="button compact" data-book="s2">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Межресничная линия</span><b>7 000 ₽</b></summary><div><p>Акцент вдоль линии роста ресниц. Подходит тем, кто в повседневном макияже обходится без стрелок.</p><button class="button compact" data-book="s3">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Стрелка с растушёвкой</span><b>13 000 ₽</b></summary><div><p>Для тех, кто любит мягкую подводку. На консультации обсудим форму хвостика, ширину линии и степень растушёвки.</p><button class="button compact" data-book="s4">Выбрать эту услугу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details></div><button class="button outline" data-book="consult">Подобрать процедуру<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a href="#sketch" class="text sketch-link">Примерить эскиз онлайн <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></section>
 <section class="section" id="gallery" aria-label="Галерея работ">
  <div class="frame head"><h2>Галерея <em>работ</em></h2>
@@ -1652,7 +1669,7 @@ $('#cert').addEventListener('focusin',preventPopup)
 const film=$('#leadFilm')
 let filmVisible=false, stopRequested=reduced.matches||!!navigator.connection?.saveData
 function syncFilm(){
- if(!filmVisible||document.hidden||$('dialog[open]')||stopRequested){film.pause();return}
+ if(!filmVisible||document.hidden||$('dialog[open]')||stopRequested||$('#prices details[open]')){film.pause();return}
  if(!film.hasAttribute('src'))film.src=film.dataset.film
  film.muted=true
  film.play().catch(()=>{})
@@ -1997,6 +2014,8 @@ document.fonts.ready.then(()=>{paintCard();fitReserve()})
  let source='',count=0
  function preview(){
   const row=$('#prices details[open]'),j=all('#prices details').indexOf(row),id=pics[j]||'m2561'
+  work.classList.toggle('has-choice',!!row)
+  syncFilm()
   if(source===id)return
   const key=++count
   source=id
@@ -2024,7 +2043,7 @@ document.fonts.ready.then(()=>{paintCard();fitReserve()})
   card.style.setProperty('--ry',x*20+'deg');card.style.setProperty('--rx',-y*20+'deg');card.style.setProperty('--shine',x*130+50+'%')
  })
  card.onpointerleave=()=>{card.style.removeProperty('--ry');card.style.removeProperty('--rx');card.style.removeProperty('--shine')}
- const slides=all('#school .curriculum article,#lesson .side-pic,.film-shell,#workshot,#gift .horse,#conference .conf-photos,#about .bio,.sketch-art')
+ const slides=all('#school .curriculum article,#lesson .side-pic,.bio-picture,#workshot,#gift .horse,#conference .conf-photos,#about .bio,.sketch-art')
  const reveal=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('seen');reveal.unobserve(e.target)}},{threshold:.1})
  slides.forEach(el=>reveal.observe(el))
  let lastY=-120,scheduled=false
