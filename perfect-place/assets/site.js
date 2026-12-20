@@ -12,7 +12,7 @@ var op=$$('[data-open]');
 if(op.length)try{
   var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
   var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],d=D.indexOf(p.weekday),t=(+p.hour%24)*60+ +p.minute;
-  var H=[null,[540,1140],[540,1140],[540,1140],[540,1140],[540,1140],[540,1020]];
+  var H=window.ppHours||[null,[540,1140],[540,1140],[540,1140],[540,1140],[540,1140],[540,1020]];
   var f=function(m){var h=Math.floor(m/60);return (h%12||12)+':'+('0'+m%60).slice(-2)+(h<12?' am':' pm')};
   var h=H[d],txt,on=false;
   if(h&&t>=h[0]&&t<h[1]){on=true;txt='Open now · until <span class="nw">'+f(h[1])+'</span>'}

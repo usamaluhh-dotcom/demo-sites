@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#faf8f4">
+<title>Управление сайтом · Perfect Place PMU</title>
+<link rel="icon" href="../img/logo.svg"><link rel="stylesheet" href="admin.css?v=26">
+<script defer src="../assets/studio-data.js?v=ccde01d71b57"></script><script defer src="admin.js?v=26"></script>
+</head><body>
+<aside>
+<a class="brand" href="#home"><img src="../img/logo.svg" alt=""><span>Perfect Place PMU<em>by Iryna Sakharova</em></span></a>
+<div class="eyebrow">Управление сайтом</div>
+<nav aria-label="Разделы"></nav>
+<div class="side-bottom"><a href="../" target="_blank" rel="noopener">Открыть сайт ↗</a></div>
+</aside>
+<div class="workspace">
+<header><div id="mode" role="status">Загрузка…</div><button id="view" class="light">Посмотреть сайт</button></header>
+<main aria-live="off"><h1>Загрузка…</h1></main>
+<footer><span id="status" role="status"></span><div><button id="save" class="light">Сохранить</button><button id="send" class="primary">Скачать правки</button></div></footer>
+</div>
+<dialog id="edit" aria-labelledby="editor-title"></dialog>
+<dialog id="preview"><div class="preview-head"><b>Предпросмотр</b><select aria-label="Страница"></select><button id="device" class="light">Телефон</button><button id="close-view" class="icon" aria-label="Закрыть">×</button></div><iframe title="Сайт с правками" sandbox="allow-scripts allow-same-origin"></iframe></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="import" accept="application/json,.json" hidden>
+</body></html>
