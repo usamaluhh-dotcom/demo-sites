@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/title-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/script-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="mf.svg" type="image/svg+xml">
+<link rel="icon" href="mf.svg?v=5" type="image/svg+xml">
 <style>@font-face{font-family:body;src:url(assets/inter-latin.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:body;src:url(assets/inter-cyrillic.woff2);font-weight:100 900;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
 *{box-sizing:border-box}html{--bg:#f5f4f2;--red:#800410;--ink:#23211f;--muted:#625f5b;--line:#dcd9d4;--pad:clamp(28px,4.2vw,68px);--gap:clamp(64px,7.5vw,110px);background:var(--bg);color:var(--ink);scroll-padding-top:96px}body{margin:0;font:400 17px/1.45 body,Arial,sans-serif;letter-spacing:-.012em}::selection{background:#f9d2d1}body:not(.school) .tab-school,.school .tab-studio,[hidden]{display:none!important}
@@ -335,7 +335,6 @@ footer.frame{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
 
 @media(max-width:760px){
  #school .main-photo img{object-position:50% 28%}
- #lesson .side-pic img{object-position:50% 33%}
 }
 /* 18.12.2026 — кнопка записи и переход от монограммы */
 #reserve{
@@ -637,9 +636,9 @@ body.reading header{box-shadow:0 6px 30px -12px #4f261c22}
 .numbers sup{font:400 .62em/1 body,sans-serif;color:#e8c998;margin-left:.13em}
 #prices,#lesson{padding:0;align-items:center;grid-template-columns:1.08fr .92fr;gap:clamp(42px,8vw,152px);margin-block:var(--gap)}
 #prices .rows,#lesson .rows{padding:0;min-width:0;grid-column:1;grid-row:1}
-#prices .side-pic,#lesson .side-pic{grid-column:2;min-height:0;aspect-ratio:4/5.1;width:100%;overflow:visible;align-self:center}
-#prices .side-pic:before,#lesson .side-pic:before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid #b6935c8f;z-index:-1}
-#prices .side-pic img,#lesson .side-pic img{object-position:50% 32%;inset:0;border-radius:3px}
+#prices .side-pic{grid-column:2;min-height:0;aspect-ratio:4/5.1;width:100%;overflow:visible;align-self:center}
+#prices .side-pic:before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid #b6935c8f;z-index:-1}
+#prices .side-pic img{object-position:50% 32%;inset:0;border-radius:3px}
 .stamp{position:absolute;bottom:-26px;left:-5%;padding:15px 24px;display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--rim);font:italic 24px/1.24 cg,Georgia,serif;letter-spacing:-.03em;transform:rotate(-5deg);box-shadow:0 7px 18px #4a230916}
 .rows h2{margin:24px 0 32px}
 .rows .button,.rows .sketch-link{margin:28px 18px 0 0;display:inline-flex;vertical-align:middle}
@@ -685,10 +684,6 @@ details p{font-size:16px;line-height:1.5;max-width:29em}
 .sketch .zones{gap:10px;margin:24px 0}
 .sketch .zones button{font-size:16px;min-width:23%}
 .sketch .fine{max-width:26em}
-.sketch-art{width:90%;max-width:376px;margin:4px auto -2.4vw 0}
-.sketch-art svg{width:100%;height:auto;overflow:visible}
-.sketch-art [data-ink]{stroke:#915e48;fill:#c18365;fill-opacity:.18;stroke-width:1.2;transition:stroke .48s,fill-opacity .48s}
-.sketch-art[data-zone="1"] [data-ink="1"],.sketch-art[data-zone="0"] [data-ink="0"],.sketch-art[data-zone="2"] [data-ink="2"]{stroke:#800410;fill:url(#inkrose);fill-opacity:1;stroke-width:1.8}
 #lips{padding:0;background:none;align-items:center;gap:var(--pad);margin-bottom:var(--gap)}
 #lips .lip-story{padding:0}
 #lips h2{font-size:clamp(38px,3.95vw,64px);margin:26px 0}
@@ -737,10 +732,6 @@ input,select,textarea{border-radius:8px;background:#fffefa;padding:14px 16px;bor
 #school .school-art{grid-column:2;grid-row:1/3;position:relative;overflow:visible;align-self:center;aspect-ratio:.89;width:100%;min-height:420px}
 .school-art>img{border-radius:3px;inset:0;object-position:center 30%}
 .school-art:before{content:"";position:absolute;inset:-12px -12px 12px 12px;border:1px solid #c7a169}
-.study-print{width:36%;position:absolute;bottom:-3%;left:-10%;transform:rotate(-7deg);box-shadow:0 5px 22px -2px #260d073c;background:white;padding:7px;transition:transform .65s var(--ease)}
-.school-art:hover .study-print{transform:rotate(-3deg) translateY(-8px)}
-.main-photo .study-print img{position:static;width:100%;height:auto;aspect-ratio:.92;object-position:50% 55%}
-.study-print .brand-mf{width:27%;margin:4% auto 0;display:block;height:auto;color:var(--red);stroke-width:3}
 #school .cover-cta{padding:0;margin:30px 0 0;align-self:start}
 .kit{padding:16px 0;border:0;border-block:1px solid var(--line);border-radius:0;background:none;gap:18px;max-width:88%;font-size:clamp(17px,1.46vw,22px)}
 .kit:hover{background:none;border-color:var(--rim)}
@@ -752,8 +743,7 @@ input,select,textarea{border-radius:8px;background:#fffefa;padding:14px 16px;bor
 .curriculum small{font:400 38px/.95 cg,serif;font-style:italic;color:var(--gold)}
 .curriculum h3{color:var(--wine);margin:30px 0 15px;font-size:clamp(24px,2vw,35px);letter-spacing:-.03em}
 #lesson{padding-block:clamp(56px,6vw,115px);grid-template-columns:.92fr 1fr}
-#lesson .side-pic{grid-column:1}
-#lesson .rows{grid-column:2}
+#lesson .rows{grid-column:1}
 #lesson ol{margin:22px 0 0;list-style:none;counter-reset:list;padding:0}
 #lesson li{counter-increment:list;display:flex;gap:20px;align-items:baseline;border-top:1px solid var(--line);padding-block:15px}
 #lesson li:before{content:counter(list,decimal-leading-zero);color:var(--wine);font-family:title,serif;font-size:14px}
@@ -787,8 +777,8 @@ dialog .button{font-size:16px}
 @media(max-width:1100px){
 #about .bio{padding-right:0}
 #prices,#lesson{gap:5.4vw}
-#prices .side-pic,#lesson .side-pic{aspect-ratio:.73}
-#prices .side-pic:before,#lesson .side-pic:before{inset:9px -9px -9px 9px}
+#prices .side-pic{aspect-ratio:.73}
+#prices .side-pic:before{inset:9px -9px -9px 9px}
 .rows h2{margin-block:20px}
 #about h2{font-size:clamp(36px,4.35vw,48px)}
 #gift{gap:5%}
@@ -801,7 +791,7 @@ dialog .button{font-size:16px}
 @media(max-width:760px){
 #about,#prices,#lesson,#lips,#gift,#sketch,#school .cover,#contacts,#tuition,#answers,#faq,.gift-grid,.curriculum{grid-template-columns:minmax(0,1fr);gap:28px}
 #about{padding-block:56px;gap:34px}
-#about .bio,#about .bio-picture,#prices .side-pic,#prices .rows,#lesson .side-pic,#lesson .rows{grid-column:1;grid-row:auto}
+#about .bio,#about .bio-picture,#prices .side-pic,#prices .rows,#lesson .rows{grid-column:1;grid-row:auto}
 #about .role,#gift p{font-size:17px}
 #about .numbers{margin:24px 0 14px;padding-top:22px;gap:40px}
 .numbers>div{max-width:9.5em}
@@ -842,7 +832,6 @@ summary:after{width:22px;height:22px}
 #sketch{display:block;padding:32px 23px}
 #sketch>div:first-child{position:relative}
 #sketch h2{font-size:clamp(30px,8vw,40px);max-width:6.4em;margin:22px 0}
-.sketch-art{position:absolute;width:48%;right:-5%;bottom:3%;margin:0}
 .sketch .zones{gap:6px;margin:20px 0}
 .sketch .zones button{padding-inline:13px;font-size:15px;flex:1}
 .sketch .button{width:100%}
@@ -872,7 +861,6 @@ summary:after{width:22px;height:22px}
 #school .school-art:before{inset:-7px -7px 7px 7px}
 .kit{max-width:none;margin-top:22px;padding:12px 0;gap:12px}
 .kit small{font-size:13px}
-.study-print{width:33%;padding:5px;left:-9%;bottom:-5%}
 #base{margin-top:95px}
 #base .head{align-items:start;gap:18px}
 #base h2{font-size:clamp(31px,8vw,43px)}
@@ -882,7 +870,6 @@ summary:after{width:22px;height:22px}
 .curriculum h3{margin:0 0 12px}
 .curriculum small{position:absolute;top:26px;left:0;font-size:28px}
 #lesson{padding-block:52px}
-#lesson .side-pic{order:1;aspect-ratio:1.15}
 #lesson .rows{order:0}
 #lesson .button{margin-right:0}
 #tuition>div:first-child{position:static}
@@ -912,10 +899,9 @@ dialog h2{font-size:29px}dialog{padding-inline:22px}
 @keyframes pageRise{from{opacity:.15;transform:translateY(23px)}to{opacity:1;transform:translateY(0)}}
 @keyframes filmWipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-15%)}}
 @keyframes drift{from{opacity:.1;translate:0 28px}to{opacity:1;translate:0 0}}
-.bio-picture.seen .bio-frame,#workshot.seen .film-crop,#lesson .side-pic.seen img{animation:filmWipe 1.22s var(--ease) both}
-.curriculum article.seen,#about .bio.seen,.sketch-art.seen{animation:drift 1s var(--ease) both}
+.bio-picture.seen .bio-frame,#workshot.seen .film-crop{animation:filmWipe 1.22s var(--ease) both}
+.curriculum article.seen,#about .bio.seen,#lesson .lesson-plan.seen{animation:drift 1s var(--ease) both}
 .curriculum article:nth-child(2){animation-delay:.1s}.curriculum article:nth-child(3){animation-delay:.2s}
-#school .cover .study-print{animation:drift 1s .18s var(--ease) both}
 #conference .conf-photos.seen{animation:drift .95s var(--ease) both}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
@@ -998,7 +984,7 @@ body:not(.in-cover) #reserve{height:44px;top:calc(var(--bar-y,0px) + 11px)}
 .eyeline{letter-spacing:.1em}
 #studio .main-photo .film-titles span{font-size:12px}
 #about .bio .numbers{gap:18px}
-#prices .side-pic,#lesson .side-pic{aspect-ratio:.69}
+#prices .side-pic{aspect-ratio:.69}
 #studio #prices .rows>.button{margin:18px 12px 0 0}
 #studio #prices .sketch-link{margin:14px 0 0 0}
 #gift .horse{border-radius:18px}
@@ -1051,6 +1037,34 @@ body:not(.in-cover) #reserve{width:80px;right:calc(4% + 40px)}
  .bio-frame img{top:-53%}
  #prices .side-pic{aspect-ratio:1/1.035}
  #prices .side-pic.has-choice>img{object-position:50% 36%}
+}
+
+/* 21.12.2026 — школа, открытый урок и выбор оттенка */
+#lesson{align-items:start}
+#lesson .rows p{max-width:28em}
+#lesson .lesson-plan{min-width:0}
+#lesson ol{margin:0}
+#lesson li:last-child{border-bottom:1px solid var(--line)}
+#lesson li:before{font:italic 26px/1 cg,Georgia,serif}
+#lesson .button{margin:28px 0 0}
+#sketch>div:first-child{align-self:start}
+#sketch h2{max-width:9em}
+#lips .lip-views img:first-child{object-position:61% 50%;transform:scale(1.2);transform-origin:50% 40%}
+#lips .lip-switch{bottom:14px}
+#prices #workshot>img[src$="/m9002.webp"]{object-position:54% 50%}
+#works .ribbon img[src$="/m9002.webp"]{object-position:55% 50%;scale:1.2}
+#pickGrid img[src$="/m9002.webp"]{object-position:60% 50%}
+#viewer:has(#selectionTools:not([hidden])) img[src$="/m9002.webp"]{width:min(92vw,56dvh);height:auto;aspect-ratio:.73;object-fit:cover;object-position:53% 50%}
+@media(max-width:760px){
+ #school .school-art{margin:7px auto 0 0;width:calc(100% - 7px)}
+ #lesson{gap:22px}
+ #lesson .button{width:100%;margin-top:23px}
+ #base{margin-top:68px}
+ #lips .lip-switch{bottom:10px}
+ #sketch h2{max-width:100%;margin:18px 0}
+ #lips .lip-views img:first-child{object-position:78% 50%;transform:scale(1.34);transform-origin:55% 51%}
+ #prices #workshot>img[src$="/m9002.webp"]{object-position:88% 50%}
+ #orderGift{width:100%}
 }
 /* 19.12.2026 · Монограмма и жемчужина */
 #arrival{position:fixed;inset:0;z-index:30;overflow:hidden;isolation:isolate;cursor:default}
@@ -1322,27 +1336,7 @@ html.soft-open .cover-book span,html.soft-open .cover-book svg{opacity:1}
  </div></section>
  <dialog id="diaryPlayer" aria-labelledby="dayTitle"><h3 id="dayTitle"></h3><video controls playsinline preload="none"></video><p id="dayNote" aria-live="polite"></p><div class="head"><button class="text" data-day="-1">← Назад</button><span></span><button class="text" data-day="1">Далее →</button></div></dialog>
 <section class="frame card sketch" id="sketch">
- <div><span class="label">Онлайн · до визита</span><h2>Примерка эскиза <em>по фото</em></h2><div class="sketch-art" aria-hidden="true"><svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
- <defs>
- <radialGradient id="pearl" cx=".36" cy=".32" r=".68"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f7e6cf"/><stop offset=".87" stop-color="#bb8f6a"/><stop offset="1" stop-color="#ffe8be"/></radialGradient>
- <linearGradient id="inkrose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d88471"/><stop offset=".8" stop-color="#7b0816"/></linearGradient></defs>
- <g stroke="#b09061" stroke-width=".7" opacity=".84">
-  <ellipse cx="208" cy="147" rx="193" ry="74" transform="rotate(-29 208 147)"/>
-  <ellipse cx="208" cy="147" rx="198" ry="65" transform="rotate(-22 208 147)" stroke-dasharray="1 4"/>
-  <circle cx="41" cy="210" r="6" fill="url(#pearl)"/><circle cx="329" cy="48" r="9" fill="url(#pearl)"/>
- </g>
- <g stroke="#733625" stroke-width="1.25">
-  <path d="M314 284C178 278 275 198 282 153C297 115 269 80 251 55C225 19 180 22 160 48M138 75C131 83 136 98 133 107C131 116 139 124 136 136Q133 149 114 165Q106 172 122 176Q133 179 126 188M129 202Q124 205 129 210Q134 215 131 222C126 244 155 237 168 233Q200 221 219 196M153 235C165 250 157 275 135 292"/>
-  <path d="M62 278C188 257 31 182 98 74Q116 44 168 30C226 4 269 30 298 74C321 111 305 156 298 177Q267 259 347 269M118 253C59 187 85 94 137 78C192 62 207 25 243 40M231 30C263 58 236 132 257 150M256 156C272 117 278 175 251 183" stroke-width=".9"/>
-  <path d="M169 100C159 93 133 106 130 99Q120 67 167 55M143 174Q151 168 143 166M133 176Q138 170 144 173M116 167L122 170M192 145Q204 140 211 135M122 208Q126 211 132 210" opacity=".55"/>
-  <path d="M267 43C301 71 316 108 294 172C271 236 312 252 332 246M147 50C113 61 75 110 86 161C97 207 126 215 123 256M282 186Q263 244 296 255" stroke-width=".71"/>
-  <circle cx="251" cy="184" r="8" fill="url(#pearl)" stroke="#bc9565"/>
- </g>
- <g data-ink="0"><path pathLength="1" d="M151 111C168 98 191 89 216 110Q190 96 162 116Q150 122 151 111Z"/><path pathLength="1" d="M129 115Q125 110 118 109Q127 108 131 110Z"/></g>
- <g data-ink="2"><path pathLength="1" d="M152 136C166 127 174 119 204 123C192 125 180 145 152 136Z" fill="none"/><path pathLength="1" d="M155 134Q174 119 191 123Q202 124 211 115Q205 128 187 126Q170 124 155 134Z"/><path pathLength="1" d="M163 130Q169 143 177 126Q170 126 163 130M195 122L201 115L197 123M188 122L193 116L190 124"/></g>
- <g data-ink="1"><path pathLength="1" d="M123 192Q128 187 133 190Q140 184 150 189Q159 192 171 190C153 199 143 206 128 201Q122 199 123 192Z"/><path pathLength="1" d="M124 194Q131 196 139 193Q150 192 165 191" stroke="#ffedd6" fill="none"/></g>
-</svg>
-</div></div>
+ <div><span class="label">Онлайн · до визита</span><h2>Примерка эскиза <em>по фото</em></h2></div>
  <div><p>Отправьте Марии в Telegram портрет при дневном свете без фильтров. Расскажите, что хочется подчеркнуть. Мария подберёт оттенок и пришлёт ваше фото с эскизом перманентного макияжа.</p>
  <div class="zones" role="group" aria-label="Что хотите примерить?"><button aria-pressed="true" data-link="https://t.me/Maria_Fedorova_15?text=%D0%9C%D0%B0%D1%80%D0%B8%D1%8F%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D1%8D%D1%81%D0%BA%D0%B8%D0%B7%20%D0%BF%D0%BE%20%D1%84%D0%BE%D1%82%D0%BE.%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%B1%D1%80%D0%BE%D0%B2%D0%B8.">Брови</button><button aria-pressed="false" data-link="https://t.me/Maria_Fedorova_15?text=%D0%9C%D0%B0%D1%80%D0%B8%D1%8F%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D1%8D%D1%81%D0%BA%D0%B8%D0%B7%20%D0%BF%D0%BE%20%D1%84%D0%BE%D1%82%D0%BE.%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%B3%D1%83%D0%B1%D1%8B.">Губы</button><button aria-pressed="false" data-link="https://t.me/Maria_Fedorova_15?text=%D0%9C%D0%B0%D1%80%D0%B8%D1%8F%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D1%8D%D1%81%D0%BA%D0%B8%D0%B7%20%D0%BF%D0%BE%20%D1%84%D0%BE%D1%82%D0%BE.%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%B2%D0%B5%D0%BA%D0%B8.">Веки</button></div>
  <a id="toSketch" class="button primary" href="https://t.me/Maria_Fedorova_15" target="_blank" rel="noopener">Открыть Telegram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
@@ -1355,7 +1349,7 @@ html.soft-open .cover-book span,html.soft-open .cover-book svg{opacity:1}
 <div class="gift-grid"><div class="gift-left">
 <button type="button" class="flipper" aria-label="Перевернуть сертификат" aria-pressed="false"><span class="gift-paper"><canvas id="front" width="1600" height="1000"></canvas><canvas id="back" width="1600" height="1000"></canvas></span></button>
 <div class="gift-buttons"><button id="turn"><svg viewBox="0 0 24 24"><path d="M3 8q9-12 18 0M21 3v5h-5m5 8q-9 12-18 0M3 21v-5h5"/></svg><span>Перевернуть</span></button><button id="saveCard"><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Скачать макет</button></div>
-<p class="fine">Предпросмотр. Макет не&nbsp;подтверждает оплату.</p></div>
+<p class="fine">Это образец. Готовый сертификат выдаёт Мария.</p></div>
 <div class="cert-options">
 <p class="micro">01 &nbsp; Оформление</p>
 <div class="looks"><button data-cover="folk" aria-pressed="true"><img loading="lazy" src="assets/folk.webp" alt="">Роспись</button><button aria-pressed="false" data-cover="horse"><img loading="lazy" src="assets/horse.webp" alt="">Жемчуг</button><button data-cover="peony" aria-pressed="false"><img loading="lazy" src="assets/peony.webp" alt="">Пион</button></div>
@@ -1366,51 +1360,47 @@ html.soft-open .cover-book span,html.soft-open .cover-book svg{opacity:1}
 <p class="micro">03 &nbsp; Личная подпись</p><div class="names"><label class="field">Кому<input id="recipient" autocomplete="off" placeholder="Имя" maxlength="24"></label><label class="field">От кого<input id="sender" placeholder="Имя" maxlength="24" autocomplete="off"></label></div>
 <label class="field">Пожелание на обороте<textarea id="wish" rows="2" maxlength="108" placeholder="Напишите несколько тёплых слов"></textarea></label>
 <button class="text-link" id="previewGift">Посмотреть макет ↑</button>
-<button class="button primary" id="orderGift">Согласовать с Марией <svg viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></button>
-<p class="fine">Номинал, срок действия и&nbsp;способ оплаты согласуйте в&nbsp;Telegram. Текст можно изменить перед отправкой.</p>
+<a class="button primary" id="orderGift" href="https://t.me/Maria_Fedorova_15" target="_blank" rel="noopener noreferrer">Оформить в&nbsp;Telegram <svg viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+<p class="fine">В&nbsp;чате с&nbsp;Марией откроется готовое сообщение. Проверьте его и&nbsp;отправьте. На&nbsp;сайте оплачивать ничего не&nbsp;нужно.</p>
 </div></div></div></section>
-<section class="frame section faq" id="faq"><h2>Частые <em>вопросы</em></h2><div class="lines"><details><summary>Как подготовиться к консультации?</summary><p>Выберите несколько работ, которые вам нравятся. Расскажите, что именно хотите подчеркнуть, и покажите, как обычно делаете макияж.</p></details><details><summary>У меня уже есть перманент. Что делать?</summary><p>Сначала обсудите с Марией предыдущую работу и желаемый результат. В переписке мастер подскажет, какие фотографии ей нужны.</p></details><details><summary>Чем отличается межресничная линия от стрелки?</summary><p>Межресничная линия идёт вдоль корней ресниц. У стрелки с растушёвкой есть мягкий переход цвета и хвостик за внешним уголком глаза.</p></details><details><summary>Как оформить сертификат?</summary><p>Выберите оформление и процедуру или укажите сумму. Добавьте имя и пожелание. Условия, оплату и выдачу сертификата согласуйте с Марией в Telegram.</p></details></div></section></div>
+<section class="frame section faq" id="faq"><h2>Частые <em>вопросы</em></h2><div class="lines"><details><summary>Как подготовиться к консультации?</summary><p>Выберите несколько работ, которые вам нравятся. Расскажите, что именно хотите подчеркнуть, и покажите, как обычно делаете макияж.</p></details><details><summary>У меня уже есть перманент. Что делать?</summary><p>Сначала обсудите с Марией предыдущую работу и желаемый результат. В переписке мастер подскажет, какие фотографии ей нужны.</p></details><details><summary>Чем отличается межресничная линия от стрелки?</summary><p>Межресничная линия идёт вдоль корней ресниц. У стрелки с растушёвкой есть мягкий переход цвета и хвостик за внешним уголком глаза.</p></details><details><summary>Как оформить сертификат?</summary><p>Выберите оформление и процедуру или укажите сумму. Добавьте имя и пожелание. Нажмите «Оформить в&nbsp;Telegram» и&nbsp;отправьте готовое сообщение. Срок действия, оплату и&nbsp;получение обсудите с&nbsp;Марией в&nbsp;чате.</p></details></div></section></div>
 <div id="school" hidden>
 <section class="frame cover"><div class="cover-text"><span class="label">Школа Марии Федоровой · Самара</span><h1>Базовый курс <em>перманентного макияжа</em></h1><p>Начните с первых штрихов и перейдите к практике на моделях в студии.</p><button class="kit" data-book="c0"><svg viewBox="0 0 24 24"><path d="M3 12h18v-4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 6 -3 12 8C18 -3 23 8 12 8Z"/></svg><span>Стартовый набор в подарок<small>При записи на базовый курс с нуля</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
-<div class="main-photo school-art"><img loading="lazy" src="assets/mf-practice.webp" srcset="assets/mf-practices.webp 500w, assets/mf-practice.webp 960w" sizes="(max-width:760px) 92vw, 580px" alt="Практика на модели в школе Марии Федоровой"><div class="study-print"><img loading="lazy" src="assets/gradpic2882s.webp" alt="Материалы школы и кейс"><svg class="brand-mf" viewBox="510 395 128 120" aria-hidden="true">
-  <path class="mf-ring" d="M527 475 A55 55 0 1 1 532 485"/>
-  <path d="M514 483 C546 484 551 451 571 410 Q578 397 576 413 L566 477 Q565 485 570 475 L588 425 L584 477"/>
-  <path d="M630 457 C607 457 575 456 575 475 C575 487 599 481 598 472 M623 457 C603 462 602 501 580 501 C570 501 566 493 571 492 M596 480 L613 478 M616 474 L609 484"/>
- </svg></div></div>
+<div class="main-photo school-art"><img loading="lazy" src="assets/mf-practice.webp" srcset="assets/mf-practices.webp 500w, assets/mf-practice.webp 960w" sizes="(max-width:760px) 92vw, 580px" alt="Практика на модели в школе Марии Федоровой"></div>
 <div class="cover-cta"><button class="button primary" data-book="c6">Бесплатный урок<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a class="button outline" href="#base">Программа курса<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></section>
 <section id="base" class="frame section"><div class="head"><h2>Программа <em>на месяц</em></h2><button class="button compact" data-book="c0">Получить программу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
 <div class="curriculum"><article><small>01</small><h3>Подготовка</h3><p>Начнёте с онлайн-подготовки. На очных занятиях разберёте технику и вопросы, которые возникли дома.</p></article><article><small>02</small><h3>Практика</h3><p>Поработаете на моделях, пройдёте стажировку в студии и сможете обратиться за поддержкой после курса.</p></article><article><small>03</small><h3>Первые клиенты</h3><p>Разберёте, как оформить портфолио, назначить цену, найти клиентов в соцсетях и ответить на вопросы о стоимости.</p></article></div></section>
-<section class="frame card two" id="lesson"><div class="side-pic"><img loading="lazy" src="assets/mf-lesson.webp" srcset="assets/mf-lessons.webp 500w, assets/mf-lesson.webp 960w" sizes="(max-width:760px) 92vw, 580px" alt="Построение формы бровей на занятии"></div><div class="rows"><span class="label">Участие бесплатно</span><h2>Открытый <em>урок</em></h2><p>Попробуйте себя в роли мастера перманентного макияжа до записи на базовый курс.</p><ol><li>Посмотрите, как работает мастер.</li><li>Сделайте первые штрихи машинкой под руководством Марии.</li><li>Обсудите практику, расписание и обучение.</li></ol><button class="button primary" data-book="c6">Узнать дату урока<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></section>
+<section class="frame card two" id="lesson"><div class="rows"><span class="label">Участие бесплатно</span><h2>Открытый <em>урок</em></h2><p>Попробуйте себя в роли мастера перманентного макияжа до записи на базовый курс.</p></div><div class="lesson-plan"><ol><li>Посмотрите, как работает мастер.</li><li>Сделайте первые штрихи машинкой под руководством Марии.</li><li>Обсудите практику, расписание и обучение.</li></ol><button class="button primary" data-book="c6">Узнать дату урока<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></section>
 <section class="frame section" id="graduates"><div class="head"><h2>Выпускницы <em>школы</em></h2>
 <div class="arrows"><button data-move="-1" aria-label="Листать назад">←</button><button data-move="1" aria-label="Листать вперёд">→</button></div></div>
 <div class="grad-tabs" role="group" aria-label="Материалы школы"><button aria-pressed="true" aria-controls="grad-videos">Видеоотзывы <small>15</small></button><button aria-pressed="false" aria-controls="grad-photos">Фото из школы <small>18</small></button></div>
 <div class="grad-row" id="grad-videos" data-album>
-<button type="button" data-enlarge data-video="assets/grad2773.mp4" aria-label="Отзыв ученицы · видео 1 из 15, 0:59"><img src="assets/grad2773.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:59</span></button>
-<button type="button" data-enlarge data-video="assets/gradcrown.mp4" aria-label="Отзыв ученицы · видео 2 из 15, 0:55"><img src="assets/gradcrown.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:55</span></button>
-<button type="button" data-enlarge data-video="assets/grad2761.mp4" aria-label="Отзыв ученицы · видео 3 из 15, 0:36"><img src="assets/grad2761.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:36</span></button>
-<button type="button" data-enlarge data-video="assets/grad2776.mp4" aria-label="Отзыв ученицы · видео 4 из 15, 0:44"><img src="assets/grad2776.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:44</span></button>
-<button type="button" data-enlarge data-video="assets/gradcourse.mp4" aria-label="Повышение квалификации · видео 5 из 15, 1:18"><img src="assets/gradcourse.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>1:18</span></button>
-<button type="button" data-enlarge data-video="assets/grad2780.mp4" aria-label="Отзыв ученицы · видео 6 из 15, 0:42"><img src="assets/grad2780.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:42</span></button>
-<button type="button" data-enlarge data-video="assets/grad2764.mp4" aria-label="Отзыв ученицы · видео 7 из 15, 0:55"><img src="assets/grad2764.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:55</span></button>
-<button type="button" data-enlarge data-video="assets/grad2775.mp4" aria-label="Отзыв ученицы · видео 8 из 15, 0:39"><img src="assets/grad2775.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:39</span></button>
-<button type="button" class="round-shot" data-enlarge data-video="assets/gradmodels.mp4" aria-label="После второго дня практики · видео 9 из 15, 0:30"><img src="assets/gradmodels.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:30</span></button>
-<button type="button" data-enlarge data-video="assets/grad2779.mp4" aria-label="Отзыв ученицы · видео 10 из 15, 0:44"><img src="assets/grad2779.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:44</span></button>
-<button type="button" data-enlarge data-video="assets/grad2758.mp4" aria-label="Отзыв ученицы · видео 11 из 15, 1:14"><img src="assets/grad2758.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>1:14</span></button>
-<button type="button" class="round-shot" data-enlarge data-video="assets/gradstudy.mp4" aria-label="Как выбирала обучение · видео 12 из 15, 1:17"><img src="assets/gradstudy.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>1:17</span></button>
-<button type="button" data-enlarge data-video="assets/grad2778.mp4" aria-label="Отзыв ученицы · видео 13 из 15, 0:13"><img src="assets/grad2778.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:13</span></button>
-<button type="button" data-enlarge data-video="assets/grad2763.mp4" aria-label="Работа в тетради · видео 14 из 15, 0:23"><img src="assets/grad2763.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:23</span></button>
-<button type="button" data-enlarge data-video="assets/grad2752.mp4" aria-label="История ученицы · видео 15 из 15, 0:27"><img src="assets/grad2752.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:27</span></button>
+<button type="button" data-enlarge data-video="assets/gradcrown.mp4" aria-label="Отзыв ученицы · видео 1 из 15, 0:55"><img src="assets/gradcrown.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:55</span></button>
+<button type="button" class="round-shot" data-enlarge data-video="assets/gradmodels.mp4" aria-label="После второго дня практики · видео 2 из 15, 0:30"><img src="assets/gradmodels.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:30</span></button>
+<button type="button" class="round-shot" data-enlarge data-video="assets/gradstudy.mp4" aria-label="Как выбирала обучение · видео 3 из 15, 1:17"><img src="assets/gradstudy.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>1:17</span></button>
+<button type="button" data-enlarge data-video="assets/grad2752.mp4" aria-label="История ученицы · видео 4 из 15, 0:27"><img src="assets/grad2752.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:27</span></button>
+<button type="button" data-enlarge data-video="assets/grad2763.mp4" aria-label="Работа в тетради · видео 5 из 15, 0:23"><img src="assets/grad2763.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:23</span></button>
+<button type="button" data-enlarge data-video="assets/grad2773.mp4" aria-label="Отзыв ученицы · видео 6 из 15, 0:59"><img src="assets/grad2773.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:59</span></button>
+<button type="button" data-enlarge data-video="assets/grad2761.mp4" aria-label="Отзыв ученицы · видео 7 из 15, 0:36"><img src="assets/grad2761.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:36</span></button>
+<button type="button" data-enlarge data-video="assets/grad2776.mp4" aria-label="Отзыв ученицы · видео 8 из 15, 0:44"><img src="assets/grad2776.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:44</span></button>
+<button type="button" data-enlarge data-video="assets/gradcourse.mp4" aria-label="Повышение квалификации · видео 9 из 15, 1:18"><img src="assets/gradcourse.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>1:18</span></button>
+<button type="button" data-enlarge data-video="assets/grad2780.mp4" aria-label="Отзыв ученицы · видео 10 из 15, 0:42"><img src="assets/grad2780.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:42</span></button>
+<button type="button" data-enlarge data-video="assets/grad2764.mp4" aria-label="Отзыв ученицы · видео 11 из 15, 0:55"><img src="assets/grad2764.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:55</span></button>
+<button type="button" data-enlarge data-video="assets/grad2775.mp4" aria-label="Отзыв ученицы · видео 12 из 15, 0:39"><img src="assets/grad2775.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:39</span></button>
+<button type="button" data-enlarge data-video="assets/grad2779.mp4" aria-label="Отзыв ученицы · видео 13 из 15, 0:44"><img src="assets/grad2779.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:44</span></button>
+<button type="button" data-enlarge data-video="assets/grad2758.mp4" aria-label="Отзыв ученицы · видео 14 из 15, 1:14"><img src="assets/grad2758.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>1:14</span></button>
+<button type="button" data-enlarge data-video="assets/grad2778.mp4" aria-label="Отзыв ученицы · видео 15 из 15, 0:13"><img src="assets/grad2778.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:13</span></button>
 </div>
 <div class="grad-row" id="grad-photos" data-album hidden>
-<button type="button" data-enlarge aria-label="Увеличить фото · Выпускницы с дипломами и кубками"><img loading="lazy" src="assets/mf-group.webp" srcset="assets/mf-groups.webp 500w, assets/mf-group.webp 941w" sizes="(max-width:760px) 56vw, 400px" alt="Выпускницы с дипломами и кубками"></button>
-<button type="button" data-enlarge aria-label="Увеличить фото · Выпускница с кубком и цветами"><img loading="lazy" src="assets/gradpic2811.webp" srcset="assets/gradpic2811s.webp 500w, assets/gradpic2811.webp 840w" sizes="(max-width:760px) 56vw, 400px" alt="Выпускница с кубком и цветами"></button>
 <button type="button" data-enlarge aria-label="Увеличить фото · Мария с выпускницей школы"><img loading="lazy" src="assets/mf-finish.webp" srcset="assets/mf-finishs.webp 500w, assets/mf-finish.webp 941w" sizes="(max-width:760px) 56vw, 400px" alt="Мария с выпускницей школы"></button>
 <button type="button" data-enlarge aria-label="Увеличить фото · Выпускница с розовым букетом и дипломом"><img loading="lazy" src="assets/gradpicdec3.webp" srcset="assets/gradpicdec3s.webp 500w, assets/gradpicdec3.webp 720w" sizes="(max-width:760px) 56vw, 400px" alt="Выпускница с розовым букетом и дипломом"></button>
+<button type="button" data-enlarge aria-label="Увеличить фото · Выпускница с сертификатами школы"><img loading="lazy" src="assets/gradpic2812.webp" srcset="assets/gradpic2812s.webp 500w, assets/gradpic2812.webp 840w" sizes="(max-width:760px) 56vw, 400px" alt="Выпускница с сертификатами школы"></button>
+<button type="button" data-enlarge aria-label="Увеличить фото · Выпускницы с дипломами и кубками"><img loading="lazy" src="assets/mf-group.webp" srcset="assets/mf-groups.webp 500w, assets/mf-group.webp 941w" sizes="(max-width:760px) 56vw, 400px" alt="Выпускницы с дипломами и кубками"></button>
+<button type="button" data-enlarge aria-label="Увеличить фото · Выпускница с кубком и цветами"><img loading="lazy" src="assets/gradpic2811.webp" srcset="assets/gradpic2811s.webp 500w, assets/gradpic2811.webp 840w" sizes="(max-width:760px) 56vw, 400px" alt="Выпускница с кубком и цветами"></button>
 <button type="button" data-enlarge aria-label="Увеличить фото · Ученицы с Марией в студии"><img loading="lazy" src="assets/mf-class.webp" srcset="assets/mf-classs.webp 500w, assets/mf-class.webp 941w" sizes="(max-width:760px) 56vw, 400px" alt="Ученицы с Марией в студии"></button>
 <button type="button" data-enlarge aria-label="Увеличить фото · Выпускница с наградой и свидетельством"><img loading="lazy" src="assets/gradpic2885.webp" srcset="assets/gradpic2885s.webp 500w, assets/gradpic2885.webp 840w" sizes="(max-width:760px) 56vw, 400px" alt="Выпускница с наградой и свидетельством"></button>
 <button type="button" data-enlarge aria-label="Увеличить фото · Вручение диплома"><img loading="lazy" src="assets/mf-graduate.webp" srcset="assets/mf-graduates.webp 500w, assets/mf-graduate.webp 941w" sizes="(max-width:760px) 56vw, 400px" alt="Вручение диплома"></button>
 <button type="button" data-enlarge aria-label="Увеличить фото · Вручение документов в студии Марии Федоровой"><img loading="lazy" src="assets/gradpic2889.webp" srcset="assets/gradpic2889s.webp 500w, assets/gradpic2889.webp 840w" sizes="(max-width:760px) 56vw, 400px" alt="Вручение документов в студии Марии Федоровой"></button>
-<button type="button" data-enlarge aria-label="Увеличить фото · Выпускница с сертификатами школы"><img loading="lazy" src="assets/gradpic2812.webp" srcset="assets/gradpic2812s.webp 500w, assets/gradpic2812.webp 840w" sizes="(max-width:760px) 56vw, 400px" alt="Выпускница с сертификатами школы"></button>
 <button type="button" data-enlarge aria-label="Увеличить фото · Групповой снимок у микрофонов в студии"><img loading="lazy" src="assets/gradpic2887.webp" srcset="assets/gradpic2887s.webp 500w, assets/gradpic2887.webp 840w" sizes="(max-width:760px) 56vw, 400px" alt="Групповой снимок у микрофонов в студии"></button>
 <button type="button" data-enlarge aria-label="Увеличить фото · Вручение кубка выпускнице школы"><img loading="lazy" src="assets/gradpic2890.webp" srcset="assets/gradpic2890s.webp 500w, assets/gradpic2890.webp 840w" sizes="(max-width:760px) 56vw, 400px" alt="Вручение кубка выпускнице школы"></button>
 <button type="button" data-enlarge aria-label="Увеличить фото · Сертификаты о прохождении обучения"><img loading="lazy" src="assets/gradpic2813.webp" srcset="assets/gradpic2813s.webp 500w, assets/gradpic2813.webp 840w" sizes="(max-width:760px) 56vw, 400px" alt="Сертификаты о прохождении обучения"></button>
@@ -1421,7 +1411,7 @@ html.soft-open .cover-book span,html.soft-open .cover-book svg{opacity:1}
 <button type="button" data-enlarge aria-label="Увеличить фото · Портрет выпускницы школы"><img loading="lazy" src="assets/gradpicdec0.webp" srcset="assets/gradpicdec0s.webp 500w, assets/gradpicdec0.webp 620w" sizes="(max-width:760px) 56vw, 400px" alt="Портрет выпускницы школы"></button>
 <button type="button" data-enlarge aria-label="Увеличить фото · Вручение сертификата базового курса"><img loading="lazy" src="assets/gradpicdec6.webp" srcset="assets/gradpicdec6s.webp 500w, assets/gradpicdec6.webp 720w" sizes="(max-width:760px) 56vw, 400px" alt="Вручение сертификата базового курса"></button>
 </div></section>
-<section id="tuition" class="frame section faq"><div><h2>Стоимость <em>обучения</em></h2><p>Базовые программы для новичков и отдельные занятия для мастеров.</p><button class="text" id="credit">Узнать условия рассрочки <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><div class="lines"><details class="rate"><summary><span>Открытый урок</span><b>Бесплатно</b></summary><div><p>Знакомство с профессией и первые штрихи под руководством Марии.</p><button class="button compact" data-book="c6">Узнать дату урока<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>База по бровям</span><b>60 000 ₽</b></summary><div><p>Первый пакет для тех, кто хочет начать с одной зоны.</p><button class="button compact" data-book="c1">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Базовый курс с нуля</span><b>180 000 ₽</b></summary><div><p>1 месяц. Онлайн-подготовка, очные занятия, практика и продвижение. Стартовый набор в подарок.</p><button class="button compact" data-book="c0">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate" id="masters"><summary><span>Мастер-класс по губам 3D</span><b>35 000 ₽</b></summary><div><p>Для практикующих мастеров, которые хотят отработать технику губ 3D.</p><button class="button compact" data-book="c3">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Мастер-класс «Стрелка с растушёвкой»</span><b>35 000 ₽</b></summary><div><p>Мастер-класс для тех, кто уже работает в перманентном макияже.</p><button class="button compact" data-book="c4">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Бизнес-клуб по маркетингу</span><b>3 000 ₽</b></summary><div><p>Продвижение услуг мастера. Спросите Марию о темах и ближайших встречах.</p><button class="button compact" data-book="c5">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>VIP</span><b>300 000 ₽</b></summary><div><p>2 месяца. Уточните у Марии расписание и формат занятий.</p><button class="button compact" data-book="c2">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details></div></section>
+<section id="tuition" class="frame section faq"><div><h2>Стоимость <em>обучения</em></h2><p>Базовые программы для новичков и отдельные занятия для мастеров.</p><button class="text" id="credit">Запросить ссылку на&nbsp;рассрочку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><div class="lines"><details class="rate"><summary><span>Открытый урок</span><b>Бесплатно</b></summary><div><p>Знакомство с профессией и первые штрихи под руководством Марии.</p><button class="button compact" data-book="c6">Узнать дату урока<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>База по бровям</span><b>60 000 ₽</b></summary><div><p>Первый пакет для тех, кто хочет начать с одной зоны.</p><button class="button compact" data-book="c1">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Базовый курс с нуля</span><b>180 000 ₽</b></summary><div><p>1 месяц. Онлайн-подготовка, очные занятия, практика и продвижение. Стартовый набор в подарок.</p><button class="button compact" data-book="c0">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate" id="masters"><summary><span>Мастер-класс по губам 3D</span><b>35 000 ₽</b></summary><div><p>Для практикующих мастеров, которые хотят отработать технику губ 3D.</p><button class="button compact" data-book="c3">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Мастер-класс «Стрелка с растушёвкой»</span><b>35 000 ₽</b></summary><div><p>Мастер-класс для тех, кто уже работает в перманентном макияже.</p><button class="button compact" data-book="c4">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Бизнес-клуб по маркетингу</span><b>3 000 ₽</b></summary><div><p>Продвижение услуг мастера. Спросите Марию о темах и ближайших встречах.</p><button class="button compact" data-book="c5">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>VIP</span><b>300 000 ₽</b></summary><div><p>2 месяца. Уточните у Марии расписание и формат занятий.</p><button class="button compact" data-book="c2">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details></div></section>
 <section id="answers" class="frame card faq"><h2>Вопросы <em>об обучении</em></h2><div class="lines"><details><summary>Можно ли начать без опыта?</summary><p>Да, базовая программа рассчитана на обучение с нуля. На бесплатном уроке можно попробовать работу с машинкой и задать вопросы до оплаты курса.</p></details><details><summary>Есть ли рассрочка?</summary><p>Да. Срок, график платежей и доступность для конкретной программы уточните у Марии.</p></details><details><summary>Можно изучить только одну зону?</summary><p>Да. Для старта есть отдельная программа по бровям за 60 000 ₽. Для мастеров — занятия по губам 3D и стрелке с растушёвкой.</p></details></div></section>
 <section class="frame section" id="conference" data-album aria-labelledby="conference-title">
 <div class="conf-copy"><span class="label">Конференция</span><h2 id="conference-title">«Дорогие продажи»</h2>
@@ -1699,7 +1689,7 @@ function view(i){
  if(!viewer.open)viewer.showModal();viewer.dispatchEvent(new Event('slide'))
 }
 ;[...photos,...reels].forEach(b=>b.onclick=()=>openWork(b))
-viewer.onclose=stopMovie
+viewer.onclose=()=>{if(!viewer.open)stopMovie()}
 all('[data-view]').forEach(b=>b.onclick=()=>view(current+Number(b.dataset.view)))
 viewer.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();view(current+(e.key==='ArrowRight'?1:-1))}}
 let sx,sy
@@ -1754,7 +1744,8 @@ $('form').onsubmit=e=>{
  let name=guest.value.trim()
  requestText(['Здравствуйте, Мария!',name&&'Меня зовут '+name+'.',message||'Хочу записаться на процедуру «'+rates[+topic.value][0]+'». Подскажите свободное время.',tel&&'Мой телефон '+tel].filter(Boolean).join('\n'))
 }
-draft.oninput=()=>{$('#send').href='https://t.me/Maria_Fedorova_15?text='+encodeURIComponent(draft.value)}
+const telegramDraft=text=>'https://t.me/Maria_Fedorova_15?text='+encodeURIComponent(text)
+draft.oninput=()=>{$('#send').href=telegramDraft(draft.value)}
 function requestText(t){preventPopup();closeAll();draft.value=t;draft.oninput();$('#copy').textContent='Скопировать текст';letter.showModal()}
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(draft.value);$('#copy').textContent='Скопировано'}catch{draft.select();$('#copy').textContent='Выделено для копирования'}}
 let timer=setTimeout(()=>{
@@ -1873,7 +1864,9 @@ function giftData(){
  return {title,value,to:$('#recipient').value.trim(),from:$('#sender').value.trim(),words:$('#wish').value.trim()}
 }
 function paintCard(){
- const {title,value,to,from,words}=giftData(),art=designs[cover].querySelector('img')
+ const data=giftData(),order=$('#orderGift')
+ order.href=telegramDraft(giftMessage(data))
+ const {title,value,to,from,words}=data,art=designs[cover].querySelector('img')
  if(!art.naturalWidth)return
  for(const reverse of [false,true]){
   const ctx=$(reverse?'#back':'#front').getContext('2d')
@@ -1925,10 +1918,17 @@ $('#saveCard').onclick=()=>{
  const a=document.createElement('a');a.download='Сертификат — образец.jpg'
  try{a.href=c.toDataURL('image/jpeg',.94);a.click()}catch{$('.gift-left .fine').textContent='Чтобы скачать образец, откройте автономное демо или сайт в браузере через HTTPS.'}
 }
-$('#orderGift').onclick=()=>{
- if(!checkGift())return
- const {title,value,to,from,words}=giftData()
- requestText(['Здравствуйте, Мария! Хочу согласовать подарочный сертификат.',title+' — '+rub(value),'Дизайн «'+designs[cover].textContent+'»',to&&'Кому — '+to,from&&'От кого — '+from,words&&'Пожелание — '+words,'Подскажите, пожалуйста, условия и способ оплаты.'].filter(Boolean).join('\n'))
+function giftMessage({title,value,to,from,words}){
+ return ['Здравствуйте, Мария! Хочу оформить подарочный сертификат.',
+  freeAmount?'Номинал — '+rub(value):'Процедура — '+title+' ('+rub(value)+')',
+  'Оформление «'+designs[cover].textContent.trim()+'»',
+  to&&'Кому — '+to,from&&'От кого — '+from,words&&'Пожелание — '+words,
+  'Подскажите, пожалуйста, срок действия и как получить сертификат.'].filter(Boolean).join('\n')
+}
+$('#orderGift').onclick=e=>{
+ preventPopup()
+ if(!checkGift()){e.preventDefault();return}
+ e.currentTarget.href=telegramDraft(giftMessage(giftData()))
 }
 document.fonts.ready.then(()=>{paintCard();fitReserve()})
 
@@ -2087,7 +2087,7 @@ document.fonts.ready.then(()=>{paintCard();fitReserve()})
  reset()
 })()
 
-// 19.12.2026 · Обложка и фильм, просмотр выбранного направления, эскиз
+// 19.12.2026 · Обложка и фильм, просмотр выбранного направления
 ;(()=>{
  film.addEventListener('timeupdate',()=>{$('.progress i').style.transform='scaleX('+(film.currentTime/film.duration||0)+')'})
  addEventListener('resize',fitReserve,{passive:true})
@@ -2111,13 +2111,6 @@ document.fonts.ready.then(()=>{paintCard();fitReserve()})
   pic.src='assets/'+id+'.webp'
  }
  all('#prices details').forEach(row=>row.addEventListener('toggle',preview))
- const faceArt=$('.sketch-art'),pts=all('.zones button')
- function shade(i){
-  faceArt.dataset.zone=i
-  if(!reduced.matches)faceArt.querySelectorAll('[data-ink="'+i+'"] path').forEach(p=>p.animate([{strokeDasharray:'1',strokeDashoffset:1,fillOpacity:0},{strokeDasharray:'1',strokeDashoffset:0,fillOpacity:1}],{duration:850,easing:'ease-out'}))
- }
- pts.forEach((b,i)=>b.addEventListener('click',()=>shade(i)))
- shade(0)
  const card=$('#gift .horse')
  card.addEventListener('pointermove',e=>{
   if(reduced.matches||e.pointerType!=='mouse')return
@@ -2125,7 +2118,7 @@ document.fonts.ready.then(()=>{paintCard();fitReserve()})
   card.style.setProperty('--ry',x*20+'deg');card.style.setProperty('--rx',-y*20+'deg');card.style.setProperty('--shine',x*130+50+'%')
  })
  card.onpointerleave=()=>{card.style.removeProperty('--ry');card.style.removeProperty('--rx');card.style.removeProperty('--shine')}
- const slides=all('#school .curriculum article,#lesson .side-pic,.bio-picture,#workshot,#gift .horse,#conference .conf-photos,#about .bio,.sketch-art')
+ const slides=all('#school .curriculum article,#lesson .lesson-plan,.bio-picture,#workshot,#gift .horse,#conference .conf-photos,#about .bio')
  const reveal=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('seen');reveal.unobserve(e.target)}},{threshold:.1})
  slides.forEach(el=>reveal.observe(el))
  let lastY=-120,scheduled=false
