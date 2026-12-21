@@ -1,4 +1,4 @@
-/* Perfect Place Studio: меню, «открыто сейчас», квиз перманента, фильтр блога, демо-форма */
+/* Perfect Place Studio: меню, «открыто сейчас», квиз перманента, фильтр блога, SMS */
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 
@@ -86,11 +86,11 @@ if(ch)ch.addEventListener('click',function(e){var b=e.target.closest('button');i
   $$('button',ch).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
   $$('.posts .post').forEach(function(x){x.hidden=c!=='all'&&x.getAttribute('data-c')!==c})});
 
-/* demo form: nothing is sent */
-var fm=$('#ask');
-if(fm)fm.addEventListener('submit',function(e){e.preventDefault();var m=$('#msg'),ph=fm.phone;
-  if(ph.value.replace(/[^0-9]/g,'').length<10){m.textContent='Please enter your phone number.';ph.focus();return}
-  m.textContent='Demo: nothing was sent. On the live site this request goes straight to the studio.'});
+/* studio.js has already applied the published or preview phone number. */
+var sms=$('#ask a[href^="sms:"]'),studioPhone=$('#contacts a[href^="tel:"]');
+if(sms&&studioPhone){
+  sms.href=studioPhone.href.replace(/^tel:/,'sms:');
+}
 
 /* PMU technique finder */
 var Q=$('#quiz');if(!Q)return;
