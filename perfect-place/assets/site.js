@@ -57,6 +57,29 @@ if(rates){
   });
 }
 
+/* On a direct link the initial smooth scroll can be interrupted when pinned sections resize. */
+var entryHash=location.hash,entryTarget=document.getElementById(entryHash.slice(1));
+if(entryTarget && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+  var entryEvents=new AbortController();
+  var stopEntry=function(){entryEvents.abort()};
+  ['pointerdown','touchstart','wheel','keydown','hashchange'].forEach(function(event){
+    window.addEventListener(event,stopEntry,{passive:true,signal:entryEvents.signal});
+  });
+  var alignEntry=function(){
+    if(entryEvents.signal.aborted||location.hash!==entryHash)return;
+    entryTarget.scrollIntoView({behavior:'instant',block:'start'});
+  };
+  requestAnimationFrame(alignEntry);
+  window.addEventListener('load',function(){
+    document.fonts.ready.then(function(){
+      requestAnimationFrame(function(){
+        requestAnimationFrame(alignEntry);
+        setTimeout(function(){alignEntry();stopEntry()},500);
+      });
+    });
+  },{once:true,signal:entryEvents.signal});
+}
+
 /* blog filter */
 var ch=$('.chips[data-filter]');
 if(ch)ch.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.getAttribute('data-c');

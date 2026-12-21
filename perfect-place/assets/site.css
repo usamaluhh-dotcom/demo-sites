@@ -948,7 +948,7 @@ main{position:relative}
 .rate-fold .small{margin:18px 0 24px}
 .book-rate{text-decoration:none}
 .book-rate:hover,.book-rate:focus-visible{color:var(--red);text-decoration:underline;text-underline-offset:3px}
-.pr:target{background:var(--soft);box-shadow:-3px 0 var(--gold);padding-inline:10px}
+.pr:target{background:var(--soft);box-shadow:-3px 0 var(--gold);padding-inline:10px;scroll-margin-top:clamp(132px,22vh,204px)}
 .team .profile{width:100%}
 .team .bio{color:var(--ink);line-height:1.6;text-wrap:pretty}
 .team .specialties{margin-top:auto;color:var(--mute);font-size:14px}
