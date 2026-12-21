@@ -44,6 +44,19 @@ if(people){
   updateTeam();
 }
 
+/* A saved service link and the editor preview open the same inline price list. */
+var rates=document.getElementById('sugaring-prices');
+if(rates){
+  function showRates(){
+    if(location.hash==='#sugaring-prices')rates.open=true;
+  }
+  showRates();
+  window.addEventListener('hashchange',showRates);
+  rates.addEventListener('toggle',function(){
+    if(window.ScrollTrigger)requestAnimationFrame(function(){window.ScrollTrigger.refresh()});
+  });
+}
+
 /* blog filter */
 var ch=$('.chips[data-filter]');
 if(ch)ch.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.getAttribute('data-c');

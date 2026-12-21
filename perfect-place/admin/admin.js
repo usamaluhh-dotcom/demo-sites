@@ -21,7 +21,7 @@ const groups=[
  ['Лазер · мужчины',range(37,50),'mens-laser-hair-removal-southampton-pa'],
  ['Ресницы',[2,3,...range(11,15),...range(78,92)],'eyelash-extensions'],
  ['Брови',[0,1,4,5,6,7,8,9,10],'eyelash-extensions'],
- ['Шугаринг',range(93,110),'sugaring-southampton-pa'],
+ ['Шугаринг',range(93,110),'#sugaring-prices'],
  ['Макияж',range(32,35),'makeup-southampton-pa'],
  ['Уроки макияжа',[36],'personal-makeup-lessons-southampton-pa']
 ];
@@ -66,7 +66,8 @@ function verify(d){
  ok(d.team.length>=2&&d.team.length<=25&&d.gallery.length>=1&&d.gallery.length<=60,'В команде должно быть 2–25 мастеров, в галерее 1–60 работ.');
  for(const t of d.team){
   for(const [k,n] of Object.entries({name:65,role:85,text:420,action:42}))valid(t,k,n);
-  ok(Object.hasOwn(catalog.nav,t.slug),'Выберите услугу для мастера.');
+  if(t.services!==undefined)valid(t,'services',160);
+   ok(Object.hasOwn(catalog.nav,t.slug),'Выберите услугу для мастера.');
  }
  for(const g of d.gallery)valid(g,'caption',90);
  for(const item of [...d.team,...d.gallery]){
@@ -131,7 +132,7 @@ async function shrink(file){
 }
 function editItem(i){
  const k=page(),team=k==='team',o=model[k][i]||{};let image=o.image;
- dlg.innerHTML='<form><div class="row"><h2 id="editor-title">'+(team?'Карточка мастера':'Работа студии')+'</h2>'+btn('×','cancel','icon')+'</div><div class="upload"><img alt="" '+(image?'src="'+esc(imagePath(image))+'"':'')+'><label class="pick">Выбрать фото<input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></label></div><div class="fields">'+(team?field('name','Имя',o.name,65)+field('role','Специализация',o.role,85)+field('text','О мастере',o.text,420,true)+'<label>Страница услуги<select name="slug">'+Object.entries(catalog.nav).map(([s,v])=>'<option value="'+esc(s)+'" '+(o.slug===s?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'+field('action','Текст ссылки',o.action||'Explore services',42):field('caption','Подпись к работе',o.caption,90,true))+'</div><p role="alert" class="danger"></p><div class="actions">'+(i>=0?btn('Удалить','delete','danger'):'')+btn('Отмена','cancel')+'<button class="primary" type="submit">Применить</button></div></form>';
+ dlg.innerHTML='<form><div class="row"><h2 id="editor-title">'+(team?'Карточка мастера':'Работа студии')+'</h2>'+btn('×','cancel','icon')+'</div><div class="upload"><img alt="" '+(image?'src="'+esc(imagePath(image))+'"':'')+'><label class="pick">Выбрать фото<input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></label></div><div class="fields">'+(team?field('name','Имя',o.name,65)+field('role','Специализация',o.role,85)+field('text','О мастере',o.text,420,true)+field('services','Услуги',o.services,160,true)+'<label>Страница услуги<select name="slug">'+Object.entries(catalog.nav).map(([s,v])=>'<option value="'+esc(s)+'" '+(o.slug===s?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'+field('action','Текст ссылки',o.action||'Explore services',42):field('caption','Подпись к работе',o.caption,90,true))+'</div><p role="alert" class="danger"></p><div class="actions">'+(i>=0?btn('Удалить','delete','danger'):'')+btn('Отмена','cancel')+'<button class="primary" type="submit">Применить</button></div></form>';
  const form=dlg.querySelector('form'),err=dlg.querySelector('p'),submit=dlg.querySelector('[type=submit]');
  dlg.querySelectorAll('[data-act=cancel]').forEach(b=>b.onclick=()=>dlg.close());
  $('#photo').onchange=async e=>{
@@ -154,7 +155,7 @@ function editItem(i){
 function view(){
  verify(model);window.ppPreview=clone(model);
  const select=preview.querySelector('select'),frame=$('iframe');
- const pages={'':'Главная','#team':'Команда','#portfolio':'Портфолио','#academy':'Академия','#contacts':'Контакты',...catalog.nav};
+ const pages={'':'Главная','#sugaring-prices':'Прайс шугаринга','#team':'Команда','#portfolio':'Портфолио','#academy':'Академия','#contacts':'Контакты',...catalog.nav};
  select.innerHTML=Object.entries(pages).map(([v,l])=>'<option value="'+esc(v)+'">'+esc(l)+'</option>').join('');
  select.value=page()==='prices'?activeSlot:page()==='team'?'#team':page()==='gallery'?'#portfolio':'';
  function show(){

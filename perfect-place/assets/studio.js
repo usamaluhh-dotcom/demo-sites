@@ -28,7 +28,7 @@ for(const n of nodes){
    if(home&&index===8)return money(Math.min(...[54,56,58,60,62,64].map(i=>p[i])));
    if(home&&index===10)return money(Math.min(...[16,52,...p.slice(17,27).map((_,i)=>i+17)].map(i=>p[i])));
    if(home&&index===11)return money(Math.min(...p.slice(37,51)));
-   if(home&&index===15)return money(Math.min(...p.slice(32,36)));
+   if(home&&id===32)return money(Math.min(...p.slice(32,36)));
    if(id===11&&(home||location.pathname.includes('eyelash-extensions')&&index<3))return money(Math.min(...p.slice(11,16)));
    return id>=0?fmt(id):v
  })
@@ -91,7 +91,10 @@ function populate(list,items,render){
 populate(one('.team'),state.team,(el,t)=>{
  photo(el.querySelector('img'),t.image,t.name);
  el.querySelector('h3').textContent=t.name;el.querySelector('.role').textContent=t.role;
- el.querySelector('p:not(.role)').textContent=t.text;
+ el.querySelector('.bio').textContent=t.text;
+ const services=el.querySelector('.specialties');
+ services.hidden=!t.services;
+ services.querySelector('span').textContent=t.services||'';
  const a=el.querySelector('a');a.href=new URL(t.slug+'/',root).href;a.textContent=t.action;
 });
 populate(one('#portfolio .strip'),state.gallery,(el,t)=>{
