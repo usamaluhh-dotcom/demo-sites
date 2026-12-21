@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/title-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/script-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="mf.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="mf.svg?v=6" type="image/svg+xml">
 <style>@font-face{font-family:body;src:url(assets/inter-latin.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:body;src:url(assets/inter-cyrillic.woff2);font-weight:100 900;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
 *{box-sizing:border-box}html{--bg:#f5f4f2;--red:#800410;--ink:#23211f;--muted:#625f5b;--line:#dcd9d4;--pad:clamp(28px,4.2vw,68px);--gap:clamp(64px,7.5vw,110px);background:var(--bg);color:var(--ink);scroll-padding-top:96px}body{margin:0;font:400 17px/1.45 body,Arial,sans-serif;letter-spacing:-.012em}::selection{background:#f9d2d1}body:not(.school) .tab-school,.school .tab-studio,[hidden]{display:none!important}
@@ -1357,7 +1357,7 @@ html.soft-open .cover-book span,html.soft-open .cover-book svg{opacity:1}
 <div class="filter" id="kind"><button aria-pressed="true">Процедуру</button><button aria-pressed="false">Свою сумму</button></div>
 <label class="field" id="treatmentWrap"><select id="treatment" aria-label="Процедура в подарок"></select></label>
 <label id="sumWrap" class="field" hidden><input id="amount" inputmode="numeric" maxlength="7" placeholder="Желаемая сумма, ₽" aria-label="Предложить сумму в рублях"></label>
-<p class="micro">03 &nbsp; Личная подпись</p><div class="names"><label class="field">Кому<input id="recipient" autocomplete="off" placeholder="Имя" maxlength="24"></label><label class="field">От кого<input id="sender" placeholder="Имя" maxlength="24" autocomplete="off"></label></div>
+<p class="micro">03 &nbsp; Личная подпись</p><div class="names"><label class="field">Получатель<input id="recipient" autocomplete="off" placeholder="Имя" maxlength="24"></label><label class="field">Даритель<input id="sender" placeholder="Имя" maxlength="24" autocomplete="off"></label></div>
 <label class="field">Пожелание на обороте<textarea id="wish" rows="2" maxlength="108" placeholder="Напишите несколько тёплых слов"></textarea></label>
 <button class="text-link" id="previewGift">Посмотреть макет ↑</button>
 <a class="button primary" id="orderGift" href="https://t.me/Maria_Fedorova_15" target="_blank" rel="noopener noreferrer">Оформить в&nbsp;Telegram <svg viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
@@ -1877,7 +1877,7 @@ function paintCard(){
   line('М А Р И Я   Ф Е Д О Р О В А',176,33,'body',gold)
   if(!reverse){
    line('Подарочный',350,86,'title');line('сертификат',462,86,'title')
-   line(to?'Для '+to:'Для тебя',615,88,'cg',gold,640)
+   line(to||'Для тебя',615,88,'cg',gold,640)
    line(title,734,48,'body')
    line(value?rub(value):'Свой номинал',840,73)
   }else{
@@ -1894,7 +1894,7 @@ function paintCard(){
     }
    }while(lines.length*pt*1.21>380&&pt>25)
    lines.forEach((s,i)=>line(s,430+i*pt*1.21,pt,'body'))
-   if(from)line('От '+from,855,66,'body',gold)
+   if(from)line(from,855,66,'body',gold)
   }
   line('С А М А Р А      /      О Б Р А З Е Ц',927,22,'body',gold)
  }
@@ -1922,7 +1922,7 @@ function giftMessage({title,value,to,from,words}){
  return ['Здравствуйте, Мария! Хочу оформить подарочный сертификат.',
   freeAmount?'Номинал — '+rub(value):'Процедура — '+title+' ('+rub(value)+')',
   'Оформление «'+designs[cover].textContent.trim()+'»',
-  to&&'Кому — '+to,from&&'От кого — '+from,words&&'Пожелание — '+words,
+  to&&'Получатель — '+to,from&&'Даритель — '+from,words&&'Пожелание — '+words,
   'Подскажите, пожалуйста, срок действия и как получить сертификат.'].filter(Boolean).join('\n')
 }
 $('#orderGift').onclick=e=>{
