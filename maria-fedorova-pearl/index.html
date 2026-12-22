@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/title-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/script-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="mf.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="mf.svg?v=8" type="image/svg+xml">
 <style>@font-face{font-family:body;src:url(assets/inter-latin.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:body;src:url(assets/inter-cyrillic.woff2);font-weight:100 900;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
 *{box-sizing:border-box}html{--bg:#f5f4f2;--red:#800410;--ink:#23211f;--muted:#625f5b;--line:#dcd9d4;--pad:clamp(28px,4.2vw,68px);--gap:clamp(64px,7.5vw,110px);background:var(--bg);color:var(--ink);scroll-padding-top:96px}body{margin:0;font:400 17px/1.45 body,Arial,sans-serif;letter-spacing:-.012em}::selection{background:#f9d2d1}body:not(.school) .tab-school,.school .tab-studio,[hidden]{display:none!important}
@@ -1115,6 +1115,42 @@ html.soft-open .cover-book span,html.soft-open .cover-book svg{opacity:1}
  #arrival .bottom-fold{right:-13%;bottom:-1%}
 }
 @media (prefers-reduced-motion:reduce),print{#arrival{display:none}}
+/* 22.12.2026 · Журнал на страницах студии и школы */
+.mf-reads{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:clamp(24px,2.5vw,42px)}
+.read-stack{grid-column:1/-1;display:grid;grid-template-columns:1.12fr 1fr;column-gap:clamp(30px,5vw,82px)}
+.read-short{display:grid;align-items:center;grid-template-columns:24% minmax(0,1fr) auto;gap:clamp(14px,1.7vw,32px);border-top:1px solid var(--line);padding:24px 0}
+.read-short:last-child,#school-articles .read-short{border-bottom:1px solid var(--line)}
+.read-short .portrait-cut{display:block;overflow:hidden;aspect-ratio:1/1.1;border-radius:4px;background:var(--paper)}
+.read-short img{height:100%;transition:transform .8s var(--ease)}
+.read-short:hover img{transform:scale(1.045)}
+.read-short>svg{align-self:center;stroke-width:1.25;color:var(--wine);transition:transform .35s}
+.read-short:hover>svg{transform:translate(2px,-2px)}
+.read-short h3{font-size:clamp(23px,2.1vw,36px);line-height:1.16;letter-spacing:-.034em;text-wrap:pretty}
+.read-meta{display:flex;align-items:center;gap:10px;letter-spacing:.01em;font:450 13px/1.3 body,Arial,sans-serif;color:var(--wine);margin-bottom:12px}
+.read-meta i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+#school-articles .read-stack{grid-template-columns:1fr 1fr}
+@media(min-width:951px){
+#articles .read-short:first-child{grid-row:1/3;grid-template-columns:1fr auto;border:0;padding:0}
+#articles .read-short:first-child .portrait-cut{grid-column:1/-1;align-self:stretch;aspect-ratio:auto;position:relative;min-height:clamp(265px,26vw,432px)}
+#articles .read-short:first-child img{position:absolute;inset:0}
+#articles .read-short:first-child h3{font-size:clamp(29px,2.65vw,46px)}
+}
+@media(min-width:1111px) and (max-width:1370px){.header nav>div{gap:1.27vw}.header{gap:16px}.header nav a{white-space:nowrap}}
+@media(max-width:950px){
+.read-stack,#school-articles .read-stack{grid-template-columns:1fr}
+.read-short{grid-template-columns:100px minmax(0,1fr) auto;gap:24px;padding:18px 0}
+#school-articles .read-short:not(:last-child){border-bottom:none}
+}
+@media(max-width:760px){
+.mf-reads{grid-template-columns:1fr;row-gap:19px}
+.mf-reads>.text{grid-row:3;justify-self:start}
+.read-short{grid-template-columns:24% minmax(0,1fr) auto;gap:12px;padding:17px 0}
+.read-short>svg{width:15px;height:15px}
+.read-short h3{font-size:clamp(19px,5.1vw,26px);line-height:1.22;letter-spacing:-.025em}
+.read-short .portrait-cut{aspect-ratio:3/4}
+.read-meta{font-size:12px;margin-bottom:7px;gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.read-short:hover img,.read-short:hover>svg{transform:none}}
 
 </style></head>
 <body>
@@ -1275,10 +1311,10 @@ html.soft-open .cover-book span,html.soft-open .cover-book svg{opacity:1}
   <path d="M630 457 C607 457 575 456 575 475 C575 487 599 481 598 472 M623 457 C603 462 602 501 580 501 C570 501 566 493 571 492 M596 480 L613 478 M616 474 L609 484"/>
  </svg>
  <span>Мария Федорова</span>
-</a><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#graduates">Выпускницы</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav>
+</a><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#articles">Статьи</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#graduates">Выпускницы</a><a href="#tuition">Цены</a><a href="#school-articles">Статьи</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav>
 <a href="https://t.me/Maria_Fedorova_15" class="social" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4q1-1 .9 1l-3 15q-.4 1.6-2 .7L11 16l-2.7 2.6q-.6.5-1 0L8 14 18 6.8q.6-.6-.3-.25L5.8 13.3 2 12q-1.6-.6-.1-1.3Z"/></svg></a>
 <button class="menu" aria-haspopup="dialog" aria-label="Меню" aria-controls="drawer"><i></i><i></i></button></div></header>
-<dialog id="drawer"><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#graduates">Выпускницы</a><a href="#tuition">Цены</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav><div class="drawer-extra"><a href="#gift">Карта привилегий</a><a href="#sketch">Примерка по фото</a><a href="#reels">Из наших рилс</a></div><a class="button primary" href="tel:+79379946363">+7 937 994-63-63</a></dialog>
+<dialog id="drawer"><div class="tabs"><a href="#studio">Студия</a><a href="#school">Школа</a></div><nav><div class="tab-studio"><a href="#about">О студии</a><a href="#prices">Услуги и цены</a><a href="#gallery">Работы</a><a href="#cert">Сертификаты</a><a href="#articles">Статьи</a><a href="#contacts">Контакты</a></div><div class="tab-school"><a href="#base">О курсе</a><a href="#lesson">Открытый урок</a><a href="#graduates">Выпускницы</a><a href="#tuition">Цены</a><a href="#school-articles">Статьи</a><a href="#answers">Вопросы</a><a href="#contacts">Контакты</a></div></nav><div class="drawer-extra"><a href="#gift">Карта привилегий</a><a href="#sketch">Примерка по фото</a><a href="#reels">Из наших рилс</a></div><a class="button primary" href="tel:+79379946363">+7 937 994-63-63</a></dialog>
 <main>
 <div id="studio">
 <section class="front" aria-labelledby="masthead">
@@ -1363,6 +1399,11 @@ html.soft-open .cover-book span,html.soft-open .cover-book svg{opacity:1}
 <a class="button primary" id="orderGift" href="https://t.me/Maria_Fedorova_15" target="_blank" rel="noopener noreferrer">Оформить в&nbsp;Telegram <svg viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
 <p class="fine">В&nbsp;чате с&nbsp;Марией откроется готовое сообщение. Проверьте его и&nbsp;отправьте. На&nbsp;сайте оплачивать ничего не&nbsp;нужно.</p>
 </div></div></div></section>
+<section class="frame section mf-reads" id="articles" aria-labelledby="articles-title">
+<h2 id="articles-title">Журнал <em>студии</em></h2>
+<a class="text" href="journal/index.html">Все статьи<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+<div class="read-stack"><a href="journal/permanent-makeup/index.html" class="read-short"><span class="portrait-cut"><img loading="lazy" src="assets/m2426.webp" srcset="assets/m2426s.webp 540w, assets/m2426.webp 1086w" sizes="(max-width:760px) 92vw, (max-width:1280px) 39vw, 550px" alt="Портрет клиентки студии с акцентом на брови, веки и губы" style="object-position:50% 48%"></span><div><span class="read-meta">Первый визит<i></i>2 мин</span><h3>Что такое перманентный макияж и&nbsp;с&nbsp;чего начать</h3></div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="journal/healing/index.html" class="read-short"><span class="portrait-cut"><img loading="lazy" src="assets/m9004.webp" srcset="assets/m9004s.webp 720w, assets/m9004.webp 1280w" sizes="(max-width:760px) 92vw, (max-width:1280px) 39vw, 550px" alt="Перманентный макияж губ крупным планом, работа студии" style="object-position:50% 50%"></span><div><span class="read-meta">Видеодневник<i></i>6 видео</span><h3>Как заживают губы после перманента</h3></div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="journal/brows/index.html" class="read-short"><span class="portrait-cut"><img loading="lazy" src="assets/m2364.webp" srcset="assets/m2364s.webp 405w, assets/m2364.webp 657w" sizes="(max-width:760px) 92vw, (max-width:1280px) 39vw, 550px" alt="Изгиб бровей и мягкое начало у переносицы" style="object-position:50% 29%"></span><div><span class="read-meta">Брови<i></i>2 мин</span><h3>Как выбрать форму и&nbsp;цвет для&nbsp;перманента бровей</h3></div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+</section>
 <section class="frame section faq" id="faq"><h2>Частые <em>вопросы</em></h2><div class="lines"><details><summary>Как подготовиться к консультации?</summary><p>Выберите несколько работ, которые вам нравятся. Расскажите, что именно хотите подчеркнуть, и покажите, как обычно делаете макияж.</p></details><details><summary>У меня уже есть перманент. Что делать?</summary><p>Сначала обсудите с Марией предыдущую работу и желаемый результат. В переписке мастер подскажет, какие фотографии ей нужны.</p></details><details><summary>Чем отличается межресничная линия от стрелки?</summary><p>Межресничная линия идёт вдоль корней ресниц. У стрелки с растушёвкой есть мягкий переход цвета и хвостик за внешним уголком глаза.</p></details><details><summary>Как оформить сертификат?</summary><p>Выберите оформление и процедуру или укажите сумму. Добавьте имя и пожелание. Нажмите «Оформить в&nbsp;Telegram» и&nbsp;отправьте готовое сообщение. Срок действия, оплату и&nbsp;получение обсудите с&nbsp;Марией в&nbsp;чате.</p></details></div></section></div>
 <div id="school" hidden>
 <section class="frame cover"><div class="cover-text"><span class="label">Школа Марии Федоровой · Самара</span><h1>Базовый курс <em>перманентного макияжа</em></h1><p>Начните с первых штрихов и перейдите к практике на моделях в студии.</p><button class="kit" data-book="c0"><svg viewBox="0 0 24 24"><path d="M3 12h18v-4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 6 -3 12 8C18 -3 23 8 12 8Z"/></svg><span>Стартовый набор в подарок<small>При записи на базовый курс с нуля</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
@@ -1412,6 +1453,11 @@ html.soft-open .cover-book span,html.soft-open .cover-book svg{opacity:1}
 <button type="button" data-enlarge data-video="assets/grad2778.mp4" aria-label="Отзыв ученицы · видео 15 из 15, 0:13"><img src="assets/grad2778.webp" alt="" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg>0:13</span></button>
 </div></section>
 <section id="tuition" class="frame section faq"><div><h2>Стоимость <em>обучения</em></h2><p>Базовые программы для новичков и отдельные занятия для мастеров.</p><button class="text" id="credit">Запросить ссылку на&nbsp;рассрочку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><div class="lines"><details class="rate"><summary><span>Открытый урок</span><b>Бесплатно</b></summary><div><p>Знакомство с профессией и первые штрихи под руководством Марии.</p><button class="button compact" data-book="c6">Узнать дату урока<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>База по бровям</span><b>60 000 ₽</b></summary><div><p>Первый пакет для тех, кто хочет начать с одной зоны.</p><button class="button compact" data-book="c1">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Базовый курс с нуля</span><b>180 000 ₽</b></summary><div><p>1 месяц. Онлайн-подготовка, очные занятия, практика и продвижение. Стартовый набор в подарок.</p><button class="button compact" data-book="c0">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate" id="masters"><summary><span>Мастер-класс по губам 3D</span><b>35 000 ₽</b></summary><div><p>Для практикующих мастеров, которые хотят отработать технику губ 3D.</p><button class="button compact" data-book="c3">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Мастер-класс «Стрелка с растушёвкой»</span><b>35 000 ₽</b></summary><div><p>Мастер-класс для тех, кто уже работает в перманентном макияже.</p><button class="button compact" data-book="c4">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>Бизнес-клуб по маркетингу</span><b>3 000 ₽</b></summary><div><p>Продвижение услуг мастера. Спросите Марию о темах и ближайших встречах.</p><button class="button compact" data-book="c5">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details><details class="rate"><summary><span>VIP</span><b>300 000 ₽</b></summary><div><p>2 месяца. Уточните у Марии расписание и формат занятий.</p><button class="button compact" data-book="c2">Узнать даты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></details></div></section>
+<section class="frame section mf-reads" id="school-articles" aria-labelledby="school-articles-title">
+<h2 id="school-articles-title">Перед <em>обучением</em></h2>
+<a class="text" href="journal/index.html">Все статьи<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+<div class="read-stack"><a href="journal/open-lesson/index.html" class="read-short"><span class="portrait-cut"><img loading="lazy" src="assets/mf-practice.webp" srcset="assets/mf-practices.webp 500w, assets/mf-practice.webp 960w" sizes="(max-width:760px) 92vw, (max-width:1280px) 39vw, 550px" alt="Практика на модели в школе Марии Федоровой" style="object-position:50% 39%"></span><div><span class="read-meta">Открытый урок<i></i>2 мин</span><h3>Как проходит бесплатный урок перманентного макияжа</h3></div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="journal/choose-course/index.html" class="read-short"><span class="portrait-cut"><img loading="lazy" src="assets/mf-group.webp" srcset="assets/mf-groups.webp 500w, assets/mf-group.webp 941w" sizes="(max-width:760px) 92vw, (max-width:1280px) 39vw, 550px" alt="Выпускницы школы с дипломами" style="object-position:50% 30%"></span><div><span class="read-meta">Обучение с&nbsp;нуля<i></i>2 мин</span><h3>Как выбрать курс перманентного макияжа с&nbsp;нуля</h3></div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+</section>
 <section id="answers" class="frame card faq"><h2>Вопросы <em>об обучении</em></h2><div class="lines"><details><summary>Можно ли начать без опыта?</summary><p>Да, базовая программа рассчитана на обучение с нуля. На бесплатном уроке можно попробовать работу с машинкой и задать вопросы до оплаты курса.</p></details><details><summary>Есть ли рассрочка?</summary><p>Да. Срок, график платежей и доступность для конкретной программы уточните у Марии.</p></details><details><summary>Можно изучить только одну зону?</summary><p>Да. Для старта есть отдельная программа по бровям за 60 000 ₽. Для мастеров — занятия по губам 3D и стрелке с растушёвкой.</p></details></div></section>
 <section class="frame section" id="conference" data-album aria-labelledby="conference-title">
 <div class="conf-copy"><span class="label">Конференция</span><h2 id="conference-title">«Дорогие продажи»</h2>
