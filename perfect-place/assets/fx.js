@@ -181,7 +181,7 @@
     story(0);
     function next() { var i = (cur + 1) % urls.length; if (tex[i]) go(i); }
     function prev() { var i = (cur - 1 + urls.length) % urls.length; if (tex[i]) go(i); }
-    function auto() { clearInterval(timer); timer = setInterval(function () { if (vis && !d.hidden) next(); }, 4800); }
+    function auto() { clearInterval(timer); timer = setInterval(function () { if (vis && !d.hidden && !d.querySelector('.viewer[open]')) next(); }, 4800); }
     urls.forEach(function (u, i) {
       var im = new Image(); im.decoding = 'async';
       im.onload = function () {

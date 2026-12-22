@@ -44,6 +44,98 @@ if(people){
   updateTeam();
 }
 
+/* The studio film and the two portfolios share one native, keyboard-accessible viewer. */
+const viewer=$('dialog.viewer');
+if(viewer && viewer.showModal){
+  const stage=$('.viewer-stage',viewer), track=$('.viewer-thumbs',viewer);
+  const heading=$('#viewer-title',viewer), caption=$('.viewer-caption',viewer), count=$('.viewer-count',viewer);
+  let shots=[], pos=0, touch=null;
+  function openViewer(name,film){
+    heading.textContent=name;
+    viewer.classList.toggle('is-film',film);
+    viewer.showModal();
+  }
+  function showPhoto(index){
+    pos=(index+shots.length)%shots.length;
+    const photo=shots[pos], image=new Image();
+    image.alt=photo.caption+' — '+heading.textContent;
+    image.src=photo.full;
+    stage.replaceChildren(image);
+    caption.textContent=photo.caption;
+    count.textContent=(pos+1)+' / '+shots.length;
+    const tile=track.children[pos];
+    track.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    tile.setAttribute('aria-current','true');
+    const bounds=tile.getBoundingClientRect(), rail=track.getBoundingClientRect();
+    track.scrollLeft+=bounds.left-rail.left+(bounds.width-rail.width)/2;
+  }
+  function openWork(e,card,items){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    shots=items;
+    track.replaceChildren(...shots.map((shot,i)=>{
+      const tile=document.createElement('button'), img=new Image();
+      tile.type='button';
+      tile.setAttribute('aria-label','Photo '+(i+1)+' — '+shot.caption);
+      img.alt='';img.src=shot.thumb;
+      tile.append(img);
+      tile.addEventListener('click',()=>showPhoto(i));
+      return tile;
+    }));
+    openViewer(card.dataset.artist,false);
+    showPhoto(0);
+  }
+  $$('.work-card').forEach(card=>{
+    const items=JSON.parse(card.dataset.shots);
+    card.addEventListener('click',e=>openWork(e,card,items));
+    // Admin previews can change the order of the team. Do not bind the photos by slot.
+    const profile=$$('.team .identity').find(el=>$('h3',el).textContent.trim()===card.dataset.artist);
+    if(!profile)return;
+    const link=document.createElement('button');
+    link.className='work-link';link.type='button';
+    link.setAttribute('aria-haspopup','dialog');
+    link.textContent='View work ('+items.length+')';
+    link.addEventListener('click',e=>openWork(e,card,items));
+    profile.append(link);
+  });
+  $('.film-link')?.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    const video=document.createElement('video');
+    video.controls=true;video.playsInline=true;
+    video.poster=e.currentTarget.dataset.poster;video.src=e.currentTarget.href;
+    video.setAttribute('aria-label','Permanent makeup, brows, makeup, lashes and laser hair removal at Perfect Place');
+    stage.replaceChildren(video);
+    openViewer('Perfect Place',true);
+    video.play().catch(()=>{ /* The native play button remains available. */ });
+  });
+  $$('[data-turn]',viewer).forEach(b=>b.addEventListener('click',()=>showPhoto(pos+Number(b.dataset.turn))));
+  viewer.addEventListener('keydown',e=>{
+    if(!shots.length || !['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    showPhoto(pos+(e.key==='ArrowLeft'?-1:1));
+    if(track.contains(e.target))track.children[pos].focus({preventScroll:true});
+  });
+  stage.addEventListener('touchstart',e=>{
+    touch=shots.length && e.touches.length===1 ? e.touches[0] : null;
+  },{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if(!touch)return;
+    const dx=e.changedTouches[0].clientX-touch.clientX, dy=e.changedTouches[0].clientY-touch.clientY;
+    touch=null;
+    if(Math.abs(dx)>42 && Math.abs(dx)>Math.abs(dy)*1.4)showPhoto(pos+(dx<0?1:-1));
+  },{passive:true});
+  stage.addEventListener('touchcancel',()=>{touch=null});
+  $('.viewer-close',viewer).addEventListener('click',()=>viewer.close());
+  viewer.addEventListener('click',e=>{if(e.target===viewer || e.target===stage)viewer.close()});
+  viewer.addEventListener('close',()=>{
+    $('video',stage)?.pause();
+    stage.replaceChildren();track.replaceChildren();
+    shots=[];touch=null;
+  });
+}
+
 /* A saved service link and the editor preview open the same inline price list. */
 var rates=document.getElementById('sugaring-prices');
 if(rates){
