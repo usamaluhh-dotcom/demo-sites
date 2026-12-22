@@ -1308,3 +1308,11 @@ html:has(.film-viewer[open]){overflow:hidden;overscroll-behavior:none}
 @media(min-width:1181px){
   .studio-copy .btn{min-width:24em}
 }
+
+/* 22.12.2026 — keep the service previews and their large photos in the same warm light. */
+.svc img[src*="pp-card-"]{
+  filter:saturate(.82) sepia(.08) contrast(.97) brightness(var(--cover-light,1.035));
+}
+.svc img[src*="pp-card-laser-men"]{filter:saturate(.8) hue-rotate(-9deg) contrast(.98) brightness(1.025)}
+.svc img[src*="pp-card-makeup-lessons"]{--cover-light:1.12}
+.svc img[src*="pp-card-eyelash-extensions"]{--cover-light:1.085}
