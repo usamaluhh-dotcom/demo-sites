@@ -49,8 +49,15 @@ const film=$('#studio-film');
 if(film){
   const panel=$('.film-controls'), sound=$('[data-sound]',panel), toggle=$('[data-playback]',panel);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const progress=$('.film-timeline i');
+  function progressFilm(){
+    if(film.duration>0)progress.style.transform='scaleX('+film.currentTime/film.duration+')';
+  }
+  film.addEventListener('timeupdate',progressFilm);
+  film.addEventListener('seeked',progressFilm);
   let paused=motion.matches, visible=true;
   function syncFilm(){
+    progressFilm();
     panel.classList.toggle('is-paused',film.paused);
     panel.classList.toggle('has-sound',!film.muted);
     toggle.setAttribute('aria-label',film.paused?'Play video':'Pause video');

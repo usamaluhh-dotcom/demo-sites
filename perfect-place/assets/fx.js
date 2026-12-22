@@ -255,7 +255,7 @@
 
   /* 6. первый экран */
   if (hero) {
-    var hparts = $$('.label, .sub, .lead, .btns, .status, .crumbs', hero).filter(function (x) { return !x.closest('.hx-sig'); });
+    var hparts = $$('.label, .sub, .lead, .btns, .status, .crumbs, .founder-link', hero).filter(function (x) { return !x.closest('.hx-sig'); });
     var hfig = $('.gl, .frame, .trio', hero), proof = $$('.proof li', hero);
     G.set(hparts.concat(proof), { opacity: 0, y: 24 });
     if (hfig) G.set(hfig, { clipPath: 'inset(100% 0% 0% 0%)' });
