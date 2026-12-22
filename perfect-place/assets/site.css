@@ -1105,13 +1105,13 @@ html:has(.viewer[open]){overflow:hidden;overscroll-behavior:none}
 .hero-film{position:absolute;inset:0 0 0 auto;width:58%;overflow:hidden;isolation:isolate;background:#fff;container-type:size}
 .film-wash{
   position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,#fff,#fff0 12%),linear-gradient(0deg,#fff 0%,#ffffffc2 4%,#ffffff40 11%,#fff0 23%);
+  background:linear-gradient(90deg,#fff,#fff0 12%),linear-gradient(0deg,#fff 0%,#ffffffc2 3.6%,#ffffff40 10%,#fff0 21%);
 }
 .film-wash::after{
   content:"";position:absolute;inset:0;
   background:
-    linear-gradient(92deg,#fff 5%,#fffffff5 11%,#ffffffbf 18%,#ffffff52 28%,#ffffff12 37%,#fff0 46%),
-    radial-gradient(ellipse 200px 112px at 96% 0%,#24151266,transparent);
+    linear-gradient(92deg,#fff 5%,#fffffff5 11%,#ffffffbf 17%,#ffffff52 26%,#ffffff12 34%,#fff0 42%),
+    radial-gradient(ellipse 186px 102px at 96% 0%,#24151260,transparent);
 }
 .film-controls:not([hidden]){position:absolute;z-index:1;top:18px;right:clamp(18px,2vw,38px);display:flex}
 .film-controls button{display:grid;place-items:center;background:none;color:white;width:44px;height:44px;border:none;padding:0;cursor:pointer;border-radius:50%}
@@ -1166,9 +1166,9 @@ html:has(.viewer[open]){overflow:hidden;overscroll-behavior:none}
     height:clamp(86vw,100svh - 200px - env(safe-area-inset-bottom) - 2.92 * var(--title-size) - 3 * var(--deck-size) + var(--overlap),142vw);
   }
   .film-wash{
-    background:linear-gradient(0deg,#fff 4%,#fffffff5 8%,#ffffffb8 15%,#ffffff5c 21%,#ffffff12 27%,#fff0 34%);
+    background:linear-gradient(0deg,#fff 4%,#fffffff5 8%,#ffffffb8 14%,#ffffff5c 19%,#ffffff12 25%,#fff0 31%);
   }
-  .film-wash::after{background:radial-gradient(ellipse 150px 118px at 93% 0%,#24151299,transparent)}
+  .film-wash::after{background:radial-gradient(ellipse 142px 108px at 93% 0%,#24151290,transparent)}
   .film-controls:not([hidden]){top:8px;right:8px}
   .studio-copy{width:100%;margin-top:calc(-1 * var(--overlap));padding-inline:clamp(18px,6vw,34px)}
   .founder-link{display:none}
@@ -1213,7 +1213,7 @@ html:has(.viewer[open]){overflow:hidden;overscroll-behavior:none}
 /* 22.12.2026 · Keep one video surface for the inline crop and the original portrait. */
 .film-controls button[hidden]{display:none}
 .film-wash::before{
-  content:"";position:absolute;z-index:1;inset:0 0 auto auto;width:220px;height:120px;pointer-events:none;
+  content:"";position:absolute;z-index:1;inset:0 0 auto auto;width:205px;height:110px;pointer-events:none;
   background:radial-gradient(ellipse farthest-side at 67% 0%,#28191344,transparent);
 }
 .film-controls:not([hidden]){z-index:2}
