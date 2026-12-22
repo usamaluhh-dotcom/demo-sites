@@ -44,10 +44,11 @@ if(people){
   updateTeam();
 }
 
-/* Inline studio film. Only a deliberate pause or reduced motion stops automatic playback on return. */
+/* Reuse the playing video in the full-frame view, including the studio's captions. */
 const film=$('#studio-film');
 if(film){
   const panel=$('.film-controls'), sound=$('[data-sound]',panel), toggle=$('[data-playback]',panel);
+  const container=film.parentElement, full=$('.film-viewer'), expand=$('[data-expand]',panel);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=motion.matches, visible=true;
   function syncFilm(){
@@ -57,6 +58,7 @@ if(film){
     sound.setAttribute('aria-label',film.muted?'Unmute video':'Mute video');
   }
   function playFilm(){
+    if(full?.open)return;
     if(visible&&!paused&&!document.hidden)film.play().catch(syncFilm);
     else film.pause();
   }
@@ -69,20 +71,40 @@ if(film){
     film.muted=!film.muted;
     if(!film.muted && film.paused){paused=false;playFilm()}
   });
+  if(full?.showModal){
+    let wasMuted=true;
+    expand.addEventListener('click',()=>{
+      wasMuted=film.muted;
+      full.showModal();
+      full.append(film);
+      film.controls=true;
+      film.currentTime=0;
+      film.play().catch(syncFilm);
+    });
+    $('.film-close',full).addEventListener('click',()=>full.close());
+    full.addEventListener('click',e=>{if(e.target===full)full.close()});
+    full.addEventListener('close',()=>{
+      container.prepend(film);
+      film.controls=false;
+      film.muted=wasMuted;
+      playFilm();
+      syncFilm();
+    });
+  }else expand.hidden=true;
   motion.addEventListener('change',()=>{paused=motion.matches;film.autoplay=!paused;playFilm()});
   document.addEventListener('visibilitychange',playFilm);
   if('IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting;
       playFilm();
-    }).observe(film);
+    }).observe(container);
   }
   panel.hidden=false;
   syncFilm();
   playFilm();
 }
 
-/* The two portfolios share one native, keyboard-accessible viewer. */
+/* Artist portfolios and interior photos share one keyboard-accessible viewer. */
 const viewer=$('dialog.viewer');
 if(viewer && viewer.showModal){
   const stage=$('.viewer-stage',viewer), track=$('.viewer-thumbs',viewer);
@@ -115,13 +137,14 @@ if(viewer && viewer.showModal){
       tile.addEventListener('click',()=>showPhoto(i));
       return tile;
     }));
-    heading.textContent=card.dataset.artist;
+    heading.textContent=card.dataset.artist || card.dataset.gallery;
     viewer.showModal();
     showPhoto(0);
   }
-  $$('.work-card').forEach(card=>{
+  $$('.work-card, .studio-album').forEach(card=>{
     const items=JSON.parse(card.dataset.shots);
     card.addEventListener('click',e=>openWork(e,card,items));
+    if(!card.dataset.artist)return;
     // Admin previews can change the order of the team. Do not bind the photos by slot.
     const profile=$$('.team .identity').find(el=>$('h3',el).textContent.trim()===card.dataset.artist);
     if(!profile)return;

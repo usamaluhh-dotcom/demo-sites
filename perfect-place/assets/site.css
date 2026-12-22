@@ -1211,3 +1211,52 @@ html:has(.viewer[open]){overflow:hidden;overscroll-behavior:none}
   .top .wrap{gap:2px;padding-inline:8px}
   .site-switch a{padding-inline:6px;font-size:11px}
 }
+
+/* 22.12.2026 · Original portrait film with its embedded captions */
+.film-controls button[hidden]{display:none}
+.hero-film::before{
+  content:"";position:absolute;z-index:1;inset:0 0 auto auto;width:220px;height:120px;pointer-events:none;
+  background:radial-gradient(ellipse farthest-side at 67% 0%,#28191344,transparent);
+}
+.film-controls:not([hidden]){z-index:2}
+html:has(.film-viewer[open]){overflow:hidden;overscroll-behavior:none}
+.film-viewer{width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:auto;border:0;padding:0;background:#160f0e;overflow:hidden}
+.film-viewer::backdrop{background:#160f0e}
+.film-viewer[open]{display:grid;place-items:center}
+.film-viewer video{width:min(100%,56.25dvh);height:100%;min-height:0;object-fit:contain}
+.film-close{
+  position:absolute;z-index:1;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+  display:grid;place-items:center;width:44px;height:44px;border:none;border-radius:50%;padding:0;
+  background:#241715a3;color:white;font:300 28px/1 var(--sans);cursor:pointer;
+}
+.film-close:is(:hover,:focus-visible){background:var(--red);outline:2px solid #fff;outline-offset:2px}
+
+/* Procedure covers stay visible alongside the large desktop preview. */
+#services .head .lead{text-wrap:balance}
+@media(min-width:360px) and (max-width:389px){
+  .svc .si>span{padding-inline:9px}
+  .svc .si b{letter-spacing:-.012em}
+}
+@media(min-width:1000px){
+  .svc .si{grid-template-columns:clamp(70px,6vw,88px) minmax(0,1fr) auto 18px;gap:clamp(12px,1.3vw,22px);padding:14px 8px 14px 0}
+  .svc .si:is(:hover,:focus-visible){background:var(--soft)}
+  .svc-thumb{display:block;object-fit:cover;width:100%;aspect-ratio:1}
+  .svc .si b{font-size:clamp(18px,1.6vw,23px);line-height:1.18;text-wrap:balance}
+  .svc .si small{font-size:clamp(13px,1vw,14px);line-height:1.55}
+  .svc-p::after{display:none}
+}
+.studio-album{display:block;position:relative;overflow:hidden;color:#fff;background:var(--soft)}
+.studio-album img{object-position:50% 58%}
+.studio-album span{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:38px 14px 12px;font:500 clamp(13px,1vw,15px)/1.35 var(--sans);background:linear-gradient(transparent,#1e1511cc)}
+.studio-album i{font:400 19px/1 var(--sans)}
+.studio-album:is(:hover,:focus-visible) span{background:linear-gradient(transparent,#1e1511ee)}
+.studio-album:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* A white background for comparing work and browsing the studio. */
+.viewer{background:#fff;color:var(--ink)}
+.viewer::backdrop{background:#251b18ad}
+.viewer button{border-color:#d4b584;color:var(--red)}
+.viewer button:is(:focus-visible,:hover){background:#fbf5ed;outline:2px solid var(--red)}
+.viewer .viewer-count{color:var(--mute)}
+.viewer .viewer-thumbs button{border-color:transparent}
+.viewer .viewer-thumbs button:is([aria-current],:hover,:focus-visible){border-color:var(--red)}
