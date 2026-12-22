@@ -173,3 +173,26 @@ aside nav{display:none}
 .pick>div{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.entry:hover img,.entry:focus-visible img{transform:none}}
+
+/* 22.12.2026 · Оглавление и переходы из текста статей */
+.prose section a,.tip a{color:var(--wine);text-decoration:underline;text-decoration-color:#bb9b75;text-decoration-thickness:1px;text-underline-offset:.18em}
+.prose section a:hover,.tip a:hover{text-decoration-color:var(--wine)}
+.prose a[href$="#lesson"]{white-space:nowrap}
+.contents{display:none}
+@media(min-width:761px) and (max-height:690px){aside{position:static}}
+@media(max-width:760px){
+  aside{display:grid;grid-template-columns:1fr auto;align-items:center;border-block:1px solid var(--line);padding:4px 0;margin:22px 0 32px}
+  .contents{min-height:44px;display:inline-flex;align-items:center;justify-self:start;gap:6px;font-size:14px;color:var(--wine);font-weight:480}
+  .contents svg{width:16px;height:16px}
+  .contents[aria-expanded=true] svg{transform:rotate(180deg)}
+  .contents[hidden]+nav,.contents[aria-expanded=true]+nav{display:block}
+  aside nav{grid-row:2;grid-column:1/-1;counter-reset:chapter;border-top:1px solid var(--line)}
+  aside strong{display:none}
+  aside nav a{gap:12px;line-height:1.38;counter-increment:chapter}
+  aside nav a::before{content:counter(chapter,decimal-leading-zero);color:#856338;font-size:12px;font-variant-numeric:tabular-nums}
+  aside nav a:last-child{border:0}
+  #share{grid-column:2;grid-row:1;gap:5px}
+  #share svg{width:14px}
+  .sources a{min-height:44px}
+}
+@media(max-width:360px){.contents,#share{font-size:13px}#share svg{display:none}}
