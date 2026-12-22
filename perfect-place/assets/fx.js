@@ -245,6 +245,8 @@
   }
   var hero = $('main .hero');
   $$('main h1, main .sec:not(#team) h2, main .cta h2').forEach(function (h) {
+    // The studio homepage has no splash. Never hide or rebuild its already painted title.
+    if (h.closest('.studio-copy')) return;
     var ws = split(h); if (!ws.length) return;
     var inHero = hero && hero.contains(h);
     G.set(ws, { yPercent: 115, rotate: 3 });
@@ -255,12 +257,12 @@
 
   /* 6. первый экран */
   if (hero) {
-    var hparts = $$('.label, .sub, .lead, .btns, .status, .crumbs, .founder-link', hero).filter(function (x) { return !x.closest('.hx-sig'); });
+    var hparts = $$('.label, .sub, .lead, .btns, .status, .crumbs, .founder-link', hero).filter(function (x) { return !x.closest('.hx-sig, .studio-copy'); });
     var hfig = $('.gl, .frame, .trio', hero), proof = $$('.proof li', hero);
     G.set(hparts.concat(proof), { opacity: 0, y: 24 });
     if (hfig) G.set(hfig, { clipPath: 'inset(100% 0% 0% 0%)' });
     afterPre(function () {
-      G.to(hparts, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.35 });
+      if (hparts.length) G.to(hparts, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.35 });
       if (hfig) G.to(hfig, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', delay: 0.1, clearProps: 'clipPath' });
       G.to(proof, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, delay: 0.8 });
     });

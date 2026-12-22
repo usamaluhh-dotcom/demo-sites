@@ -1294,3 +1294,17 @@ html:has(.film-viewer[open]){overflow:hidden;overscroll-behavior:none}
 .viewer .viewer-count{color:var(--mute)}
 .viewer .viewer-thumbs button{border-color:transparent}
 .viewer .viewer-thumbs button:is([aria-current],:hover,:focus-visible){border-color:var(--red)}
+
+/* 22.12.2026 — reserve the first row for the live hours and the two booking actions. */
+@media(min-width:640px){
+  .studio-copy .status{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
+}
+@media(min-width:1000px) and (max-width:1180px){
+  .studio-copy .btn{min-width:22.5em}
+}
+@media(min-width:1180px){
+  .studio-copy .status{grid-template-columns:minmax(0,1fr) minmax(330px,auto)}
+}
+@media(min-width:1181px){
+  .studio-copy .btn{min-width:24em}
+}
