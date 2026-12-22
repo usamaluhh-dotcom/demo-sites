@@ -44,13 +44,20 @@ if(people){
   updateTeam();
 }
 
-/* Reuse the playing video in the full-frame view, including the studio's captions. */
+/* The same video stays attached and keeps its playhead in both layouts. */
 const film=$('#studio-film');
 if(film){
   const panel=$('.film-controls'), sound=$('[data-sound]',panel), toggle=$('[data-playback]',panel);
-  const container=film.parentElement, full=$('.film-viewer'), expand=$('[data-expand]',panel);
+  const container=film.closest('.hero-film'), full=$('.film-viewer',container), expand=$('[data-expand]',panel);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=motion.matches, visible=true;
+  function syncLogo(){
+    // The film itself holds the final frame from 10.30 to 15.30 s.
+    const t=film.currentTime;
+    container.classList.toggle('at-logo',t>=9.06 && t<15.15);
+  }
+  film.addEventListener('timeupdate',syncLogo);
+  film.addEventListener('seeked',syncLogo);
   function syncFilm(){
     panel.classList.toggle('is-paused',film.paused);
     panel.classList.toggle('has-sound',!film.muted);
@@ -72,24 +79,66 @@ if(film){
     if(!film.muted && film.paused){paused=false;playFilm()}
   });
   if(full?.showModal){
-    let wasMuted=true;
-    expand.addEventListener('click',()=>{
-      wasMuted=film.muted;
-      full.showModal();
-      full.append(film);
-      film.controls=true;
-      film.currentTime=0;
-      film.play().catch(syncFilm);
-    });
-    $('.film-close',full).addEventListener('click',()=>full.close());
-    full.addEventListener('click',e=>{if(e.target===full)full.close()});
-    full.addEventListener('close',()=>{
-      container.prepend(film);
-      film.controls=false;
-      film.muted=wasMuted;
-      playFilm();
-      syncFilm();
-    });
+    const viewport=$('.film-viewport',full), anchor=$('.film-anchor',container), copy=$('.studio-copy');
+    let wasMuted=true, closing=false, animations=[];
+    function finishView(){
+      animations.forEach(a=>a.cancel());
+      animations=[];
+      viewport.classList.remove('is-moving');
+      if(closing){
+        full.close();
+        film.muted=wasMuted;
+        syncLogo();
+        playFilm();
+        syncFilm();
+      }else film.controls=true;
+    }
+    function changeView(open){
+      if(open===full.open || (!open && closing))return;
+      closing=!open;
+      if(open){
+        wasMuted=film.muted;
+        full.showModal();
+      }else{
+        if(!document.hidden)paused=film.paused;
+        film.controls=false;
+        if(animations.length){
+          full.classList.remove('is-expanded');
+          animations.forEach(a=>a.reverse());
+          return;
+        }
+      }
+      // Keep the portrait on the same frame and start at the exact inline crop.
+      const slot=container.getBoundingClientRect(), crop=anchor.getBoundingClientRect();
+      const box=film.getBoundingClientRect(), view=viewport.getBoundingClientRect();
+      full.classList.toggle('is-expanded',open);
+      if(motion.matches || !film.animate || !box.width || !crop.width){finishView();return}
+      const x=slot.left-view.left, y=slot.top-view.top;
+      const inset=[y,view.right-slot.right,view.bottom-slot.bottom,x].map(v=>v+'px').join(' ');
+      const origin='translate('+(crop.left-box.left)+'px,'+(crop.top-box.top)+'px) scale('+crop.width/box.width+')';
+      // Feather the moving edges above the page instead of covering the title with a white panel.
+      const mobile=matchMedia('(max-width:639px)').matches;
+      const leftFade=mobile ? 0 : slot.width*(container.classList.contains('at-logo') ? .12 : .46);
+      const bottomFade=slot.height*.23;
+      const bottom=y+slot.height*(mobile ? .88 : 1);
+      viewport.style.setProperty('--fade-left',leftFade+'px');
+      viewport.style.setProperty('--fade-bottom',bottomFade+'px');
+      viewport.classList.add('is-moving');
+      const masks=['0px '+(bottom-2*view.height)+'px, '+x+'px 0px',
+                   '0px '+(bottomFade-view.height)+'px, '+(-leftFade)+'px 0px'];
+      const options={duration:520,easing:'cubic-bezier(.33,0,.24,1)',fill:'both',direction:open?'normal':'reverse'};
+      animations=[
+        film.animate({transform:[origin,'translate(0,0) scale(1)']},options),
+        viewport.animate({clipPath:['inset('+inset+')','inset(0px 0px 0px 0px)']},options),
+        viewport.animate({maskPosition:masks},options),
+        copy.animate([{opacity:1},{opacity:0,offset:.28},{opacity:0}],options)
+      ];
+      animations[0].onfinish=finishView;
+    }
+    expand.addEventListener('click',()=>changeView(true));
+    $('.film-close',full).addEventListener('click',()=>changeView(false));
+    full.addEventListener('click',e=>{if(e.target===full||e.target===viewport)changeView(false)});
+    full.addEventListener('cancel',e=>{e.preventDefault();changeView(false)});
   }else expand.hidden=true;
   motion.addEventListener('change',()=>{paused=motion.matches;film.autoplay=!paused;playFilm()});
   document.addEventListener('visibilitychange',playFilm);
