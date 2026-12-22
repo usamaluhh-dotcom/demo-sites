@@ -44,17 +44,50 @@ if(people){
   updateTeam();
 }
 
-/* The studio film and the two portfolios share one native, keyboard-accessible viewer. */
+/* Inline studio film. Only a deliberate pause or reduced motion stops automatic playback on return. */
+const film=$('#studio-film');
+if(film){
+  const panel=$('.film-controls'), sound=$('[data-sound]',panel), toggle=$('[data-playback]',panel);
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=motion.matches, visible=true;
+  function syncFilm(){
+    panel.classList.toggle('is-paused',film.paused);
+    panel.classList.toggle('has-sound',!film.muted);
+    toggle.setAttribute('aria-label',film.paused?'Play video':'Pause video');
+    sound.setAttribute('aria-label',film.muted?'Unmute video':'Mute video');
+  }
+  function playFilm(){
+    if(visible&&!paused&&!document.hidden)film.play().catch(syncFilm);
+    else film.pause();
+  }
+  film.controls=false;
+  film.muted=true;
+  film.autoplay=!paused;
+  ['play','pause','volumechange'].forEach(event=>film.addEventListener(event,syncFilm));
+  toggle.addEventListener('click',()=>{paused=!film.paused;playFilm()});
+  sound.addEventListener('click',()=>{
+    film.muted=!film.muted;
+    if(!film.muted && film.paused){paused=false;playFilm()}
+  });
+  motion.addEventListener('change',()=>{paused=motion.matches;film.autoplay=!paused;playFilm()});
+  document.addEventListener('visibilitychange',playFilm);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      playFilm();
+    }).observe(film);
+  }
+  panel.hidden=false;
+  syncFilm();
+  playFilm();
+}
+
+/* The two portfolios share one native, keyboard-accessible viewer. */
 const viewer=$('dialog.viewer');
 if(viewer && viewer.showModal){
   const stage=$('.viewer-stage',viewer), track=$('.viewer-thumbs',viewer);
   const heading=$('#viewer-title',viewer), caption=$('.viewer-caption',viewer), count=$('.viewer-count',viewer);
   let shots=[], pos=0, touch=null;
-  function openViewer(name,film){
-    heading.textContent=name;
-    viewer.classList.toggle('is-film',film);
-    viewer.showModal();
-  }
   function showPhoto(index){
     pos=(index+shots.length)%shots.length;
     const photo=shots[pos], image=new Image();
@@ -82,7 +115,8 @@ if(viewer && viewer.showModal){
       tile.addEventListener('click',()=>showPhoto(i));
       return tile;
     }));
-    openViewer(card.dataset.artist,false);
+    heading.textContent=card.dataset.artist;
+    viewer.showModal();
     showPhoto(0);
   }
   $$('.work-card').forEach(card=>{
@@ -97,18 +131,6 @@ if(viewer && viewer.showModal){
     link.textContent='View work ('+items.length+')';
     link.addEventListener('click',e=>openWork(e,card,items));
     profile.append(link);
-  });
-  $('.film-link')?.addEventListener('click',e=>{
-    e.stopPropagation();
-    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    const video=document.createElement('video');
-    video.controls=true;video.playsInline=true;
-    video.poster=e.currentTarget.dataset.poster;video.src=e.currentTarget.href;
-    video.setAttribute('aria-label','Permanent makeup, brows, makeup, lashes and laser hair removal at Perfect Place');
-    stage.replaceChildren(video);
-    openViewer('Perfect Place',true);
-    video.play().catch(()=>{ /* The native play button remains available. */ });
   });
   $$('[data-turn]',viewer).forEach(b=>b.addEventListener('click',()=>showPhoto(pos+Number(b.dataset.turn))));
   viewer.addEventListener('keydown',e=>{
@@ -130,7 +152,6 @@ if(viewer && viewer.showModal){
   $('.viewer-close',viewer).addEventListener('click',()=>viewer.close());
   viewer.addEventListener('click',e=>{if(e.target===viewer || e.target===stage)viewer.close()});
   viewer.addEventListener('close',()=>{
-    $('video',stage)?.pause();
     stage.replaceChildren();track.replaceChildren();
     shots=[];touch=null;
   });
