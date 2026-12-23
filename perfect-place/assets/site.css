@@ -1103,21 +1103,11 @@ html:has(.viewer[open]){overflow:hidden;overscroll-behavior:none}
 .studio-hero .dot{width:7px;height:7px;margin-right:9px}
 .studio-hero .proof{margin-top:0}
 .hero-film{position:absolute;inset:0 0 0 auto;width:58%;overflow:hidden;isolation:isolate;background:#fff;container-type:size}
-.film-wash{
-  position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,#fff,#fff0 12%),linear-gradient(0deg,#fff 0%,#ffffffc2 3.6%,#ffffff40 10%,#fff0 21%);
-}
-.film-wash::after{
-  content:"";position:absolute;inset:0;
-  background:
-    linear-gradient(92deg,#fff 5%,#fffffff5 11%,#ffffffbf 17%,#ffffff52 26%,#ffffff12 34%,#fff0 42%),
-    radial-gradient(ellipse 186px 102px at 96% 0%,#24151260,transparent);
-}
-.film-controls:not([hidden]){position:absolute;z-index:1;top:18px;right:clamp(18px,2vw,38px);display:flex}
-.film-controls button{display:grid;place-items:center;background:none;color:white;width:44px;height:44px;border:none;padding:0;cursor:pointer;border-radius:50%}
-.film-controls button:is(:hover,:focus-visible){color:#fce4ac}
-.film-controls button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-.film-controls svg{filter:drop-shadow(0 1px 3px #1c0b09aa);width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.film-controls:not([hidden]){position:absolute;z-index:2;top:18px;right:clamp(18px,2vw,38px);display:flex}
+.film-controls button{display:grid;place-items:center;background:none;color:var(--ink);width:44px;height:44px;border:none;padding:0;cursor:pointer;border-radius:50%}
+.film-controls button:is(:hover,:focus-visible){color:var(--red)}
+.film-controls button:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
+.film-controls svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .film-controls .pause-mark{stroke-width:3.4}
 .film-controls .play-mark{fill:currentColor}
 .film-controls :is(.play-mark,.sound-on),.film-controls.is-paused .pause-mark,.film-controls.has-sound .sound-off{display:none}
@@ -1157,7 +1147,7 @@ html:has(.viewer[open]){overflow:hidden;overscroll-behavior:none}
   .studio-hero{
     --title-size:clamp(36px,min(13.5vw,6.4svh),63px);
     --deck-size:clamp(14px,3.7vw,16px);
-    --overlap:clamp(72px,23vw,115px);
+    --overlap:min(9vw,5svh);
   }
   .studio-hero>.wrap:first-child{padding:0;min-height:0}
   .hero-film{
@@ -1165,10 +1155,6 @@ html:has(.viewer[open]){overflow:hidden;overscroll-behavior:none}
     /* Keep the title above the booking bar, even when the browser chrome is visible. */
     height:clamp(86vw,100svh - 200px - env(safe-area-inset-bottom) - 2.92 * var(--title-size) - 3 * var(--deck-size) + var(--overlap),142vw);
   }
-  .film-wash{
-    background:linear-gradient(0deg,#fff 4%,#fffffff5 8%,#ffffffb8 14%,#ffffff5c 19%,#ffffff12 25%,#fff0 31%);
-  }
-  .film-wash::after{background:radial-gradient(ellipse 142px 108px at 93% 0%,#24151290,transparent)}
   .film-controls:not([hidden]){top:8px;right:8px}
   .studio-copy{width:100%;margin-top:calc(-1 * var(--overlap));padding-inline:clamp(18px,6vw,34px)}
   .founder-link{display:none}
@@ -1212,32 +1198,12 @@ html:has(.viewer[open]){overflow:hidden;overscroll-behavior:none}
 
 /* 22.12.2026 · Keep one video surface for the inline crop and the original portrait. */
 .film-controls button[hidden]{display:none}
-.film-wash::before{
-  content:"";position:absolute;z-index:1;inset:0 0 auto auto;width:205px;height:110px;pointer-events:none;
-  background:radial-gradient(ellipse farthest-side at 67% 0%,#28191344,transparent);
-}
-.film-controls:not([hidden]){z-index:2}
 .film-viewer{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent}
 .film-viewport{position:absolute;inset:0;overflow:hidden;container-type:size}
 .film-anchor{visibility:hidden;pointer-events:none}
-/* The anchor retains the exact crop geometry when the dialog moves to the top layer. */
-.film-anchor,.film-viewer:not([open]) video{
-  position:absolute;max-width:none;width:100%;width:max(100cqw,93.375cqh);height:auto;aspect-ratio:9/16;
-  left:50%;top:43.08%;transform:translate(-50%,-38%);object-fit:cover;
-}
-@media(max-width:639px){
-  .film-anchor,.film-viewer:not([open]) video{width:max(100cqw,88.3125cqh);top:38.66%}
-}
 .film-viewer:not([open]) .film-close{display:none}
 .studio-hero:has(.film-viewer[open]) .studio-copy,.film-viewer[open]+.film-controls{opacity:0}
-.film-wash::before,.film-wash::after{transition:opacity .38s ease}
-.film-controls button{transition:color .36s ease}
-.film-controls svg{transition:filter .36s ease}
-.hero-film.at-logo .film-wash::before,.hero-film.at-logo .film-wash::after{opacity:0}
 .hero-film.at-logo video{filter:brightness(1.018)}
-.hero-film.at-logo .film-controls button{color:var(--ink)}
-.hero-film.at-logo .film-controls button:is(:hover,:focus-visible){color:var(--red);outline-color:var(--red)}
-.hero-film.at-logo .film-controls svg{filter:none}
 html:has(.film-viewer[open]){overflow:hidden;overscroll-behavior:none}
 .film-viewer[open]{position:fixed;width:100%;height:100dvh}
 .film-viewer::backdrop{background:transparent}
@@ -1247,14 +1213,10 @@ html:has(.film-viewer[open]){overflow:hidden;overscroll-behavior:none}
   position:absolute;inset:0;margin:auto;width:min(100%,56.25dvh);height:min(100%,177.77778vw);
   transform-origin:top left;object-fit:contain
 }
-.film-viewer[open] .film-wash{display:none}
 .film-viewport.is-moving{
-  mask-image:linear-gradient(to top,transparent,#000 var(--fade-bottom)),
-             linear-gradient(to right,transparent,transparent calc(var(--fade-left)*.2),#000 var(--fade-left));
+  mask-image:linear-gradient(to top,transparent,#000 var(--fade-bottom));
   mask-repeat:no-repeat;
-  mask-size:100% 200%,200% 100%;
-  -webkit-mask-composite:source-in;
-  mask-composite:intersect;
+  mask-size:100% 200%;
 }
 .film-viewer[open] .film-close{
   position:absolute;z-index:1;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
@@ -1309,10 +1271,31 @@ html:has(.film-viewer[open]){overflow:hidden;overscroll-behavior:none}
   .studio-copy .btn{min-width:24em}
 }
 
-/* 22.12.2026 — keep the service previews and their large photos in the same warm light. */
-.svc img[src*="pp-card-"]{
-  filter:saturate(.82) sepia(.08) contrast(.97) brightness(var(--cover-light,1.035));
+/* 23.12.2026 — keep the portrait framing independent of the width of the hero. */
+.film-light{
+  position:absolute;left:0;top:-14%;width:100%;height:116%;pointer-events:none;
+  transform:scale(1.21);filter:blur(6cqh);opacity:.78;transition:opacity .32s ease;
 }
-.svc img[src*="pp-card-laser-men"]{filter:saturate(.8) hue-rotate(-9deg) contrast(.98) brightness(1.025)}
-.svc img[src*="pp-card-makeup-lessons"]{--cover-light:1.12}
-.svc img[src*="pp-card-eyelash-extensions"]{--cover-light:1.085}
+.hero-film::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#fff 11%,#ffffffcb 18%,#ffffff24 36%,#fff0 44%),
+             linear-gradient(0deg,#fff,#ffffffb8 4%,#fff0 15%);
+}
+.film-controls:not([hidden]){background:#ffffffcf;border-radius:30px;transition:background .32s ease}
+.at-logo .film-light{opacity:0}
+.at-logo .film-controls:not([hidden]){background:transparent}
+/* The anchor retains the exact crop geometry when the dialog moves to the top layer. */
+.film-anchor,.film-viewer:not([open]) video{
+  position:absolute;max-width:none;aspect-ratio:9/16;object-fit:contain;
+  width:65.25cqh;height:116cqh;left:55%;top:-14%;transform:translateX(-50%);
+}
+.film-viewer video{
+  mask-image:linear-gradient(90deg,transparent,#0003 3%,#000b 9%,#000 16% 84%,#000b 91%,#0003 97%,transparent);
+  mask-repeat:no-repeat;mask-position:center;mask-size:100% 100%;
+}
+.film-viewer[open] video{mask-size:150% 100%}
+@media(max-width:639px){
+  .film-light{height:109cqh;top:-13%}
+  .film-anchor,.film-viewer:not([open]) video{width:60.75cqh;height:108cqh;left:50%}
+  .hero-film::after{background:linear-gradient(0deg,#fff 7%,#ffffffb0 10%,#fff0 16%)}
+}

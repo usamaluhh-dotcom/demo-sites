@@ -51,6 +51,29 @@ if(film){
   const container=film.closest('.hero-film'), full=$('.film-viewer',container), expand=$('[data-expand]',panel);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=motion.matches, visible=true;
+  // Carry the colours out to the margins without loading or synchronising another player.
+  const light=$('.film-light',container), ctx=light?.getContext('2d');
+  if(ctx){
+    let last=-1;
+    function paintLight(){
+      if(film.readyState<2 || !visible || (full?.open && film.controls))return;
+      const t=film.currentTime;
+      if(t>=9.5 && t<15.15)return;
+      ctx.drawImage(film,0,0,light.width,light.height);
+      last=t;
+    }
+    film.addEventListener('loadeddata',paintLight);
+    film.addEventListener('seeked',paintLight);
+    film.addEventListener('pause',paintLight);
+    if(film.requestVideoFrameCallback){
+      const frame=()=>{
+        if(Math.abs(film.currentTime-last)>.055)paintLight();
+        film.requestVideoFrameCallback(frame);
+      };
+      film.requestVideoFrameCallback(frame);
+    }else film.addEventListener('timeupdate',paintLight);
+    paintLight();
+  }
   function syncLogo(){
     // The film itself holds the final frame from 10.30 to 15.30 s.
     const t=film.currentTime;
@@ -118,17 +141,14 @@ if(film){
       const origin='translate('+(crop.left-box.left)+'px,'+(crop.top-box.top)+'px) scale('+crop.width/box.width+')';
       // Feather the moving edges above the page instead of covering the title with a white panel.
       const mobile=matchMedia('(max-width:639px)').matches;
-      const leftFade=mobile ? 0 : slot.width*(container.classList.contains('at-logo') ? .12 : .46);
-      const bottomFade=slot.height*.23;
-      const bottom=y+slot.height*(mobile ? .88 : 1);
-      viewport.style.setProperty('--fade-left',leftFade+'px');
+      const bottomFade=slot.height*(mobile ? .09 : .15);
+      const bottom=y+slot.height*(mobile ? .93 : 1);
       viewport.style.setProperty('--fade-bottom',bottomFade+'px');
       viewport.classList.add('is-moving');
-      const masks=['0px '+(bottom-2*view.height)+'px, '+x+'px 0px',
-                   '0px '+(bottomFade-view.height)+'px, '+(-leftFade)+'px 0px'];
+      const masks=['0px '+(bottom-2*view.height)+'px','0px '+(bottomFade-view.height)+'px'];
       const options={duration:520,easing:'cubic-bezier(.33,0,.24,1)',fill:'both',direction:open?'normal':'reverse'};
       animations=[
-        film.animate({transform:[origin,'translate(0,0) scale(1)']},options),
+        film.animate({transform:[origin,'translate(0,0) scale(1)'],maskSize:['100% 100%','150% 100%']},options),
         viewport.animate({clipPath:['inset('+inset+')','inset(0px 0px 0px 0px)']},options),
         viewport.animate({maskPosition:masks},options),
         copy.animate([{opacity:1},{opacity:0,offset:.28},{opacity:0}],options)
