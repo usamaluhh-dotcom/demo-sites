@@ -1281,9 +1281,7 @@ html:has(.film-viewer[open]){overflow:hidden;overscroll-behavior:none}
   background:linear-gradient(90deg,#fff 11%,#ffffffcb 18%,#ffffff24 36%,#fff0 44%),
              linear-gradient(0deg,#fff,#ffffffb8 4%,#fff0 15%);
 }
-.film-controls:not([hidden]){background:#ffffffcf;border-radius:30px;transition:background .32s ease}
 .at-logo .film-light{opacity:0}
-.at-logo .film-controls:not([hidden]){background:transparent}
 /* The anchor retains the exact crop geometry when the dialog moves to the top layer. */
 .film-anchor,.film-viewer:not([open]) video{
   position:absolute;max-width:none;aspect-ratio:9/16;object-fit:contain;
@@ -1299,3 +1297,6 @@ html:has(.film-viewer[open]){overflow:hidden;overscroll-behavior:none}
   .film-anchor,.film-viewer:not([open]) video{width:60.75cqh;height:108cqh;left:50%}
   .hero-film::after{background:linear-gradient(0deg,#fff 7%,#ffffffb0 10%,#fff0 16%)}
 }
+
+/* 23.12.2026 — keep controls directly over the film, including darker shots. */
+.hero-film:not(.at-logo) .film-controls svg{filter:drop-shadow(0 0 1px #ffffffe6) drop-shadow(0 0 2px #ffffff80)}
