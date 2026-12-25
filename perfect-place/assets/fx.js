@@ -246,7 +246,7 @@
   var hero = $('main .hero');
   $$('main h1, main .sec:not(#team) h2, main .cta h2').forEach(function (h) {
     // The studio homepage has no splash. Never hide or rebuild its already painted title.
-    if (h.closest('.studio-copy')) return;
+    if (h.closest('.studio-copy, .privacy')) return;
     var ws = split(h); if (!ws.length) return;
     var inHero = hero && hero.contains(h);
     G.set(ws, { yPercent: 115, rotate: 3 });
@@ -272,7 +272,11 @@
   var blocks = $$('main .sec .lead, main .sec .btns, .rvw, .themes>div, .si, .step, .faq details, .ofr-c>div, .contact>div>*, .fm-cs, .nums>div, .prices .pr, .pp, .rcalc, .post, .info>div, .quiz')
     .filter(function (el) { return !(hero && hero.contains(el)) && below(el); });
   G.set(blocks, { opacity: 0, y: 30 });
-  ST.batch(blocks, { start: 'top 92%', once: true, onEnter: function (els) { G.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07, overwrite: true }); } });
+  ST.batch(blocks, { start: 'top 92%', once: true, onEnter: function (els) {
+    // Jumping to Contacts must not leave the controls invisible behind a long stagger.
+    var gap = Math.min(0.07, 0.28 / Math.max(1, els.length - 1));
+    G.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: gap, overwrite: true });
+  } });
   $$('.mosaic img, .rows .ph img, .fm-ph>img').filter(below).forEach(function (im) {
     var zoom = !!im.closest('.rows .ph, .fm-ph');
     G.fromTo(im, { clipPath: 'inset(0% 0% 100% 0%)', scale: zoom ? 1.18 : 1 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: im, start: 'top 88%', once: true } });

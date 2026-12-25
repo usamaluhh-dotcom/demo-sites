@@ -4,8 +4,38 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 
 /* mobile menu */
 var bg=$('.burger');
-if(bg)bg.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');bg.setAttribute('aria-expanded',o)});
-$$('.mnav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open')})});
+if(bg){
+  const menu=$('.mnav');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open',open);
+    bg.setAttribute('aria-expanded',String(open));
+  }
+  bg.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+  menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && document.body.classList.contains('menu-open')){
+      setMenu(false);
+      bg.focus();
+    }
+  });
+  document.addEventListener('focusin',e=>{
+    if(document.body.classList.contains('menu-open') && e.target!==bg && !menu.contains(e.target))setMenu(false);
+  });
+}
+
+// Until explicitly requested, no iframe or connection to Google exists.
+const mapButton=$('[data-load-map]');
+if(mapButton){
+  mapButton.hidden=false;
+  mapButton.addEventListener('click',()=>{
+    const frame=document.createElement('iframe');
+    frame.title='Perfect Place Studio on Google Maps';
+    frame.referrerPolicy='no-referrer';
+    frame.src='https://www.google.com/maps?q=260+Knowles+Ave+Unit+116,+Southampton,+PA+18966&z=15&output=embed';
+    mapButton.closest('.map-gate').replaceWith(frame);
+    frame.focus({preventScroll:true});
+  },{once:true});
+}
 
 /* open now (studio time, America/New_York) */
 var op=$$('[data-open]');

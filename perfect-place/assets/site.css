@@ -1300,3 +1300,44 @@ html:has(.film-viewer[open]){overflow:hidden;overscroll-behavior:none}
 
 /* 23.12.2026 — keep controls directly over the film, including darker shots. */
 .hero-film:not(.at-logo) .film-controls svg{filter:drop-shadow(0 0 1px #ffffffe6) drop-shadow(0 0 2px #ffffff80)}
+
+/* 25.12.2026 — privacy, keyboard navigation and opt-in map */
+.skip-main{position:fixed;top:8px;left:8px;z-index:10020;background:var(--ink);color:#fff;padding:12px 18px;transform:translateY(-150%)}
+.skip-main:focus{transform:none}
+main:focus{outline:none}
+.foot .privacy-link,.callback .privacy-link{font-weight:500;color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.callback .privacy-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;margin-bottom:-9px}
+.map-gate{min-height:100%;display:grid;justify-items:center;align-content:center;gap:13px;padding:26px 20px;text-align:center;
+  background:radial-gradient(ellipse at 50% 75%,#fffc,transparent 71%),
+    repeating-radial-gradient(circle at 50% 28%,transparent 0 61px,#c49d682e 62px,transparent 63px 88px),var(--soft)}
+.map-gate svg{width:46px;height:46px;color:var(--red)}
+.map-gate h3{font-size:clamp(19px,2vw,26px);margin:0}
+.map-gate p{max-width:34ch;margin:0 0 5px;font-size:14px;line-height:1.6;color:var(--mute)}
+.map-gate button[hidden]{display:none}
+.map-gate .btn{font-size:12px;padding:10px 19px;min-height:46px}
+.privacy{padding-block:clamp(28px,4.5vw,66px) clamp(38px,7vw,98px)}
+.privacy>header{padding-bottom:clamp(28px,3vw,45px);border-bottom:1px solid var(--gold)}
+.privacy h1{margin-bottom:18px;font-size:clamp(36px,6.3vw,76px)}
+.privacy header p:not(.crumbs){max-width:64ch;font-size:clamp(16px,1.5vw,19px);margin-bottom:12px;text-wrap:pretty}
+.privacy time{font-size:14px;color:var(--mute)}
+.privacy-grid{display:grid;grid-template-columns:minmax(225px,29%) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:start;padding-top:clamp(26px,4vw,52px)}
+.privacy-grid nav{position:sticky;top:calc(var(--hh) + 30px)}
+.privacy-grid nav a{display:flex;align-items:center;padding:10px 0;min-height:46px;font-size:15px;line-height:1.5;text-decoration:none;border-bottom:1px solid var(--line)}
+.privacy-grid nav a:hover,.privacy-grid nav a:focus-visible{color:var(--red);border-color:var(--gold)}
+.privacy-grid section{max-width:68ch}
+.privacy-grid section+section{margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.privacy-grid h2{font-size:clamp(25px,2.4vw,34px);line-height:1.22;text-transform:none;margin-bottom:18px;text-wrap:balance}
+.privacy-grid section a{color:var(--red);text-underline-offset:4px;overflow-wrap:anywhere}
+.privacy-grid address{font-style:normal;line-height:1.85}
+.privacy-grid address a{display:inline-block;line-height:44px}
+.privacy a:focus-visible,.privacy-link:focus-visible,.map-gate button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:799px){
+  .privacy-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .privacy-grid nav{position:static}
+  .privacy-grid nav .label{margin-bottom:6px}
+  .privacy h1{font-size:clamp(31px,9vw,52px)}
+  .privacy-grid p{line-height:1.68}
+  .foot .cp{column-gap:16px}
+  .foot .cp span{flex-basis:100%}
+}
+@media(max-height:580px){.privacy-grid nav{position:static}}
