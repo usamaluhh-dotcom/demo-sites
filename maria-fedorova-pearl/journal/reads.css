@@ -33,6 +33,10 @@ header{position:sticky;top:0;z-index:2;background:#fcfaf6f5;border-bottom:1px so
 .foot a{min-height:44px;gap:10px}
 .foot svg{width:16px;height:16px}
 .foot small{width:100%;color:var(--muted);font-size:13px}
+.foot .legal{width:100%;border-top:1px solid var(--line);padding-top:14px;justify-content:space-between;gap:4px 26px}
+.foot .legal small{width:auto}
+.foot .legal a{font-size:14px;color:var(--wine);text-decoration:underline;text-decoration-color:#bb9b75;text-underline-offset:4px}
+.foot .legal a:hover{text-decoration-color:currentColor}
 .mast{text-align:center;margin:clamp(32px,3.5vw,60px) 0 34px}
 .ornament{color:var(--gold);justify-content:center;gap:14px}
 .ornament::before,.ornament::after{content:'';background:var(--line);height:1px;width:54px}
@@ -196,3 +200,37 @@ aside nav{display:none}
   .sources a{min-height:44px}
 }
 @media(max-width:360px){.contents,#share{font-size:13px}#share svg{display:none}}
+
+/* 26.12.2026 · Политика демоверсии */
+.policy-head{max-width:1150px;margin:auto;text-align:center;padding:clamp(44px,5vw,78px) 0 clamp(34px,4vw,64px);border-bottom:1px solid var(--line)}
+.policy-head p:first-child{color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-size:12px}
+.policy-head h1{margin:22px 0 24px;font-size:clamp(52px,5.6vw,90px);line-height:1.02}
+.policy-head h1 em{display:block;font-size:1.08em;letter-spacing:-.045em}
+.policy-head p:last-child{margin:auto;max-width:580px;font-size:clamp(16px,1.3vw,20px);line-height:1.55;text-wrap:balance}
+.policy-contact{display:flex;align-items:center;flex-wrap:wrap;gap:0 30px;margin:16px 0 8px}
+.policy-contact a{min-height:44px;display:flex;align-items:center}
+.policy #rights p:last-child{color:var(--muted);font-size:15px}
+@media(max-width:760px){
+ .policy-head{padding:34px 0 26px;border:0}
+ .policy-head p:first-child{font-size:11px}
+ .policy-head h1{margin:18px 0;font-size:clamp(36px,10.3vw,58px)}
+ .policy-head h1 em{font-size:.94em}
+ .policy aside{display:block;margin:0 0 32px;padding:0}
+ .policy aside nav{display:block;border:0}
+ .policy aside nav a{min-height:44px}
+}
+@media print{
+ .policy header,.policy aside,.policy footer{display:none}
+ .policy .body-grid{display:block}
+ .policy section h2{break-after:avoid}
+}
+
+.portrait-cut img.focus-29{object-position:50% 29%}
+.portrait-cut img.focus-30{object-position:50% 30%}
+.portrait-cut img.focus-32{object-position:50% 32%}
+.portrait-cut img.focus-38{object-position:50% 38%}
+.portrait-cut img.focus-39{object-position:50% 39%}
+.portrait-cut img.focus-42{object-position:50% 42%}
+.portrait-cut img.focus-43{object-position:50% 43%}
+.portrait-cut img.focus-48{object-position:50% 48%}
+.portrait-cut img.focus-50{object-position:50% 50%}
